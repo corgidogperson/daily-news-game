@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juletoget – Dagens nyhetsspill</title>
+<meta name="claude:search" content="A time-management serving game set on the local train between Arendal and Nelaug, which local enthusiasts decorated as a Christmas train with fairy lights, cocoa, gingerbread and conductors in old uniforms. You are the conductor walking up and down the aisle of a festive carriage. Fill your tray with cocoa at the counter in the front and gingerbread from the trolley at the back, then walk to the passengers whose speech bubbles ask for cocoa, gingerbread or a ticket to be clipped before their patience runs out. New passengers board at Froland and Bøylefoss; keep the Christmas spirit up all the way to Nelaug.">
+<!-- seo -->
+<meta name="description" content="Lokaltoget mellom Arendal og Nelaug er pyntet til jul, og vogna er full. Fyll brettet med kakao og pepperkaker, klipp billetter og hold julestemningen oppe helt til endestasjonen.">
+<link rel="canonical" href="https://nyhetsspill.no/games/2026-12-14-juletoget/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="Dagens Nyhetsspill">
+<meta property="og:title" content="Juletoget – Dagens nyhetsspill">
+<meta property="og:description" content="Lokaltoget mellom Arendal og Nelaug er pyntet til jul, og vogna er full. Fyll brettet med kakao og pepperkaker, klipp billetter og hold julestemningen oppe helt til endestasjonen.">
+<meta property="og:url" content="https://nyhetsspill.no/games/2026-12-14-juletoget/">
+<meta property="og:image" content="https://nyhetsspill.no/games/2026-12-14-juletoget/thumb.jpg">
+<meta property="og:image:alt" content="Juletoget: skjermbilde fra spillet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://corgidogperson.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,800&display=swap" rel="stylesheet">
+<style>
+  :root { --deep:#2a0d14; --ink:#fff7ec; --muted:#e0c3a8; --accent:#ffcf5a; --red:#d3283a; --pine:#1f4a3a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    background:
+      radial-gradient(55% 34% at 16% 0%, rgba(255,190,90,.22), transparent 70%),
+      radial-gradient(45% 30% at 90% 8%, rgba(60,150,110,.22), transparent 70%),
+      linear-gradient(#22080f, #3a1018 55%, #1a0a0e);
+    color:var(--ink); font-family:"Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif;
+    display:flex; flex-direction:column; align-items:center; min-height:100dvh;
+  }
+  header { width:100%; max-width:900px; display:flex; align-items:center; justify-content:space-between; padding:14px 16px 6px; gap:12px; }
+  .back { color:var(--muted); text-decoration:none; font-size:.95rem; font-weight:700; padding:8px 0; }
+  .back:hover, .back:focus-visible { color:var(--ink); }
+  .date { color:var(--muted); font-size:.88rem; }
+  h1 { margin:2px 0 0; font-size:clamp(2rem, 5.6vw, 2.8rem); font-weight:700; letter-spacing:-.01em; line-height:1.05; text-align:center;
+       background:linear-gradient(180deg,#fff 30%, var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { margin:6px 16px 12px; max-width:520px; text-align:center; color:var(--muted); font-size:1rem; line-height:1.45; }
+  .stage { position:relative; aspect-ratio:11/16; height:min(calc(100dvh - 200px - var(--newsH, 0px)), calc((100vw - 24px) * 16 / 11), 880px); min-height:360px;
+           border-radius:18px; overflow:hidden; box-shadow:0 0 0 1px rgba(255,220,170,.12), 0 24px 60px rgba(0,0,0,.55); background:#2a0d14; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; -webkit-user-select:none; user-select:none; }
+  .overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+             padding:22px; background:linear-gradient(rgba(42,10,18,.62), rgba(30,8,14,.93)); }
+  .overlay h2 { margin:0; font-size:clamp(2rem, 7vw, 2.8rem); font-weight:700; line-height:1; }
+  .overlay .sub { margin:8px 0 16px; color:var(--muted); line-height:1.4; }
+  .legend { display:grid; gap:9px; text-align:left; max-width:320px; margin:0 auto; }
+  .legend div { display:flex; gap:12px; align-items:center; font-size:.95rem; line-height:1.3; }
+  .legend svg { flex:none; }
+  .stat { font-size:2.6rem; font-weight:700; margin:10px 0 0; }
+  .statsub { color:var(--ink); font-weight:600; }
+  .record { color:var(--accent); font-weight:700; min-height:1.4em; margin-top:4px; }
+  button.play { margin-top:18px; font:inherit; font-weight:700; font-size:1.18rem; padding:13px 38px; min-height:48px; border:0; border-radius:999px;
+                background:linear-gradient(#ef4a58, #b81a2b); color:#fff; cursor:pointer; box-shadow:0 6px 20px rgba(211,40,58,.45); }
+  button.play:hover { filter:brightness(1.08); }
+  button:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .mute { position:absolute; right:10px; bottom:10px; width:44px; height:44px; border-radius:50%; border:0; background:rgba(42,10,18,.7);
+          color:#fff; cursor:pointer; display:grid; place-items:center; z-index:2; }
+  .keys { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; margin:14px 16px 4px; color:var(--muted); font-size:.9rem; }
+  kbd { display:inline-block; min-width:24px; padding:2px 7px; border-radius:6px; background:#5a1d28; border-bottom:2px solid #2a0d14; color:#fff; font:600 .8rem "Fredoka", sans-serif; text-align:center; }
+  .hidden { display:none !important; }
+
+  /* news: clipping beside the game (desktop) / source pill + clipping below (phone); "I virkeligheten" on game over */
+  .layout { display:flex; gap:28px; align-items:flex-start; justify-content:center; }
+  .col { display:flex; flex-direction:column; align-items:center; }
+  .col .keys { max-width:560px; }
+  .clip { width:270px; margin-top:6px; background:#f3eee2; color:#1d1a14; border-radius:4px; padding:18px 18px 14px; transform:rotate(-1.2deg);
+          box-shadow:0 18px 40px rgba(0,0,0,.5); font-family:"Source Serif 4", Georgia, serif; position:relative; }
+  .clip::before { content:""; position:absolute; top:-10px; left:50%; width:70px; height:20px; margin-left:-35px; background:rgba(255,236,170,.6); transform:rotate(3deg); }
+  .kick { font:700 .68rem/1.3 system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#b44a00; display:flex; gap:6px; align-items:center; }
+  .clip h3 { margin:8px 0; font-size:1.3rem; line-height:1.18; font-weight:800; }
+  .clip p { margin:0 0 12px; font-size:.92rem; line-height:1.45; color:#3d382d; }
+  .clip .meta { font:600 .78rem system-ui, sans-serif; color:#7a7262; border-top:1px solid #d6cfbd; padding-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .clip a { color:#b44a00; font-weight:800; text-decoration:none; padding:6px 0; }
+  .clip a:hover, .clip a:focus-visible { text-decoration:underline; }
+  .pill { display:none; }
+  @media (max-width:959px) {
+    :root { --newsH:54px; }
+    .layout { flex-direction:column; align-items:center; gap:0; }
+    .clip { transform:none; width:auto; max-width:560px; margin:16px 16px 28px; }
+    .clip::before { display:none; }
+    .pill { display:flex; gap:8px; align-items:center; max-width:calc(100% - 32px); margin:0 16px 10px; padding:7px 14px; min-height:44px; border-radius:999px;
+            background:#f3eee2; color:#1d1a14; font-size:.84rem; font-weight:600; line-height:1.25; text-decoration:none; box-shadow:0 6px 16px rgba(0,0,0,.35); font-family:system-ui, sans-serif; }
+    .pill svg { flex:none; color:#7a7262; }
+    .pill b { color:#b44a00; }
+  }
+  @media (min-width:960px) { .layout { margin-bottom:28px; } }
+  .fact { max-width:330px; margin:12px auto 0; text-align:left; background:rgba(243,238,226,.97); color:#1d1a14; border-radius:12px; padding:10px 14px;
+          font-size:.88rem; line-height:1.4; font-family:system-ui, sans-serif; }
+  .fact b { font-family:"Source Serif 4", Georgia, serif; }
+  .fact .kick { margin-bottom:3px; }
+  .btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .ghost { margin-top:18px; font:inherit; font-weight:600; padding:12px 20px; min-height:48px; border-radius:999px; border:2px solid rgba(255,255,255,.4);
+           color:#fff; text-decoration:none; display:inline-flex; align-items:center; }
+  .ghost:hover, .ghost:focus-visible { border-color:#fff; }
+  .stage { container-type:size; }
+  @container (max-height:620px) {
+    #endOv { padding:14px; }
+    #endOv .sub { display:none; }
+    #endOv .stat { margin-top:4px; font-size:2rem; }
+    .fact { font-size:.8rem; padding:8px 12px; margin-top:8px; }
+    .btns { gap:8px; }
+    #endOv .play, .ghost { margin-top:10px; }
+    .ghost { padding:10px 16px; }
+    #startOv .sub { margin:6px 0 10px; }
+    .legend { gap:6px; }
+    .legend div { font-size:.86rem; }
+    #startOv h2 { font-size:1.9rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">← Alle spill</a>
+  <span class="date">14. desember 2026</span>
+</header>
+<h1>Juletoget</h1>
+<p class="lede">Ildsjeler pyntet lokaltoget mellom Arendal og Nelaug til jul, og billettene ble revet vekk. Nå er du konduktøren.</p>
+
+<a class="pill" href="https://www.nrk.no/sorlandet/gjorde-lokaltoget-til-juletog_-_-stinn-brakke-med-en-gang-1.18096288" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 5.5h8M4 8h8M4 10.5h5" stroke="currentColor" stroke-width="1.6"/></svg><span><b>NRK:</b> Gjorde lokaltoget til juletog →</span></a>
+<div class="layout">
+<div class="col">
+<div class="stage" id="stage">
+  <canvas id="c" aria-label="Serveringsspill: konduktøren serverer kakao og pepperkaker på juletoget"></canvas>
+  <div class="overlay" id="startOv">
+    <h2>Juletoget</h2>
+    <p class="sub">Arendal – Froland – Bøylefoss – Nelaug.<br>Vogna er stappfull. Hold julestemningen oppe!</p>
+    <div class="legend">
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M14 9c0-3 3-3 3-6M21 9c0-3 3-3 3-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/><path d="M9 12h20v14a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#e8e2d4"/><path d="M29 15h3a4 4 0 0 1 0 8h-3" stroke="#e8e2d4" stroke-width="3" fill="none"/><ellipse cx="19" cy="13" rx="9" ry="2.4" fill="#6b3a1f"/><path d="M9 19h20v3H9z" fill="#d3283a"/></svg><span><b>Kakao</b> fyller du på brettet ved disken foran i vogna.</span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 32 6 18a7.5 7.5 0 0 1 14-9 7.5 7.5 0 0 1 14 9z" fill="#b8692c"/><path d="M20 28 9.5 17.5a5 5 0 0 1 10.5-6 5 5 0 0 1 10.5 6z" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="3 2.4"/><circle cx="20" cy="19" r="2" fill="#d3283a"/></svg><span><b>Pepperkaker</b> henter du fra tralla bakerst.</span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M5 9h30v6a3 3 0 0 0 0 6v6H5v-6a3 3 0 0 0 0-6z" fill="#f2c84b"/><path d="M14 9v18" stroke="#b8862a" stroke-dasharray="2 2"/><circle cx="25" cy="18" r="3.2" fill="#2a0d14"/></svg><span><b>Billetter</b> klipper du bare ved å gå forbi.</span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="20" cy="18" r="13" fill="#fff"/><circle cx="20" cy="18" r="13" fill="none" stroke="#e23b3b" stroke-width="3" stroke-dasharray="58 100" transform="rotate(-90 20 18)"/><circle cx="16" cy="16" r="1.6" fill="#2a0d14"/><circle cx="24" cy="16" r="1.6" fill="#2a0d14"/><path d="M15 23q5-4 10 0" stroke="#2a0d14" stroke-width="1.8" fill="none"/></svg><span><b>Ringen</b> viser tålmodigheten. Går den tom, synker julestemningen.</span></div>
+    </div>
+    <button class="play" id="startBtn">Alle om bord!</button>
+  </div>
+  <div class="overlay hidden" id="endOv">
+    <h2 id="endTitle">Framme på Nelaug!</h2>
+    <div class="stat" id="endScore">0</div>
+    <div class="statsub" id="endServed"></div>
+    <div class="record" id="endRecord"></div>
+    <p class="sub" id="endTip"></p>
+    <div class="fact"><div class="kick">I virkeligheten</div><span id="endFact"></span></div>
+    <div class="btns"><button class="play" id="againBtn">Ny tur</button><a class="ghost" href="https://www.nrk.no/sorlandet/gjorde-lokaltoget-til-juletog_-_-stinn-brakke-med-en-gang-1.18096288" target="_blank" rel="noopener">Les saken hos NRK</a></div>
+  </div>
+  <button class="mute" id="muteBtn" aria-label="Slå lyd av" aria-pressed="false">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path id="waves" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>
+  </button>
+</div>
+
+<div class="keys">
+  <span><kbd>↑</kbd> <kbd>↓</kbd> / <kbd>W</kbd> <kbd>S</kbd> gå i midtgangen</span>
+  <span>Mobil: trykk eller hold der du vil gå</span>
+  <span>Stå stille ved disken eller tralla for å fylle brettet</span>
+</div>
+
+</div>
+<aside class="clip" aria-label="Nyheten bak spillet">
+  <div class="kick"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 5.5h8M4 8h8M4 10.5h5" stroke="currentColor" stroke-width="1.6"/></svg> Nyheten bak spillet</div>
+  <h3>Gjorde lokaltoget til juletog: – Stinn brakke med én gang</h3>
+  <p>Ildsjeler i Arendalsbanen Utvikling pyntet lokaltoget mellom Arendal og Nelaug med julelys. Konduktører i gamle uniformer serverte kakao og pepperkaker. Dagen etter at turene ble lagt ut, var 180 billetter solgt, og begge lørdagsturene ble utsolgt.</p>
+  <div class="meta"><span>NRK Sørlandet · 14. des.</span><a href="https://www.nrk.no/sorlandet/gjorde-lokaltoget-til-juletog_-_-stinn-brakke-med-en-gang-1.18096288" target="_blank" rel="noopener">Les saken →</a></div>
+</aside>
+</div>
+
+<script src="../leaderboard.js"></script>
+<script>
+{
+const W = 440, H = 640;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const bg = document.createElement('canvas'), bctx = bg.getContext('2d');
+const land = document.createElement('canvas'), lctx = land.getContext('2d');
+const startOv = document.getElementById('startOv'), endOv = document.getElementById('endOv');
+const muteBtn = document.getElementById('muteBtn');
+let dpr = 1;
+const LAND_H = 640;
+function resize() {
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = bg.width = W * dpr; cv.height = bg.height = H * dpr;
+  land.width = 40 * dpr; land.height = LAND_H * dpr;
+  drawBackground(); drawLand();
+}
+
+// ---------- helpers ----------
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function rr(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+const fmt = n => Math.round(n).toLocaleString('nb-NO');
+const FONT = '"Fredoka", system-ui, sans-serif';
+function hash(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function shade(hex, k) {
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  if (k > 0) { r += (255 - r) * k; g += (255 - g) * k; b += (255 - b) * k; } else { r *= 1 + k; g *= 1 + k; b *= 1 + k; }
+  return `rgb(${r | 0},${g | 0},${b | 0})`;
+}
+
+// ---------- layout ----------
+const WALL = 34;                                  // window wall width on each side
+const AISLE_X = 220;
+const ROWS_Y = [172, 256, 340, 424, 508];
+const SEAT_X = [74, 138, 302, 366];
+const CY_MIN = 156, CY_MAX = 584;                 // conductor feet range
+const KAKAO_ZONE = 166, KAKE_ZONE = 552;
+const TRAY_MAX = 3;
+const STATIONS = ['Arendal', 'Froland', 'Bøylefoss', 'Nelaug'];
+const LEG = [44, 50, 56], STOP = 5.2;
+const PATIENCE = [21, 17.5, 14.5];
+const WAIT = [[6.5, 11], [5, 9], [4, 7.5]];
+const SEATS_TARGET = [8, 12, 15];
+
+// ---------- people ----------
+const SKINS = ['#f2cfb0', '#e7b48f', '#c98d66', '#f6dcc6', '#a8704c', '#efc2a2', '#8a5a3c'];
+const HAIRS = ['#3a2414', '#c89a52', '#1d1a18', '#8a4a22', '#e2c27a', '#b8b2ac', '#5a3a26'];
+const COATS = ['#2f6b52', '#c8283a', '#2c4f8a', '#e7c36a', '#7b3f8e', '#d86b2a', '#e9e3d6', '#3b3f4f', '#9c2b47'];
+let lookId = 0;
+function makeLook() {
+  const id = ++lookId * 7 + Math.floor(Math.random() * 1000);
+  const r = () => hash(id + Math.random() * 99);
+  const kid = Math.random() < .32, old = !kid && Math.random() < .25;
+  const hatR = Math.random();
+  return {
+    kid, old, skin: pick(SKINS), hair: old ? pick(['#d8d4cf', '#b8b2ac', '#efeae4']) : pick(HAIRS), coat: pick(COATS),
+    hat: kid ? (hatR < .55 ? 'nisse' : hatR < .85 ? 'lue' : 'none') : (hatR < .22 ? 'nisse' : hatR < .5 ? 'lue' : 'none'),
+    hatCol: pick(['#c8283a', '#2f6b52', '#2c4f8a', '#e7c36a', '#f2f2f2']),
+    scarf: Math.random() < .5 ? pick(['#c8283a', '#f2f2f2', '#2f6b52', '#e7c36a']) : null,
+    glasses: old ? Math.random() < .7 : Math.random() < .15, beard: !kid && Math.random() < .2, bun: old && Math.random() < .5,
+    long: !kid && Math.random() < .4, r: r(),
+  };
+}
+
+function drawPassenger(c, p, t) {
+  const L = p.look, sc = L.kid ? .9 : 1.1;
+  const a = p.appear;
+  if (a <= 0) return;
+  c.save(); c.globalAlpha = clamp(a, 0, 1);
+  const happy = p.state === 'happy', grumpy = p.state === 'grumpy', want = p.state === 'want';
+  const frac = want ? p.pat / p.patMax : 1;
+  const jig = happy ? Math.abs(Math.sin(t * 9 + p.phase)) * 2.5 : 0;
+  const sway = Math.sin(s.sway + p.phase) * 1.2 * s.speed;
+  c.translate(p.x + sway, p.y + 10 - jig + (1 - a) * 8); c.scale(sc, sc);
+  // shoulders / coat
+  const g = c.createLinearGradient(-20, 0, 20, 0); g.addColorStop(0, shade(L.coat, .18)); g.addColorStop(.55, L.coat); g.addColorStop(1, shade(L.coat, -.35));
+  c.fillStyle = g; c.beginPath(); c.moveTo(-21, 22); c.quadraticCurveTo(-22, -4, -9, -8); c.lineTo(9, -8); c.quadraticCurveTo(22, -4, 21, 22); c.closePath(); c.fill();
+  if (L.long) { c.fillStyle = L.hair; c.beginPath(); c.ellipse(-10, -6, 5, 10, .2, 0, 7); c.ellipse(10, -6, 5, 10, -.2, 0, 7); c.fill(); }
+  if (L.scarf) { c.fillStyle = L.scarf; rr(c, -11, -10, 22, 7, 3.5); c.fill(); c.fillRect(4, -5, 6, 14); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(4, 4, 6, 2); }
+  // hands + held item
+  if (p.hold) {
+    const hy = 6;
+    if (p.hold === 'kakao') drawMug(c, 0, hy, .8, t, true); else drawCookie(c, 0, hy + 2, .62);
+    c.fillStyle = L.skin; c.beginPath(); c.arc(-9, hy + 4, 3.6, 0, 7); c.arc(9, hy + 4, 3.6, 0, 7); c.fill();
+  }
+  // head
+  const hy = -21;
+  c.fillStyle = L.skin; c.beginPath(); c.arc(0, hy, 12, 0, 7); c.fill();
+  c.fillStyle = 'rgba(0,0,0,.08)'; c.beginPath(); c.arc(3, hy + 2, 11, -.6, 1.8); c.fill();
+  // hair
+  if (L.hat === 'none') {
+    c.fillStyle = L.hair; c.beginPath(); c.arc(0, hy - 2, 12.4, Math.PI * 1.02, Math.PI * 1.98); c.fill();
+    if (L.bun) { c.beginPath(); c.arc(0, hy - 14, 5.5, 0, 7); c.fill(); }
+  }
+  // cheeks
+  c.fillStyle = grumpy ? 'rgba(230,60,60,.45)' : 'rgba(240,110,110,.35)';
+  c.beginPath(); c.arc(-7, hy + 4, 2.8, 0, 7); c.arc(7, hy + 4, 2.8, 0, 7); c.fill();
+  // eyes
+  c.fillStyle = '#2a1418'; c.strokeStyle = '#2a1418'; c.lineWidth = 1.5; c.lineCap = 'round';
+  const blink = ((t + p.phase * 3) % 3.7) < .12;
+  if (happy) { c.beginPath(); c.arc(-4.5, hy, 2.4, Math.PI * 1.15, Math.PI * 1.85); c.arc(4.5, hy, 2.4, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
+  else if (p.state === 'sleep' || blink) { c.beginPath(); c.moveTo(-7, hy); c.lineTo(-2.5, hy); c.moveTo(2.5, hy); c.lineTo(7, hy); c.stroke(); }
+  else { c.beginPath(); c.arc(-4.5, hy - .5, 1.7, 0, 7); c.arc(4.5, hy - .5, 1.7, 0, 7); c.fill(); }
+  // brows when cross
+  if (grumpy || (want && frac < .35)) { c.beginPath(); c.moveTo(-7.5, hy - 5.5); c.lineTo(-2.5, hy - 3.8); c.moveTo(7.5, hy - 5.5); c.lineTo(2.5, hy - 3.8); c.stroke(); }
+  if (L.glasses) { c.strokeStyle = '#4a3a30'; c.lineWidth = 1.1; c.beginPath(); c.arc(-4.5, hy - .5, 3.6, 0, 7); c.moveTo(8.1, hy - .5); c.arc(4.5, hy - .5, 3.6, 0, 7); c.moveTo(-.9, hy - .8); c.lineTo(.9, hy - .8); c.stroke(); }
+  // mouth
+  c.strokeStyle = '#6a2228'; c.lineWidth = 1.5;
+  if (happy) { c.fillStyle = '#7a2a30'; c.beginPath(); c.arc(0, hy + 5, 3.6, 0, Math.PI); c.fill(); }
+  else if (grumpy) { c.beginPath(); c.arc(0, hy + 9, 3.4, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
+  else if (want && frac < .35) { c.beginPath(); c.moveTo(-3, hy + 6.5); c.lineTo(3, hy + 6); c.stroke(); }
+  else { c.beginPath(); c.arc(0, hy + 4.5, 2.8, .25, Math.PI - .25); c.stroke(); }
+  if (L.beard) { c.fillStyle = L.hair; c.beginPath(); c.moveTo(-10, hy + 2); c.quadraticCurveTo(0, hy + 20, 10, hy + 2); c.quadraticCurveTo(0, hy + 8, -10, hy + 2); c.fill(); }
+  // hats
+  if (L.hat === 'nisse') {
+    c.fillStyle = '#c8283a'; c.beginPath(); c.moveTo(-12, hy - 6); c.quadraticCurveTo(-4, hy - 30, 14, hy - 26 + Math.sin(t * 2 + p.phase) * 2); c.quadraticCurveTo(6, hy - 18, 12, hy - 6); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.12)'; c.beginPath(); c.moveTo(2, hy - 8); c.quadraticCurveTo(6, hy - 18, 14, hy - 26); c.quadraticCurveTo(8, hy - 14, 12, hy - 6); c.fill();
+    c.fillStyle = '#fbf6ee'; rr(c, -13.5, hy - 9, 27, 6, 3); c.fill(); c.beginPath(); c.arc(15, hy - 26 + Math.sin(t * 2 + p.phase) * 2, 4, 0, 7); c.fill();
+  } else if (L.hat === 'lue') {
+    c.fillStyle = L.hatCol; c.beginPath(); c.arc(0, hy - 3, 12.6, Math.PI, 0); c.fill();
+    c.fillStyle = shade(L.hatCol, -.2); rr(c, -13, hy - 5, 26, 5, 2.5); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.5)'; for (let i = -9; i <= 9; i += 6) { c.beginPath(); c.arc(i, hy - 10, 1.3, 0, 7); c.fill(); }
+    c.fillStyle = shade(L.hatCol, .4); c.beginPath(); c.arc(0, hy - 17, 4.4, 0, 7); c.fill();
+  }
+  c.restore();
+}
+
+function drawMug(c, x, y, s, t, steam) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  if (steam) { c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1.6; c.lineCap = 'round';
+    for (const ox of [-3, 3]) { c.beginPath(); const ph = t * 4 + ox; c.moveTo(ox, -9); c.quadraticCurveTo(ox + Math.sin(ph) * 3, -14, ox, -19); c.stroke(); } }
+  c.fillStyle = '#efe8da'; c.beginPath(); c.moveTo(-7, -7); c.lineTo(7, -7); c.lineTo(6, 6); c.quadraticCurveTo(0, 9, -6, 6); c.closePath(); c.fill();
+  c.strokeStyle = '#efe8da'; c.lineWidth = 2.6; c.beginPath(); c.arc(8, -1, 3.5, -1.4, 1.4); c.stroke();
+  c.fillStyle = '#c8283a'; c.fillRect(-6.6, -1.5, 13.2, 3);
+  c.fillStyle = '#6b3a1f'; c.beginPath(); c.ellipse(0, -7, 7, 2, 0, 0, 7); c.fill();
+  c.fillStyle = '#fbf6ee'; c.beginPath(); c.arc(-2, -7.5, 1.6, 0, 7); c.arc(1.5, -7, 1.3, 0, 7); c.fill(); // marshmallow cream
+  c.restore();
+}
+function drawCookie(c, x, y, s) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.fillStyle = '#9a5220'; c.beginPath(); c.moveTo(0, 11); c.lineTo(-11, 0); c.arc(-5.5, -4, 7, Math.PI * .8, Math.PI * 1.95); c.arc(5.5, -4, 7, Math.PI * 1.05, Math.PI * .2); c.closePath(); c.fill();
+  c.fillStyle = '#c0753a'; c.beginPath(); c.moveTo(0, 9); c.lineTo(-9, 0); c.arc(-5, -3.5, 5.6, Math.PI * .8, Math.PI * 1.95); c.arc(5, -3.5, 5.6, Math.PI * 1.05, Math.PI * .2); c.closePath(); c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = 1.3; c.setLineDash([2.2, 1.8]); c.beginPath(); c.moveTo(0, 6); c.lineTo(-7, -.5); c.arc(-4.5, -3.4, 4, Math.PI * .85, Math.PI * 1.9); c.arc(4.5, -3.4, 4, Math.PI * 1.1, Math.PI * .15); c.closePath(); c.stroke(); c.setLineDash([]);
+  c.fillStyle = '#d3283a'; c.beginPath(); c.arc(0, -1, 1.8, 0, 7); c.fill();
+  c.restore();
+}
+function drawTicket(c, x, y, s, clipped) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.rotate(-.12);
+  c.fillStyle = '#f2c84b'; c.beginPath(); c.moveTo(-11, -7); c.lineTo(11, -7); c.lineTo(11, -2); c.arc(11, 0, 2, -Math.PI / 2, Math.PI / 2, true); c.lineTo(11, 7); c.lineTo(-11, 7); c.lineTo(-11, 2); c.arc(-11, 0, 2, Math.PI / 2, -Math.PI / 2, true); c.closePath(); c.fill();
+  c.strokeStyle = '#b8862a'; c.lineWidth = 1; c.setLineDash([1.6, 1.6]); c.beginPath(); c.moveTo(-4, -6); c.lineTo(-4, 6); c.stroke(); c.setLineDash([]);
+  c.fillStyle = '#b8862a'; c.fillRect(0, -3, 8, 1.4); c.fillRect(0, .4, 6, 1.4);
+  if (clipped) { c.fillStyle = '#2a0d14'; c.beginPath(); c.arc(-7.5, 0, 2.2, 0, 7); c.fill(); }
+  c.restore();
+}
+
+// ---------- the conductor ----------
+function drawConductor(c, t, k) {
+  const x = AISLE_X + Math.sin(s.sway) * 1.6 * s.speed, y = k.y;
+  const walk = k.moving ? Math.sin(t * 13) : 0;
+  c.save(); c.translate(x, y);
+  c.fillStyle = 'rgba(30,8,12,.35)'; c.beginPath(); c.ellipse(0, 2, 18, 5, 0, 0, 7); c.fill();
+  c.scale(1.06, 1.06);
+  // legs
+  c.fillStyle = '#1b2138'; rr(c, -9, -24 + Math.max(0, walk) * 2.5, 8, 24, 3); c.fill(); rr(c, 1, -24 + Math.max(0, -walk) * 2.5, 8, 24, 3); c.fill();
+  c.fillStyle = '#120f14'; rr(c, -11, -4 + Math.max(0, walk) * 1.5, 11, 6, 3); c.fill(); rr(c, 0, -4 + Math.max(0, -walk) * 1.5, 11, 6, 3); c.fill();
+  // coat (old uniform: navy with gold buttons and red piping)
+  const bob = Math.abs(walk) * 1.5;
+  c.translate(0, -bob);
+  let g = c.createLinearGradient(-16, 0, 16, 0); g.addColorStop(0, '#3a4a7a'); g.addColorStop(.55, '#243262'); g.addColorStop(1, '#141c3c');
+  c.fillStyle = g; c.beginPath(); c.moveTo(-15, -18); c.quadraticCurveTo(-17, -52, -7, -57); c.lineTo(7, -57); c.quadraticCurveTo(17, -52, 15, -18); c.closePath(); c.fill();
+  c.strokeStyle = '#c8283a'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, -56); c.lineTo(0, -19); c.stroke();
+  c.fillStyle = '#ffd36a'; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(-4, -50 + i * 8, 1.6, 0, 7); c.arc(4, -50 + i * 8, 1.6, 0, 7); c.fill(); }
+  c.fillStyle = '#c8283a'; rr(c, -8, -59, 16, 5, 2); c.fill(); // collar
+  // ticket punch on a cord
+  c.strokeStyle = '#ffd36a'; c.lineWidth = 1; c.beginPath(); c.moveTo(-10, -55); c.quadraticCurveTo(-14, -38, -12, -30); c.stroke();
+  c.fillStyle = '#9aa2b4'; rr(c, -15, -31, 6, 8, 2); c.fill();
+  // arms holding the tray
+  c.strokeStyle = '#243262'; c.lineWidth = 7; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(-12, -50); c.quadraticCurveTo(-18, -38, -10, -36); c.moveTo(12, -50); c.quadraticCurveTo(20, -40, 14, -36); c.stroke();
+  // tray
+  const ty = -38;
+  c.fillStyle = '#7a4a26'; rr(c, -22, ty - 1, 44, 6, 3); c.fill();
+  c.fillStyle = '#a5683a'; rr(c, -22, ty - 3, 44, 4, 2); c.fill();
+  c.fillStyle = '#f2cfb0'; c.beginPath(); c.arc(-14, ty + 2, 3.6, 0, 7); c.arc(16, ty + 2, 3.6, 0, 7); c.fill();
+  // tray items
+  const slots = [-12, 0, 12];
+  for (let i = 0; i < k.tray.length; i++) {
+    const it = k.tray[i], sx = slots[i];
+    if (it === 'kakao') drawMug(c, sx, ty - 9, .62, t + i, true); else drawCookie(c, sx, ty - 8, .52);
+  }
+  // head
+  const hy = -68;
+  c.fillStyle = '#f2cfb0'; c.beginPath(); c.arc(0, hy, 11.5, 0, 7); c.fill();
+  c.fillStyle = 'rgba(0,0,0,.08)'; c.beginPath(); c.arc(3, hy + 2, 10.5, -.6, 1.8); c.fill();
+  // moustache + face
+  c.fillStyle = '#ece6dc'; c.beginPath(); c.ellipse(-4, hy + 5, 5, 2.4, .25, 0, 7); c.ellipse(4, hy + 5, 5, 2.4, -.25, 0, 7); c.fill();
+  c.fillStyle = 'rgba(240,110,110,.35)'; c.beginPath(); c.arc(-7, hy + 2, 2.5, 0, 7); c.arc(7, hy + 2, 2.5, 0, 7); c.fill();
+  const blink = (t % 3.1) < .12;
+  c.fillStyle = '#2a1418'; c.strokeStyle = '#2a1418'; c.lineWidth = 1.5;
+  if (blink) { c.beginPath(); c.moveTo(-6.5, hy - 2); c.lineTo(-2.5, hy - 2); c.moveTo(2.5, hy - 2); c.lineTo(6.5, hy - 2); c.stroke(); }
+  else { c.beginPath(); c.arc(-4.4, hy - 2, 1.7, 0, 7); c.arc(4.4, hy - 2, 1.7, 0, 7); c.fill(); }
+  c.fillStyle = '#ece6dc'; c.beginPath(); c.arc(-10.5, hy - 2, 3, 0, 7); c.arc(10.5, hy - 2, 3, 0, 7); c.fill(); // grey sideburns
+  // conductor cap with gold band
+  c.fillStyle = '#1b2448'; c.beginPath(); c.moveTo(-13, hy - 7); c.lineTo(-11, hy - 17); c.quadraticCurveTo(0, hy - 22, 11, hy - 17); c.lineTo(13, hy - 7); c.closePath(); c.fill();
+  c.fillStyle = '#ffd36a'; c.fillRect(-12.6, hy - 10, 25.2, 3);
+  c.fillStyle = '#0e1430'; c.beginPath(); c.ellipse(0, hy - 6, 14, 3.4, 0, 0, Math.PI); c.fill();
+  c.fillStyle = '#ffd36a'; c.beginPath(); c.arc(0, hy - 14, 2.4, 0, 7); c.fill();
+  c.restore();
+}
+
+// ---------- static background: carriage interior ----------
+function drawBackground() {
+  const c = bctx; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // wooden floor
+  let g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#5a3020'); g.addColorStop(.5, '#7a4630'); g.addColorStop(1, '#5a3020');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.strokeStyle = 'rgba(40,16,10,.35)'; c.lineWidth = 1;
+  for (let x = WALL; x < W - WALL; x += 18) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+  for (let i = 0; i < 60; i++) { const x = WALL + Math.floor(hash(i) * 21) * 18, y = hash(i + 50) * H; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 18, y); c.stroke(); }
+  // aisle runner
+  const ax0 = AISLE_X - 34, ax1 = AISLE_X + 34;
+  g = c.createLinearGradient(ax0, 0, ax1, 0); g.addColorStop(0, '#7a1424'); g.addColorStop(.5, '#a01e32'); g.addColorStop(1, '#7a1424');
+  c.fillStyle = g; c.fillRect(ax0, 0, ax1 - ax0, H);
+  c.fillStyle = '#e2b54e'; c.fillRect(ax0 + 4, 0, 2, H); c.fillRect(ax1 - 6, 0, 2, H);
+  c.fillStyle = 'rgba(226,181,78,.35)';
+  for (let y = 10; y < H; y += 28) { c.beginPath(); c.moveTo(AISLE_X, y); c.lineTo(AISLE_X + 8, y + 8); c.lineTo(AISLE_X, y + 16); c.lineTo(AISLE_X - 8, y + 8); c.closePath(); c.fill(); }
+  // seats (backrests) for every row
+  for (const ry of ROWS_Y) for (const sx of SEAT_X) drawSeat(c, sx, ry);
+  // side walls (between windows) with wood panelling
+  for (const side of [0, 1]) {
+    const x0 = side ? W - WALL : 0;
+    g = c.createLinearGradient(x0, 0, x0 + WALL, 0);
+    if (side) { g.addColorStop(0, '#d8c09a'); g.addColorStop(1, '#a08058'); } else { g.addColorStop(0, '#a08058'); g.addColorStop(1, '#d8c09a'); }
+    c.fillStyle = g; c.fillRect(x0, 0, WALL, H);
+  }
+  // front wall + kakao counter
+  g = c.createLinearGradient(0, 0, 0, 120); g.addColorStop(0, '#4a1a22'); g.addColorStop(1, '#6a2a30');
+  c.fillStyle = g; c.fillRect(WALL, 0, W - WALL * 2, 70);
+  // doorway in front wall
+  c.fillStyle = '#2a0d14'; rr(c, AISLE_X - 26, 12, 52, 56, 6); c.fill();
+  c.fillStyle = '#c7d9e8'; rr(c, AISLE_X - 16, 20, 32, 22, 5); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.5)'; c.fillRect(AISLE_X - 13, 23, 8, 16);
+  // back wall
+  g = c.createLinearGradient(0, H - 40, 0, H); g.addColorStop(0, '#6a2a30'); g.addColorStop(1, '#3a1218');
+  c.fillStyle = g; c.fillRect(WALL, H - 26, W - WALL * 2, 26);
+  // counter (left of the door) and trolley spot drawn dynamically
+}
+function drawSeat(c, x, y) {
+  // backrest behind the passenger, cushion edge in front
+  c.fillStyle = 'rgba(30,8,12,.3)'; rr(c, x - 28, y - 30, 58, 62, 10); c.fill();
+  let g = c.createLinearGradient(x - 28, 0, x + 28, 0); g.addColorStop(0, '#2f6b52'); g.addColorStop(.5, '#3d8566'); g.addColorStop(1, '#244f3e');
+  c.fillStyle = g; rr(c, x - 28, y - 34, 56, 46, 12); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.12)'; rr(c, x - 24, y - 31, 48, 8, 5); c.fill();
+  c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 1; for (let i = -16; i <= 16; i += 8) { c.beginPath(); c.moveTo(x + i, y - 26); c.lineTo(x + i, y + 8); c.stroke(); }
+  // white headrest cloth
+  c.fillStyle = '#efe7d6'; rr(c, x - 14, y - 36, 28, 10, 3); c.fill();
+  c.fillStyle = '#c8283a'; c.fillRect(x - 14, y - 29, 28, 1.5);
+}
+function drawSeatFront(c, x, y) {
+  let g = c.createLinearGradient(0, y + 16, 0, y + 34); g.addColorStop(0, '#3d8566'); g.addColorStop(1, '#1d3f31');
+  c.fillStyle = g; rr(c, x - 29, y + 16, 58, 16, 7); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.14)'; rr(c, x - 26, y + 17, 52, 4, 2); c.fill();
+}
+
+// landscape strip (seen through the windows), scrolls past
+function drawLand() {
+  const c = lctx; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  let g = c.createLinearGradient(0, 0, 40, 0); g.addColorStop(0, '#eef4fc'); g.addColorStop(1, '#c9daee');
+  c.fillStyle = g; c.fillRect(0, 0, 40, LAND_H);
+  // snowdrifts
+  for (let i = 0; i < 30; i++) { const y = hash(i + 3) * LAND_H; c.fillStyle = 'rgba(170,195,225,.35)'; c.beginPath(); c.ellipse(hash(i + 9) * 40, y, 14, 4, 0, 0, 7); c.fill(); }
+  // fence posts along the line
+  c.fillStyle = '#7a5a42'; for (let y = 4; y < LAND_H; y += 26) c.fillRect(4, y, 3, 6);
+  // spruce trees from above (wrapping)
+  for (let i = 0; i < 34; i++) {
+    const x = 6 + hash(i + 77) * 32, y = hash(i + 177) * LAND_H, r = 7 + hash(i + 277) * 7;
+    for (const yy of [y, y - LAND_H, y + LAND_H]) {
+      c.fillStyle = 'rgba(80,100,140,.25)'; c.beginPath(); c.ellipse(x + 5, yy + 4, r, r * .8, 0, 0, 7); c.fill();
+      c.fillStyle = '#1f4a3a'; c.beginPath(); for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, rad = k % 2 ? r * .6 : r; c.lineTo(x + Math.cos(a) * rad, yy + Math.sin(a) * rad); } c.closePath(); c.fill();
+      c.fillStyle = '#2f6b52'; c.beginPath(); c.arc(x - 1, yy - 1, r * .5, 0, 7); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(x - 3, yy - 3, r * .35, 0, 7); c.fill();
+    }
+  }
+  // a red cabin
+  const cy = 300; c.fillStyle = 'rgba(80,100,140,.3)'; c.fillRect(20, cy + 4, 18, 22); c.fillStyle = '#a3262e'; c.fillRect(16, cy, 18, 22);
+  c.fillStyle = '#f7f9ff'; c.fillRect(16, cy, 18, 6); c.fillStyle = '#ffe9a8'; c.fillRect(19, cy + 10, 4, 4);
+}
+
+// ---------- sound ----------
+let ac = null, muted = false;
+function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} return ac; }
+function tone(freq, dur, type, vol, slide, delay) {
+  if (muted || !audio()) return;
+  try {
+    const t0 = ac.currentTime + (delay || 0);
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t0);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + dur + .02);
+  } catch (e) {}
+}
+function noise(dur, vol, freq, q, delay, type) {
+  if (muted || !audio()) return;
+  try {
+    const t0 = ac.currentTime + (delay || 0);
+    const b = ac.createBuffer(1, Math.max(1, ac.sampleRate * dur | 0), ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = q || 1; g.gain.value = vol; src.buffer = b;
+    src.connect(f).connect(g).connect(ac.destination); src.start(t0);
+  } catch (e) {}
+}
+// a little music-box tune (original), played softly while the train runs
+const TUNE = [72, 76, 79, 76, 77, 74, 71, 74, 72, 76, 79, 84, 83, 79, 77, 74, 76, 72, 74, 71, 72, 0, 67, 0];
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const sfx = {
+  clack: v => { noise(.05, .22 * v, 260, 1.2, 0, 'lowpass'); noise(.05, .18 * v, 220, 1.2, .11, 'lowpass'); },
+  box: m => { if (m) { tone(mtof(m), .5, 'triangle', .035); tone(mtof(m) * 2, .25, 'sine', .012); } },
+  pour: () => { noise(.22, .16, 900, 2); tone(520, .12, 'sine', .05, 780, .05); },
+  grab: () => { noise(.05, .25, 3200, 2); tone(880, .06, 'triangle', .06); },
+  full: () => tone(300, .12, 'triangle', .07, 260),
+  serve: m => { const b = 1 + Math.min(m, 4) * .06; tone(1568 * b, .35, 'triangle', .1); tone(2093 * b, .4, 'sine', .06, 0, .06); noise(.12, .07, 7000, 3, .02); },
+  stamp: () => { tone(1900, .04, 'square', .07); noise(.04, .3, 2400, 1.5, .02); },
+  grumpy: () => { tone(220, .28, 'sawtooth', .06, 150); tone(180, .3, 'triangle', .07, 120, .05); },
+  want: () => tone(1320, .08, 'sine', .04, 1500),
+  chime: () => { tone(988, .5, 'sine', .1); tone(784, .7, 'sine', .1, 0, .35); },
+  brake: () => noise(1.2, .12, 3800, .6),
+  whistle: () => { if (muted || !audio()) return; try { const t0 = ac.currentTime, o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o2.type = 'sine'; o.frequency.value = 880; o2.frequency.value = 1108;
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.09, t0 + .05); g.gain.setValueAtTime(.09, t0 + .55); g.gain.exponentialRampToValueAtTime(.0001, t0 + .8);
+    o.connect(g); o2.connect(g); g.connect(ac.destination); o.start(t0); o2.start(t0); o.stop(t0 + .82); o2.stop(t0 + .82); } catch (e) {} },
+  fanfare: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, .45, 'triangle', .09, 0, i * .12)); },
+  sad: () => { [392, 349, 311].forEach((f, i) => tone(f, .5, 'triangle', .08, 0, i * .2)); },
+};
+muteBtn.addEventListener('click', () => {
+  muted = !muted; muteBtn.setAttribute('aria-pressed', muted);
+  muteBtn.setAttribute('aria-label', muted ? 'Slå lyd på' : 'Slå lyd av');
+  document.getElementById('waves').setAttribute('d', muted ? 'M16 9l6 6M22 9l-6 6' : 'M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12');
+});
+
+// ---------- state ----------
+let s = null, last = 0;
+let best = 0; try { best = +localStorage.getItem('juletogBest') || 0; } catch (e) {}
+
+function reset() {
+  s = { running: false, done: false, t: 0, score: 0, combo: 0, maxCombo: 0, spirit: 70,
+        leg: 0, legT: 0, phase: 'run', stopT: 0, speed: 0, scroll: 0, sway: 0, clackT: 0, noteT: 0, noteI: 0,
+        k: { y: 330, ty: null, moving: false, tray: [], fillT: 0, serveCD: 0, dir: 0 },
+        pass: [], served: { kakao: 0, kake: 0, billett: 0 }, grumps: 0, boarded: 0,
+        parts: [], texts: [], flies: [], banner: null, shake: 0, flash: 0, flashCol: '255,210,120', endReason: '' };
+  // the first passengers board in Arendal
+  for (let i = 0; i < SEATS_TARGET[0]; i++) board(true);
+}
+function seats() { const a = []; for (let r = 0; r < ROWS_Y.length; r++) for (let c = 0; c < SEAT_X.length; c++) a.push({ r, c }); return a; }
+function board(initial) {
+  const free = seats().filter(st => !s.pass.some(p => p.r === st.r && p.c === st.c && p.state !== 'gone'));
+  if (!free.length) return;
+  const st = pick(free);
+  s.pass.push({ r: st.r, c: st.c, x: SEAT_X[st.c], y: ROWS_Y[st.r], look: makeLook(), phase: Math.random() * 6,
+    state: 'idle', req: null, pat: 0, patMax: 1, timer: initial ? rand(.6, 7) : rand(.8, 2.6), ticket: false, hold: null, holdT: 0,
+    appear: initial ? 1 : 0, leaving: false, asks: 0 });
+  s.boarded++;
+}
+
+function burst(x, y, n, col, sp, up) {
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = rand(.4, 1) * (sp || 120);
+    s.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (up || 40), life: rand(.4, .8), max: .8, r: rand(1.2, 3), col, g: 220 }); }
+}
+function sparkle(x, y, n) { for (let i = 0; i < n; i++) s.parts.push({ x: x + rand(-14, 14), y: y + rand(-10, 10), vx: rand(-20, 20), vy: rand(-60, -20), life: rand(.6, 1.1), max: 1.1, r: rand(2, 3.6), col: 'star', g: 0 }); }
+function floatText(x, y, txt, col, size) { s.texts.push({ x, y, txt, col, size: size || 16, life: 1 }); }
+function banner(txt, sub, col) { s.banner = { txt, sub, col, life: 2.4 }; }
+const mult = () => Math.min(4, 1 + Math.floor(s.combo / 5));
+
+// ---------- input ----------
+const keys = new Set();
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (!s || !s.running) {
+    if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button, input, a')) { e.preventDefault(); start(); }
+    return;
+  }
+  if (['arrowup', 'arrowdown', 'w', 's', ' '].includes(k)) { e.preventDefault(); keys.add(k); s.k.ty = null; }
+});
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+addEventListener('blur', () => keys.clear());
+let pointerDown = false;
+function toGameY(e) { const r = cv.getBoundingClientRect(); return (e.clientY - r.top) / r.height * H; }
+function setTarget(e) {
+  if (!s || !s.running) return;
+  let y = toGameY(e);
+  // tapping near the counter or trolley walks all the way there
+  if (y < 150) y = CY_MIN; else if (y > 548) y = CY_MAX; else y += 20; // tap on a passenger's face: stand in their row
+  s.k.ty = clamp(y, CY_MIN, CY_MAX);
+}
+cv.addEventListener('pointerdown', e => { e.preventDefault(); pointerDown = true; try { cv.setPointerCapture(e.pointerId); } catch (err) {} setTarget(e); });
+cv.addEventListener('pointermove', e => { if (pointerDown) setTarget(e); });
+addEventListener('pointerup', () => { pointerDown = false; });
+addEventListener('pointercancel', () => { pointerDown = false; });
+
+// ---------- start / end ----------
+function start() {
+  reset(); s.running = true;
+  window.Leaderboard?.start();
+  startOv.classList.add('hidden'); endOv.classList.add('hidden');
+  try { audio(); if (ac && ac.state === 'suspended') ac.resume(); } catch (e) {}
+  sfx.whistle();
+  banner('Avgang Arendal', 'Neste stasjon: Froland', '#ffd36a');
+  cv.focus && cv.focus();
+}
+document.getElementById('startBtn').addEventListener('click', start);
+document.getElementById('againBtn').addEventListener('click', start);
+
+function endGame(reason) {
+  if (!s.running) return;
+  s.running = false; s.done = true; s.endReason = reason;
+  keys.clear(); pointerDown = false;
+  if (reason === 'arrived') s.score += Math.round(s.spirit) * 10;
+  const newBest = s.score > best;
+  if (newBest) { best = s.score; try { localStorage.setItem('juletogBest', best); } catch (e) {} }
+  window.Leaderboard?.finish(Math.round(s.score));
+  if (reason === 'arrived') sfx.fanfare(); else sfx.sad();
+  const sv = s.served, total = sv.kakao + sv.kake;
+  setTimeout(() => {
+    document.getElementById('endTitle').textContent = reason === 'arrived' ? 'Framme på Nelaug!' : 'Julestemningen sprakk';
+    document.getElementById('endScore').textContent = fmt(s.score) + ' poeng';
+    document.getElementById('endServed').textContent = sv.kakao + ' kakao · ' + sv.kake + ' pepperkaker · ' + sv.billett + ' billetter klippet';
+    document.getElementById('endRecord').textContent = newBest ? 'Ny rekord!' : 'Rekord: ' + fmt(best) + ' poeng';
+    const where = reason === 'arrived' ? 'helt fram til Nelaug' : 'før ' + STATIONS[Math.min(3, s.leg + 1)];
+    document.getElementById('endFact').innerHTML = 'Du serverte <b>' + sv.kakao + ' kopper kakao og ' + sv.kake + ' pepperkaker</b> ' + where + '. På det ekte juletoget mellom Arendal og Nelaug serverte konduktører i gamle uniformer kakao og pepperkaker, og <b>180 billetter</b> var solgt dagen etter at turene ble lagt ut. Arrangørene håper det blir en tradisjon.';
+    document.getElementById('endTip').textContent = reason === 'arrived'
+      ? (s.grumps === 0 ? 'Ingen sure fjes på hele turen. Sjeldent!' : 'Tips: hent både kakao og pepperkaker på samme runde.')
+      : 'Tips: billettene klipper du bare ved å gå forbi, så ta dem på veien.';
+    endOv.classList.remove('hidden');
+    document.getElementById('againBtn').focus();
+  }, reason === 'arrived' ? 1200 : 900);
+}
+
+// ---------- update ----------
+function update(dt) {
+  s.t += dt;
+  s.shake = Math.max(0, s.shake - dt); s.flash = Math.max(0, s.flash - dt * 1.6);
+  if (s.banner) { s.banner.life -= dt; if (s.banner.life <= 0) s.banner = null; }
+
+  if (s.running) {
+    // ----- the journey -----
+    if (s.phase === 'run') {
+      s.legT += dt;
+      const left = LEG[s.leg] - s.legT;
+      const target = left < 3.2 ? clamp(left / 3.2, .05, 1) : 1;
+      s.speed = lerp(s.speed, target, dt * (target < s.speed ? 2.2 : 1.1));
+      if (left < 3.2 && !s.braking) { s.braking = true; sfx.brake(); }
+      if (left <= 0) arrive();
+    } else {
+      s.stopT += dt; s.speed = lerp(s.speed, 0, dt * 4);
+      if (s.stopT > 1.4 && s.toBoard > 0) { s.boardT -= dt; if (s.boardT <= 0) { board(false); s.toBoard--; s.boardT = .35; } }
+      if (s.stopT >= STOP) depart();
+    }
+    s.scroll = (s.scroll + s.speed * 260 * dt) % LAND_H;
+    s.sway += dt * (1.8 + s.speed * 2.4);
+    // clackety-clack and music box
+    s.clackT -= dt * (0.3 + s.speed);
+    if (s.clackT <= 0 && s.speed > .08) { s.clackT = .78; sfx.clack(s.speed); }
+    s.noteT -= dt;
+    if (s.noteT <= 0) { s.noteT = .3; sfx.box(TUNE[s.noteI++ % TUNE.length]); }
+
+    // ----- the conductor -----
+    const k = s.k;
+    let vy = 0;
+    if (keys.has('arrowup') || keys.has('w')) vy -= 1;
+    if (keys.has('arrowdown') || keys.has('s')) vy += 1;
+    const SPD = 250;
+    if (vy) { k.y += vy * SPD * dt; k.moving = true; k.dir = vy; }
+    else if (k.ty != null) {
+      const d = k.ty - k.y;
+      if (Math.abs(d) < 2) { k.y = k.ty; k.moving = false; }
+      else { k.y += Math.sign(d) * Math.min(Math.abs(d), SPD * dt); k.moving = true; k.dir = Math.sign(d); }
+    } else k.moving = false;
+    k.y = clamp(k.y, CY_MIN, CY_MAX);
+
+    // filling the tray at the counter (front) or the trolley (back)
+    const atKakao = k.y <= KAKAO_ZONE, atKake = k.y >= KAKE_ZONE;
+    if (atKakao || atKake) {
+      k.fillT += dt;
+      if (k.fillT >= .28) {
+        k.fillT = 0;
+        if (k.tray.length < TRAY_MAX) {
+          const it = atKakao ? 'kakao' : 'kake'; k.tray.push(it);
+          if (it === 'kakao') { sfx.pour(); burst(AISLE_X - 60, 88, 6, 'rgba(255,255,255,.9)', 50, 60); }
+          else { sfx.grab(); burst(AISLE_X + 4, 590, 6, 'rgba(230,160,90,1)', 80); }
+          floatText(AISLE_X + 34, k.y - 92, it === 'kakao' ? '+ kakao' : '+ pepperkake', '#fff1cf', 13);
+        } else if (!k.fullShown) { k.fullShown = true; sfx.full(); floatText(AISLE_X, k.y - 96, 'Brettet er fullt', '#ffd36a', 13); }
+      }
+    } else { k.fillT = .1; k.fullShown = false; }
+
+    // serving: passengers in the row you stand in
+    k.serveCD -= dt;
+    if (k.serveCD <= 0) {
+      let bestP = null;
+      for (const p of s.pass) {
+        if (p.state !== 'want' || p.appear < .8) continue;
+        if (Math.abs(p.y + 8 - k.y) > 34) continue;
+        if (p.req !== 'billett' && !k.tray.includes(p.req)) continue;
+        if (!bestP || p.pat < bestP.pat) bestP = p;
+      }
+      if (bestP) { serve(bestP); k.serveCD = .2; }
+    }
+
+    // ----- passengers -----
+    const L = Math.min(2, s.leg);
+    for (const p of s.pass) {
+      if (p.leaving) { p.appear -= dt * 2; if (p.appear <= 0) p.state = 'gone'; continue; }
+      p.appear = Math.min(1, p.appear + dt * 2.5);
+      if (p.hold) { p.holdT -= dt; if (p.holdT <= 0) p.hold = null; }
+      if (p.state === 'idle' || p.state === 'happy' || p.state === 'grumpy' || p.state === 'sleep') {
+        p.timer -= dt;
+        if (p.state === 'happy' && p.timer < 2.2 && !p.hold) p.state = 'idle';
+        if (p.state === 'grumpy' && p.timer < 1.5) p.state = 'idle';
+        if (p.timer <= 0) {
+          p.state = 'want';
+          p.req = !p.ticket ? 'billett' : (Math.random() < .55 ? 'kakao' : 'kake');
+          if (p.req !== 'billett' && p.hold === p.req) p.req = p.req === 'kakao' ? 'kake' : 'kakao';
+          p.patMax = PATIENCE[L] * (p.req === 'billett' ? 1.15 : 1) * (p.look.kid ? .9 : 1);
+          p.pat = p.patMax; p.asks++; p.pop = 1;
+          sfx.want();
+        }
+      } else if (p.state === 'want') {
+        p.pat -= dt * (s.phase === 'stop' ? .6 : 1);
+        p.pop = Math.max(0, (p.pop || 0) - dt * 4);
+        if (p.pat <= 0) grump(p);
+      }
+    }
+    s.pass = s.pass.filter(p => p.state !== 'gone');
+    if (s.spirit <= 0) endGame('spirit');
+  }
+
+  // effects
+  for (const p of s.parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += p.g * dt; p.life -= dt; }
+  s.parts = s.parts.filter(p => p.life > 0);
+  for (const t of s.texts) { t.y -= 26 * dt; t.life -= dt * .9; }
+  s.texts = s.texts.filter(t => t.life > 0);
+  for (const f of s.flies) f.t += dt * 4;
+  s.flies = s.flies.filter(f => f.t < 1);
+  // snow drifting past the windows outside
+}
+
+function serve(p) {
+  const k = s.k, it = p.req;
+  const fr = p.pat / p.patMax;
+  if (it === 'billett') {
+    p.ticket = true; s.served.billett++;
+    s.combo++; s.score += Math.round((30 + 30 * fr) * mult());
+    sfx.stamp(); burst(p.x, p.y - 30, 8, 'rgba(242,200,75,1)', 90);
+    floatText(p.x, p.y - 52, 'Klipp!', '#ffe08a', 15);
+    s.flies.push({ x0: AISLE_X, y0: k.y - 50, x1: p.x, y1: p.y - 20, t: 0, it: 'billett' });
+  } else {
+    k.tray.splice(k.tray.indexOf(it), 1);
+    s.served[it]++; s.combo++;
+    s.score += Math.round((60 + 60 * fr) * mult());
+    s.flies.push({ x0: AISLE_X, y0: k.y - 46, x1: p.x, y1: p.y + 8, t: 0, it });
+    p.hold = it; p.holdT = 4.5;
+    sfx.serve(mult()); sparkle(p.x, p.y - 24, 7);
+    floatText(p.x, p.y - 54, fr > .6 ? 'Takk!' : 'Endelig!', fr > .6 ? '#c8ffdf' : '#fff1cf', 15);
+  }
+  s.maxCombo = Math.max(s.maxCombo, s.combo);
+  s.spirit = clamp(s.spirit + (it === 'billett' ? 2 : 4), 0, 100);
+  if (s.combo > 0 && s.combo % 5 === 0 && s.combo <= 15) { floatText(AISLE_X, 300, 'Juleglede x' + mult() + '!', '#ffd36a', 22); tone(990, .14, 'triangle', .1, 1480); }
+  p.state = 'happy'; p.req = null;
+  const w = WAIT[Math.min(2, s.leg)];
+  p.timer = rand(w[0], w[1]);
+}
+function grump(p) {
+  p.state = 'grumpy'; p.req = null; p.timer = rand(4, 6.5);
+  if (!p.ticket) p.ticket = true; // they found the ticket inspector eventually
+  s.combo = 0; s.grumps++;
+  s.spirit = clamp(s.spirit - 9, 0, 100);
+  s.shake = .35; s.flash = .5; s.flashCol = '200,40,60';
+  sfx.grumpy();
+  floatText(p.x, p.y - 54, 'Hmpf!', '#ff9aa4', 16);
+  for (let i = 0; i < 6; i++) s.parts.push({ x: p.x + rand(-8, 8), y: p.y - 40, vx: rand(-15, 15), vy: rand(-50, -25), life: rand(.6, 1), max: 1, r: rand(4, 7), col: 'steam', g: 0 });
+}
+function arrive() {
+  s.phase = 'stop'; s.stopT = 0; s.braking = false;
+  const name = STATIONS[s.leg + 1];
+  sfx.chime();
+  if (s.leg === 2) { banner('Nelaug!', 'Endestasjon. Sola skinner.', '#ffd36a'); endGame('arrived'); return; }
+  banner(name + ' stasjon', 'Nye passasjerer går på', '#ffd36a');
+  // a few passengers get off (preferably happy ones), more get on
+  const offs = s.pass.filter(p => p.state !== 'want' && !p.leaving);
+  const nOff = Math.min(offs.length, 2 + Math.floor(Math.random() * 2));
+  for (let i = 0; i < nOff; i++) { const p = offs.splice(Math.floor(Math.random() * offs.length), 1)[0]; p.leaving = true; sparkle(p.x, p.y - 10, 4); }
+  const present = s.pass.filter(p => !p.leaving).length;
+  s.toBoard = Math.max(2, SEATS_TARGET[s.leg + 1] - present); s.boardT = 0;
+}
+function depart() {
+  s.phase = 'run'; s.leg++; s.legT = 0;
+  sfx.whistle();
+  banner('Avgang ' + STATIONS[s.leg], 'Neste stasjon: ' + STATIONS[s.leg + 1], '#ffd36a');
+}
+
+// ---------- render ----------
+function render() {
+  const c = ctx; c.setTransform(1, 0, 0, 1, 0, 0);
+  const t = s.t;
+  c.drawImage(bg, 0, 0);
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (s.shake > 0) c.translate(Math.sin(t * 80) * 4 * s.shake, Math.cos(t * 66) * 3 * s.shake);
+
+  // windows: landscape scrolling past (or a platform at a station)
+  for (let r = 0; r < ROWS_Y.length; r++) {
+    const wy = ROWS_Y[r] - 34, wh = 60;
+    for (const side of [0, 1]) {
+      const x0 = side ? W - WALL + 4 : 4, ww = WALL - 8;
+      c.save(); rr(c, x0, wy, ww, wh, 8); c.clip();
+      const off = s.scroll;
+      for (let yy = -LAND_H + off; yy < H; yy += LAND_H) c.drawImage(land, 0, 0, land.width, land.height, x0 - (side ? 10 : 0), yy, 40, LAND_H);
+      // platform at the station
+      if (s.phase === 'stop' || (s.running && s.phase === 'run' && LEG[s.leg] - s.legT < 3.2) || (s.phase === 'run' && s.legT < 2.5 && s.leg > 0)) {
+        const k = s.phase === 'stop' ? 1 : s.legT < 2.5 && s.leg > 0 ? 1 - s.legT / 2.5 : 1 - (LEG[s.leg] - s.legT) / 3.2;
+        c.globalAlpha = clamp(k, 0, 1);
+        c.fillStyle = '#b4b8c2'; c.fillRect(x0, wy, ww, wh); c.fillStyle = '#f2d04b'; c.fillRect(side ? x0 : x0 + ww - 4, wy, 3, wh);
+        c.fillStyle = '#e8eef8'; for (let i = 0; i < 3; i++) c.fillRect(x0 + 3 + i * 7, wy + ((i * 17 + r * 11) % wh), 4, 2);
+        c.globalAlpha = 1;
+      }
+      // sun glare
+      const gl = c.createLinearGradient(x0, wy, x0 + ww, wy + wh); gl.addColorStop(0, 'rgba(255,250,220,.45)'); gl.addColorStop(.5, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(255,240,200,.2)');
+      c.fillStyle = gl; c.fillRect(x0, wy, ww, wh);
+      c.restore();
+      // frame
+      c.strokeStyle = '#6b4a2e'; c.lineWidth = 3; rr(c, x0, wy, ww, wh, 8); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1; rr(c, x0 + 2, wy + 2, ww - 4, wh - 4, 6); c.stroke();
+      c.fillStyle = '#f7f9ff'; rr(c, x0 - 1, wy + wh - 4, ww + 2, 5, 2); c.fill(); // snow on the sill
+    }
+  }
+  // station name sign during the stop
+  if (s.phase === 'stop' && s.leg < 3) {
+    const name = STATIONS[s.leg + 1];
+    for (const side of [0, 1]) { c.save(); c.translate(side ? W - WALL / 2 : WALL / 2, ROWS_Y[2] - 4); c.rotate(side ? Math.PI / 2 : -Math.PI / 2);
+      c.fillStyle = '#1c3f87'; rr(c, -40, -8, 80, 16, 3); c.fill(); c.fillStyle = '#fff'; c.font = `600 10px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(name, 0, 1); c.restore(); }
+  }
+
+  // sunbeams across the carriage (additive), flickering as trees pass
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (let r = 0; r < ROWS_Y.length; r++) {
+    const fl = .6 + .4 * Math.sin(s.scroll * .05 + r * 1.7) * Math.sin(s.scroll * .021 + r);
+    const a = (.05 + .05 * fl) * (s.phase === 'stop' ? 1.2 : 1);
+    const y0 = ROWS_Y[r] - 30;
+    const gr = c.createLinearGradient(WALL, y0, WALL + 260, y0 + 120); gr.addColorStop(0, `rgba(255,220,140,${a})`); gr.addColorStop(1, 'rgba(255,220,140,0)');
+    c.fillStyle = gr; c.beginPath(); c.moveTo(WALL, y0); c.lineTo(WALL, y0 + 56); c.lineTo(WALL + 260, y0 + 170); c.lineTo(WALL + 260, y0 + 110); c.fill();
+  }
+  c.restore();
+
+  // fairy lights along both walls
+  drawLights(c, t);
+
+  // kakao counter (front) and gingerbread trolley (back)
+  drawCounter(c, t);
+
+  // rows and conductor, back to front
+  const k = s.k;
+  let drewK = false;
+  for (let r = 0; r < ROWS_Y.length; r++) {
+    if (!drewK && k.y < ROWS_Y[r] + 4) { drawConductor(c, t, k); drewK = true; }
+    for (const p of s.pass) if (p.r === r) drawPassenger(c, p, t);
+    for (const sx of SEAT_X) drawSeatFront(c, sx, ROWS_Y[r]);
+  }
+  drawTrolley(c, t);
+  if (!drewK) drawConductor(c, t, k);
+
+  // flying items from tray to passenger
+  for (const f of s.flies) {
+    const e = f.t, x = lerp(f.x0, f.x1, e), y = lerp(f.y0, f.y1, e) - Math.sin(e * Math.PI) * 30;
+    if (f.it === 'kakao') drawMug(c, x, y, .7, t, false); else if (f.it === 'kake') drawCookie(c, x, y, .6); else drawTicket(c, x, y, .8, true);
+  }
+
+  // request bubbles
+  for (const p of s.pass) if (p.state === 'want' && p.appear > .3) drawBubble(c, p, t);
+  // zone hints
+  if (s.running) {
+    const near = k.y <= KAKAO_ZONE || k.y >= KAKE_ZONE;
+    if (near && k.tray.length < TRAY_MAX) {
+      const fy = k.y + 14, fr = clamp(k.fillT / .28, 0, 1);
+      c.fillStyle = 'rgba(42,10,18,.7)'; rr(c, AISLE_X + 26, fy - 7, 50, 14, 7); c.fill();
+      c.fillStyle = '#ffd36a'; rr(c, AISLE_X + 28, fy - 5, 46 * fr, 10, 5); c.fill();
+    }
+  }
+
+  // particles
+  for (const p of s.parts) {
+    c.globalAlpha = clamp(p.life / p.max, 0, 1);
+    if (p.col === 'star') drawStar(c, p.x, p.y, p.r, '#ffe28a');
+    else if (p.col === 'steam') { c.fillStyle = 'rgba(255,170,170,.7)'; c.beginPath(); c.arc(p.x, p.y, p.r * (1.6 - p.life), 0, 7); c.fill(); }
+    else { c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); }
+  }
+  c.globalAlpha = 1;
+
+  // floating text
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (const tx of s.texts) { c.globalAlpha = clamp(tx.life * 1.4, 0, 1); c.font = `700 ${tx.size}px ${FONT}`;
+    c.lineWidth = 4; c.strokeStyle = 'rgba(42,10,18,.85)'; c.strokeText(tx.txt, tx.x, tx.y); c.fillStyle = tx.col; c.fillText(tx.txt, tx.x, tx.y); }
+  c.globalAlpha = 1;
+
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // warm vignette
+  let g = c.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .8); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(40,8,14,.5)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  if (s.flash > 0) { c.fillStyle = `rgba(${s.flashCol},${s.flash * .25})`; c.fillRect(0, 0, W, H); }
+  if (s.spirit < 25 && s.running) { c.fillStyle = `rgba(160,20,40,${.06 + Math.sin(t * 6) * .04})`; c.fillRect(0, 0, W, H); }
+
+  // banner
+  if (s.banner) {
+    const b = s.banner, kk = clamp((2.4 - b.life) * 6, 0, 1), a = clamp(b.life * 2, 0, 1);
+    c.save(); c.globalAlpha = a; c.translate(W / 2, 250); c.scale(.7 + kk * .3, .7 + kk * .3);
+    c.fillStyle = 'rgba(42,10,18,.85)'; rr(c, -140, -36, 280, 72, 16); c.fill();
+    c.strokeStyle = 'rgba(255,211,106,.6)'; c.lineWidth = 2; rr(c, -140, -36, 280, 72, 16); c.stroke();
+    c.fillStyle = b.col; c.font = `700 28px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(b.txt, 0, -9);
+    c.fillStyle = '#f2d8c0'; c.font = `500 14px ${FONT}`; c.fillText(b.sub, 0, 20);
+    c.restore();
+  }
+  drawHUD(c, t);
+}
+
+function drawStar(c, x, y, r, col) {
+  c.fillStyle = col; c.beginPath();
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 - Math.PI / 2, rad = i % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad); }
+  c.closePath(); c.fill();
+}
+
+function drawLights(c, t) {
+  const cols = ['#ff4a5a', '#ffd36a', '#5fe08a', '#6ab8ff'];
+  for (const side of [0, 1]) {
+    const x = side ? W - WALL - 3 : WALL + 3;
+    c.strokeStyle = '#1d3a2a'; c.lineWidth = 1.4; c.beginPath();
+    for (let y = 64; y <= H - 26; y += 4) c.lineTo(x + Math.sin(y * .14) * 3, y);
+    c.stroke();
+    let i = 0;
+    for (let y = 70; y < H - 30; y += 22, i++) {
+      const bx = x + Math.sin(y * .14) * 3, col = cols[(i + side) % 4];
+      const tw = .55 + .45 * Math.sin(t * 2.4 + i * 1.7 + side * 3);
+      c.save(); c.globalCompositeOperation = 'lighter';
+      const gl = c.createRadialGradient(bx, y, 0, bx, y, 14); gl.addColorStop(0, col + Math.round(tw * 120).toString(16).padStart(2, '0')); gl.addColorStop(1, col + '00');
+      c.fillStyle = gl; c.fillRect(bx - 14, y - 14, 28, 28); c.restore();
+      c.fillStyle = col; c.globalAlpha = .6 + tw * .4; c.beginPath(); c.ellipse(bx, y, 3, 4, 0, 0, 7); c.fill(); c.globalAlpha = 1;
+      c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.arc(bx - 1, y - 1.5, 1, 0, 7); c.fill();
+    }
+  }
+  // a garland across the front wall
+  c.strokeStyle = '#2f6b52'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(WALL + 4, 62); c.quadraticCurveTo(W / 2, 80, W - WALL - 4, 62); c.stroke();
+  c.strokeStyle = '#1f4a3a'; c.lineWidth = 2; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(WALL + 4, 62); c.quadraticCurveTo(W / 2, 80, W - WALL - 4, 62); c.stroke(); c.setLineDash([]);
+}
+
+function drawCounter(c, t) {
+  // counter left of the door
+  const x0 = WALL + 8, x1 = AISLE_X - 36;
+  c.fillStyle = 'rgba(30,8,12,.35)'; rr(c, x0 + 3, 104, x1 - x0, 18, 6); c.fill();
+  let g = c.createLinearGradient(0, 66, 0, 118); g.addColorStop(0, '#a5683a'); g.addColorStop(1, '#6a3c20');
+  c.fillStyle = g; rr(c, x0, 68, x1 - x0, 48, 8); c.fill();
+  c.fillStyle = '#c8874e'; rr(c, x0, 66, x1 - x0, 10, 5); c.fill();
+  // red enamel pot with steam
+  const px = x0 + 40, py = 92;
+  c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(px + 3, py + 17, 20, 5, 0, 0, 7); c.fill();
+  g = c.createLinearGradient(px - 18, 0, px + 18, 0); g.addColorStop(0, '#e2525e'); g.addColorStop(.5, '#c8283a'); g.addColorStop(1, '#7a1424');
+  c.fillStyle = g; rr(c, px - 18, py - 10, 36, 26, 8); c.fill();
+  c.fillStyle = '#5a1018'; c.beginPath(); c.ellipse(px, py - 10, 18, 5, 0, 0, 7); c.fill();
+  c.fillStyle = '#6b3a1f'; c.beginPath(); c.ellipse(px, py - 10, 15, 3.6, 0, 0, 7); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.35)'; rr(c, px - 13, py - 5, 4, 14, 2); c.fill();
+  c.strokeStyle = '#3a3a44'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(px + 6, py - 12); c.lineTo(px + 16, py - 30); c.stroke();
+  c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 2; c.lineCap = 'round';
+  for (let i = 0; i < 3; i++) { const ph = t * 1.6 + i * 2.1, k = (ph % 2) / 2; c.globalAlpha = 1 - k; c.beginPath(); c.moveTo(px - 8 + i * 8, py - 14 - k * 10); c.quadraticCurveTo(px - 4 + i * 8 + Math.sin(ph * 3) * 4, py - 22 - k * 14, px - 8 + i * 8, py - 30 - k * 18); c.stroke(); }
+  c.globalAlpha = 1;
+  // stack of mugs
+  for (let i = 0; i < 3; i++) drawMug(c, x0 + 86 + (i % 2) * 6, 100 - i * 9, .75, t, false);
+  // sign
+  c.fillStyle = '#f3eee2'; rr(c, x0 + 6, 70, 46, 14, 4); c.fill();
+  c.fillStyle = '#7a1424'; c.font = `700 10px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('KAKAO', x0 + 29, 77.5);
+  // right of the door: a little Christmas tree
+  const tx = AISLE_X + 90, ty = 112;
+  c.fillStyle = 'rgba(30,8,12,.35)'; c.beginPath(); c.ellipse(tx + 3, ty + 4, 22, 6, 0, 0, 7); c.fill();
+  c.fillStyle = '#7a4a26'; c.fillRect(tx - 4, ty - 8, 8, 10);
+  for (let i = 0; i < 3; i++) { const w = 26 - i * 7, y = ty - 10 - i * 14; c.fillStyle = i % 2 ? '#2f6b52' : '#245a44'; c.beginPath(); c.moveTo(tx - w, y); c.lineTo(tx, y - 22); c.lineTo(tx + w, y); c.closePath(); c.fill(); }
+  drawStar(c, tx, ty - 58, 6 + Math.sin(t * 3) * .6, '#ffd36a');
+  for (let i = 0; i < 6; i++) { const bx = tx + Math.sin(i * 2.3) * (14 - i), by = ty - 14 - i * 6.5; c.fillStyle = ['#ff4a5a', '#ffd36a', '#6ab8ff'][i % 3]; c.globalAlpha = .7 + .3 * Math.sin(t * 3 + i); c.beginPath(); c.arc(bx, by, 2.2, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+  // presents
+  c.fillStyle = '#c8283a'; rr(c, tx + 20, ty - 12, 14, 12, 2); c.fill(); c.fillStyle = '#ffd36a'; c.fillRect(tx + 26, ty - 12, 2, 12);
+  c.fillStyle = '#6ab8ff'; rr(c, tx - 36, ty - 10, 12, 10, 2); c.fill(); c.fillStyle = '#fff'; c.fillRect(tx - 31, ty - 10, 2, 10);
+}
+
+function drawTrolley(c, t) {
+  const x = AISLE_X, y = 606;
+  c.fillStyle = 'rgba(30,8,12,.4)'; c.beginPath(); c.ellipse(x + 3, y + 22, 52, 7, 0, 0, 7); c.fill();
+  // wheels
+  c.fillStyle = '#2a2a30'; for (const wx of [-38, 38]) { c.beginPath(); c.arc(x + wx, y + 18, 5, 0, 7); c.fill(); }
+  // body
+  let g = c.createLinearGradient(0, y - 18, 0, y + 16); g.addColorStop(0, '#d8d8dc'); g.addColorStop(1, '#8a8a92');
+  c.fillStyle = g; rr(c, x - 48, y - 16, 96, 32, 6); c.fill();
+  c.fillStyle = '#c8283a'; c.fillRect(x - 48, y + 2, 96, 5);
+  c.fillStyle = '#efe8da'; rr(c, x - 48, y - 20, 96, 8, 4); c.fill();
+  // two open tins with cookies
+  for (const ox of [-24, 22]) {
+    c.fillStyle = '#2f6b52'; c.beginPath(); c.ellipse(x + ox, y - 18, 19, 8, 0, 0, 7); c.fill();
+    c.fillStyle = '#ffd36a'; c.beginPath(); c.ellipse(x + ox, y - 18, 19, 8, 0, 0, 7); c.lineWidth = 1.5; c.strokeStyle = '#ffd36a'; c.stroke();
+    c.fillStyle = '#1f4a3a'; c.beginPath(); c.ellipse(x + ox, y - 19, 16, 6, 0, 0, 7); c.fill();
+    for (let i = 0; i < 3; i++) drawCookie(c, x + ox - 8 + i * 8, y - 22 + (i % 2) * 2, .42);
+  }
+  // sign
+  c.fillStyle = '#f3eee2'; rr(c, x - 42, y - 6, 84, 13, 4); c.fill();
+  c.fillStyle = '#7a1424'; c.font = `700 9px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('PEPPERKAKER', x, y + 1);
+}
+
+function drawBubble(c, p, t) {
+  const fr = clamp(p.pat / p.patMax, 0, 1);
+  const bx = p.x + (p.c % 2 ? -20 : 20), by = p.y - 44;
+  const pop = 1 + (p.pop || 0) * .35 + (fr < .3 ? Math.sin(t * 16) * .05 : 0);
+  c.save(); c.translate(bx, by); c.scale(pop, pop);
+  c.fillStyle = 'rgba(30,8,12,.3)'; c.beginPath(); c.arc(2, 3, 16, 0, 7); c.fill();
+  c.fillStyle = '#fffaf0'; c.beginPath(); c.arc(0, 0, 16, 0, 7); c.fill();
+  c.beginPath(); const tx = p.c % 2 ? 8 : -8; c.moveTo(tx, 12); c.lineTo(tx * 1.4, 22); c.lineTo(tx * .2, 14); c.fill();
+  // patience ring
+  const col = fr > .6 ? '#3fbf6a' : fr > .3 ? '#f0b030' : '#e23b3b';
+  c.strokeStyle = 'rgba(0,0,0,.1)'; c.lineWidth = 3.4; c.beginPath(); c.arc(0, 0, 16, 0, 7); c.stroke();
+  c.strokeStyle = col; c.beginPath(); c.arc(0, 0, 16, -Math.PI / 2, -Math.PI / 2 + fr * Math.PI * 2); c.stroke();
+  if (p.req === 'kakao') drawMug(c, -1, 3, .9, t, true);
+  else if (p.req === 'kake') drawCookie(c, 0, 1, .78);
+  else drawTicket(c, 0, 0, .95, false);
+  c.restore();
+}
+
+function drawHUD(c, t) {
+  c.fillStyle = 'rgba(42,10,18,.84)'; rr(c, 8, 8, W - 16, 50, 12); c.fill();
+  c.strokeStyle = 'rgba(255,211,106,.2)'; c.lineWidth = 1; rr(c, 8.5, 8.5, W - 17, 49, 12); c.stroke();
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.fillStyle = '#e0c3a8'; c.font = `600 10px ${FONT}`; c.fillText('POENG', 20, 25);
+  c.fillStyle = '#fff'; c.font = `700 20px ${FONT}`; c.fillText(fmt(s.score), 20, 47);
+  if (s.combo >= 3) { c.fillStyle = '#ffd36a'; c.font = `700 10px ${FONT}`; c.fillText('x' + mult() + ' · ' + s.combo + ' på rad', 20, 56 - 0); }
+  // route
+  const rx0 = 128, rx1 = 300, ry = 30;
+  c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 3; c.beginPath(); c.moveTo(rx0, ry); c.lineTo(rx1, ry); c.stroke();
+  const prog = s.phase === 'stop' ? (s.leg + 1) / 3 : (s.leg + clamp(s.legT / LEG[s.leg], 0, 1)) / 3;
+  c.strokeStyle = '#ffd36a'; c.beginPath(); c.moveTo(rx0, ry); c.lineTo(lerp(rx0, rx1, prog), ry); c.stroke();
+  for (let i = 0; i < 4; i++) {
+    const x = lerp(rx0, rx1, i / 3), passed = prog >= i / 3 - .001;
+    c.fillStyle = passed ? '#ffd36a' : '#5a2a30'; c.strokeStyle = '#fff7ec'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, ry, 4.5, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = passed ? '#fff1cf' : '#c8a890'; c.font = `500 9px ${FONT}`; c.textAlign = 'center'; c.fillText(STATIONS[i], x, ry + 17);
+  }
+  // little train on the route
+  const tx = lerp(rx0, rx1, prog);
+  c.fillStyle = '#c8283a'; rr(c, tx - 9, ry - 14, 18, 9, 3); c.fill(); c.fillStyle = '#ffe9a8'; c.fillRect(tx - 6, ry - 12, 4, 3); c.fillRect(tx + 1, ry - 12, 4, 3);
+  // christmas spirit
+  c.textAlign = 'right'; c.fillStyle = '#e0c3a8'; c.font = `600 10px ${FONT}`; c.fillText('JULESTEMNING', W - 20, 25);
+  const bx = W - 116, bw = 96;
+  c.fillStyle = 'rgba(255,255,255,.14)'; rr(c, bx, 33, bw, 12, 6); c.fill();
+  const sg = c.createLinearGradient(bx, 0, bx + bw, 0); sg.addColorStop(0, '#e23b3b'); sg.addColorStop(.5, '#ffd36a'); sg.addColorStop(1, '#5fe08a');
+  c.save(); rr(c, bx, 33, Math.max(10, bw * s.spirit / 100), 12, 6); c.clip(); c.fillStyle = sg; c.fillRect(bx, 33, bw, 12); c.restore();
+  drawStar(c, bx - 9, 39, 7 + (s.spirit < 25 ? Math.sin(t * 10) : 0), s.spirit < 25 ? '#ff8a8a' : '#ffd36a');
+}
+
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+  update(dt); render();
+  requestAnimationFrame(loop);
+}
+reset();
+resize(); addEventListener('resize', resize);
+requestAnimationFrame(t => { last = t; loop(t); });
+
+// debug hook for automated tests
+window.__juletog = { get state() { return s; } };
+window.Leaderboard?.init({ game: '2026-12-14-juletoget', format: n => fmt(n) + ' poeng' });
+}
+</script>
+</body>
+</html>
