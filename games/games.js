@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-14",
+    slug: "2026-12-14-juletoget",
+    title: "Juletoget",
+    topic: "Jul og kultur",
+    style: "Servering og tidsstyring",
+    dek: "Lokaltoget mellom Arendal og Nelaug er pyntet til jul, og vogna er full. Fyll brettet med kakao og pepperkaker, klipp billetter og hold julestemningen oppe helt til endestasjonen.",
+    headline: "Gjorde lokaltoget til juletog: – Stinn brakke med én gang",
+    story: "Ildsjeler pyntet lokaltoget mellom Arendal og Nelaug til jul, med kakao, pepperkaker og konduktører i gamle uniformer. 180 billetter var solgt dagen etter, og begge turene ble utsolgt.",
+    source: { name: "NRK Sørlandet", url: "https://www.nrk.no/sorlandet/gjorde-lokaltoget-til-juletog_-_-stinn-brakke-med-en-gang-1.18096288" },
+    controls: "Piltaster, W/S eller trykk der du vil gå",
+    minutes: 3
+  },
+  {
     date: "2026-12-11",
     slug: "2026-12-11-bjellesmuglerne",
     title: "Bjellesmuglerne",
