@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-15",
+    slug: "2026-12-15-ordroing",
+    title: "Ordroing",
+    topic: "Språk",
+    style: "Ordspill",
+    dek: "«Ro!» er kåret til årets ord. Legg norske ord av bokstavsteinene, og hvert ord blir et tak med årene. Rop RO! for dobbel fart og nå bøyene før tida renner ut.",
+    headline: "Gikk viralt under VM. Nå er det kåret til årets ord",
+    story: "Språkrådet har kåret «ro!» til årets ord 2026. Under fotball-VM ble det gamle ordet et heiarop med taktfaste robevegelser blant spillere og supportere over hele landet.",
+    source: { name: "TV 2", url: "https://www.tv2.no/a/19534379" },
+    controls: "Skriv på tastaturet og trykk Enter, eller trykk på steinene",
+    minutes: 3
+  },
+  {
     date: "2026-12-14",
     slug: "2026-12-14-juletoget",
     title: "Juletoget",
