@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-16",
+    slug: "2026-12-16-pakkeboksen",
+    title: "Pakkeboksen",
+    topic: "Forbruker",
+    style: "Puslespill",
+    dek: "Pakkeboksene er stappfulle før jul, og naboene glemmer å hente. Dra julepakkene inn i ledige rom, snu dem så de passer, og send hentemelding før pakkene må sendes videre.",
+    headline: "Venter du fortsatt på pakken din? Det kan være naboens feil",
+    story: "Posten og PostNord slår pakkerekorder før jul. Når folk lar pakkene ligge i pakkeboksen, blir det ikke plass til nye, og de sendes til et annet hentested. PostNord lokker med 10 000 kroner til dem som henter samme dag.",
+    source: { name: "TV 2", url: "https://www.tv2.no/a/19533559" },
+    controls: "Dra med mus eller finger, eller piltaster, mellomrom og R",
+    minutes: 3
+  },
+  {
     date: "2026-12-15",
     slug: "2026-12-15-ordroing",
     title: "Ordroing",
