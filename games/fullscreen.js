@@ -41,7 +41,14 @@
       'border:0;background:rgba(0,0,0,.35);color:#fff;font:600 .88rem system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;' +
       '-webkit-tap-highlight-color:transparent}' +
     '.fs-x:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
-    '.fs-x:active{background:rgba(0,0,0,.55)}';
+    '.fs-x:active{background:rgba(0,0,0,.55)}' +
+    '.fs-open{display:none;align-items:center;gap:6px;background:none;border:0;color:inherit;font:inherit;font-size:.92rem;font-weight:600;' +
+      'cursor:pointer;padding:8px 4px;min-height:44px;opacity:.85;-webkit-tap-highlight-color:transparent}' +
+    'html.fs-touch .fs-open{display:inline-flex}' +
+    'html.fs-touch header .date{display:none}' +
+    'html.fs-touch header .back{white-space:nowrap}' +
+    '@media (max-width:374px){.fs-open span{display:none}.fs-open{min-width:44px;justify-content:center}}' +
+    '.fs-open:focus-visible{outline:3px solid #fff;outline-offset:2px}';
 
   function aspect(el) {
     var cs = getComputedStyle(el), m = /([\d.]+)\s*\/\s*([\d.]+)/.exec(cs.aspectRatio || '');
@@ -50,10 +57,27 @@
     return r.height ? r.width / r.height : 11 / 16;
   }
 
-  function build() {
+  var ICON = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // On touch devices: the styles, and a "Fullskjerm" button in the header to (re-)enter fullscreen at any time.
+  function setup() {
+    stage = stage || document.getElementById('stage');
+    if (!stage || !touchDevice() || document.querySelector('.fs-open')) return;
     var st = document.createElement('style');
     st.textContent = CSS;
     document.head.appendChild(st);
+    root.classList.add('fs-touch');
+    var ob = document.createElement('button');
+    ob.type = 'button';
+    ob.className = 'fs-open';
+    ob.setAttribute('aria-label', 'Spill i fullskjerm');
+    ob.innerHTML = ICON + '<span>Fullskjerm</span>';
+    ob.addEventListener('click', enter);
+    var hdr = document.querySelector('header');
+    if (hdr) hdr.appendChild(ob); else stage.parentNode.insertBefore(ob, stage.nextSibling);
+  }
+
+  function build() {
     shade = document.createElement('div');
     shade.className = 'fs-shade';
     bar = document.createElement('div');
@@ -74,6 +98,7 @@
   function enter() {
     stage = stage || document.getElementById('stage');
     if (!stage || on || !touchDevice()) return;
+    setup();
     if (!bar) build();
     // the page's own background, behind the stage
     var bs = getComputedStyle(document.body);
@@ -118,6 +143,8 @@
     var b = e.target && e.target.closest && e.target.closest('#stage button.play');
     if (b) enter();
   }, true);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
 
   window.GameFullscreen = { enter: enter, exit: exit, active: function () { return on; } };
 })();
