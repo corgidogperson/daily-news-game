@@ -9,6 +9,9 @@
 -- Checks: the run must have been started by the server for this game and player, be unused and under
 -- 3 hours old, have lasted at least min_seconds, and the score must be under the game's limits.
 -- A determined cheater can still fake a score within those limits; this stops the obvious ones.
+-- Rate limits (lb_start_run): per player id, per visitor (a salted hash of the IP address, kept with the
+-- run for 2 days), a cap on how many different player ids one visitor can use per day (stops one script
+-- from inventing thousands of "players"), and a site-wide cap on runs per 10 minutes.
 
 create extension if not exists pgcrypto;
 
@@ -29,6 +32,13 @@ create table if not exists public.lb_runs (
   used        boolean not null default false
 );
 create index if not exists lb_runs_player_idx on public.lb_runs (player, started_at desc);
+alter table public.lb_runs add column if not exists ip_hash text;
+create index if not exists lb_runs_ip_idx on public.lb_runs (ip_hash, started_at desc);
+create index if not exists lb_runs_time_idx on public.lb_runs (started_at);
+
+-- A random salt made once, so the stored IP hashes can't be reversed by trying every address.
+create table if not exists public.lb_secret (id int primary key default 1 check (id = 1), salt text not null);
+insert into public.lb_secret (salt) values (encode(gen_random_bytes(32), 'hex')) on conflict (id) do nothing;
 
 -- One row per player, game and Oslo day: their best score that day.
 create table if not exists public.lb_scores (
@@ -48,7 +58,8 @@ create index if not exists lb_scores_all_idx on public.lb_scores (game, score de
 alter table public.lb_games  enable row level security;
 alter table public.lb_runs   enable row level security;
 alter table public.lb_scores enable row level security;
-revoke all on public.lb_games, public.lb_runs, public.lb_scores from anon, authenticated;
+alter table public.lb_secret enable row level security;
+revoke all on public.lb_games, public.lb_runs, public.lb_scores, public.lb_secret from anon, authenticated;
 
 -- Today's date in Norway.
 create or replace function public.lb_today() returns date
@@ -69,9 +80,21 @@ begin
   return n;
 end $$;
 
+-- Salted hash of the caller's IP address, from the headers Supabase passes on (null if there are none).
+create or replace function public.lb_ip_hash() returns text
+language plpgsql stable set search_path = public as $$
+declare h json; ip text;
+begin
+  h := nullif(current_setting('request.headers', true), '')::json;
+  ip := btrim(coalesce(h->>'cf-connecting-ip', h->>'x-real-ip', split_part(h->>'x-forwarded-for', ',', 1), ''));
+  if ip = '' then return null; end if;
+  return encode(digest((select salt from lb_secret where id = 1) || ip, 'sha256'), 'hex');
+exception when others then return null;
+end $$;
+
 create or replace function public.lb_start_run(p_game text, p_player uuid) returns uuid
 language plpgsql security definer set search_path = public as $$
-declare rid uuid; recent int;
+declare rid uuid; recent int; ip text := lb_ip_hash();
 begin
   if p_game !~ '^\d{4}-\d{2}-\d{2}-[a-z0-9-]{1,60}$' or p_player is null then
     raise exception 'bad request' using errcode = '22023';
@@ -79,7 +102,18 @@ begin
   if exists (select 1 from lb_games where slug = p_game and hidden) then return null; end if;
   select count(*) into recent from lb_runs where player = p_player and started_at > now() - interval '10 minutes';
   if recent >= 40 then raise exception 'too many runs' using errcode = '22023'; end if;
-  insert into lb_runs (game, player) values (p_game, p_player) returning id into rid;
+  if ip is not null then
+    select count(*) into recent from lb_runs where ip_hash = ip and started_at > now() - interval '10 minutes';
+    if recent >= 120 then raise exception 'too many runs' using errcode = '22023'; end if;
+    -- a household or school class shares one address; a script inventing players doesn't stop at 30
+    if not exists (select 1 from lb_runs where ip_hash = ip and player = p_player and started_at > now() - interval '1 day') then
+      select count(distinct player) into recent from lb_runs where ip_hash = ip and started_at > now() - interval '1 day';
+      if recent >= 30 then raise exception 'too many players' using errcode = '22023'; end if;
+    end if;
+  end if;
+  select count(*) into recent from lb_runs where started_at > now() - interval '10 minutes';
+  if recent >= 6000 then raise exception 'busy' using errcode = '22023'; end if;
+  insert into lb_runs (game, player, ip_hash) values (p_game, p_player, ip) returning id into rid;
   -- keep the runs table small
   delete from lb_runs where started_at < now() - interval '2 days';
   return rid;
@@ -101,6 +135,9 @@ begin
   update lb_runs set used = true where id = r.id;
 
   select * into g from lb_games where slug = r.game;
+  if not found then  -- a game nobody added limits for: strict defaults instead of none
+    g.max_score := 100000; g.max_per_sec := 500; g.min_seconds := 10; g.hidden := false;
+  end if;
   if g.hidden then return jsonb_build_object('ok', false, 'reason', 'closed'); end if;
   secs := extract(epoch from now() - r.started_at);
   if p_score is null or p_score < 0
@@ -148,7 +185,7 @@ language sql stable security definer set search_path = public as $$
   order by ranked.pos
 $$;
 
-revoke all on function public.lb_today(), public.lb_clean_name(text) from public, anon, authenticated;
+revoke all on function public.lb_today(), public.lb_clean_name(text), public.lb_ip_hash() from public, anon, authenticated;
 revoke all on function public.lb_start_run(text, uuid), public.lb_submit(uuid, uuid, text, bigint),
                        public.lb_top(text, text, uuid, int) from public;
 grant execute on function public.lb_start_run(text, uuid), public.lb_submit(uuid, uuid, text, bigint),
@@ -158,5 +195,10 @@ grant execute on function public.lb_start_run(text, uuid), public.lb_submit(uuid
 insert into public.lb_games (slug, max_score, max_per_sec, min_seconds) values
   ('2026-12-09-glatt-fore',        2000000, 1000, 10),  -- distance; top speed is about 720 units/s
   ('2026-12-09-andoya-oppskyting',  100000,  200, 20),  -- an orbit is worth ~2 500 and takes ~30 s
-  ('2026-12-10-fiskelasset',         12000,   80, 15)   -- 125 fish, max 50 points each
+  ('2026-12-10-fiskelasset',         12000,   80, 15),  -- 125 fish, max 50 points each
+  ('2026-12-11-bjellesmuglerne',    200000, 1000, 15),  -- up to 400 a beat at x4 combo, +500 for a win
+  ('2026-12-14-juletoget',          150000,  700, 15),  -- up to 480 a passenger at x4, +1 000 on arrival
+  ('2026-12-15-ordroing',            50000,  250, 15),  -- metres; 60 s plus bell bonuses, long words ~200 m
+  ('2026-12-16-pakkeboksen',         60000,  300, 15),  -- 180 s day, 10–15 points a cell plus row bonuses
+  ('2026-12-17-fartsnissen',         30000,  400, 15)   -- 150 s night, 100–150 a gift, time bonus up to 4 500
 on conflict (slug) do nothing;
