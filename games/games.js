@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-17",
+    slug: "2026-12-17-fartsnissen",
+    title: "Fartsnissen",
+    topic: "Trafikk og politi",
+    style: "Arcade-kjøring",
+    dek: "En nisse med gavestress ble blitzet i en 30-sone i Tyskland. Kjør nissebilen gjennom tre snødekte landsbyer, hold fartsgrensen forbi fotoboksene og la julealven kaste gaver før midnatt.",
+    headline: "Politiet etterlyste julenissen etter blinkskuddet",
+    story: "En fotoboks i Delbrück-Schöning i Tyskland målte en nisse til 48,5 km/t i en 30-sone, og politiet la ut bildet på Instagram. Nissen meldte seg med en julealv og betalte boten. Bak det hvite skjegget satt en kvinne.",
+    source: { name: "VG", url: "https://www.vg.no/nyheter/i/Oy3yQE/politiet-etterlyste-julenissen-naa-har-hun-meldt-seg" },
+    controls: "Piltaster eller pedalene på skjermen, mellomrom eller KAST for gaver",
+    minutes: 3
+  },
+  {
     date: "2026-12-16",
     slug: "2026-12-16-pakkeboksen",
     title: "Pakkeboksen",
