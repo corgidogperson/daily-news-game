@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fartsnissen – Dagens nyhetsspill</title>
+<meta name="claude:search" content="A side-scrolling arcade driving game about a speeding Santa. A speed camera in Delbrück-Schöning in Germany caught a driver in a Santa costume doing 48.5 km/h in a 30 zone; the police posted the photo on Instagram, and the driver, a woman behind the white beard, turned up with a Christmas elf and paid the fine. You drive Santa's little red car through snowy German villages on Christmas Eve night. Hold the gas and brake to obey the changing speed limits (30, 50, 70), because speed cameras and hidden radar vans flash you if you are more than 3 km/h too fast; three flashes and the licence is gone. The elf in the passenger seat throws gifts onto the porches of houses with lit windows, and the faster you drive the further ahead the gift lands. Reach the workshop before midnight for a time bonus.">
+<!-- seo -->
+<meta name="description" content="En nisse med gavestress ble blitzet i en 30-sone i Tyskland. Kjør nissebilen gjennom tre snødekte landsbyer, hold fartsgrensen forbi fotoboksene og la julealven kaste gaver før midnatt.">
+<link rel="canonical" href="https://nyhetsspill.no/games/2026-12-17-fartsnissen/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="Dagens Nyhetsspill">
+<meta property="og:title" content="Fartsnissen – Dagens nyhetsspill">
+<meta property="og:description" content="En nisse med gavestress ble blitzet i en 30-sone i Tyskland. Kjør nissebilen gjennom tre snødekte landsbyer, hold fartsgrensen forbi fotoboksene og la julealven kaste gaver før midnatt.">
+<meta property="og:url" content="https://nyhetsspill.no/games/2026-12-17-fartsnissen/">
+<meta property="og:image" content="https://nyhetsspill.no/games/2026-12-17-fartsnissen/thumb.jpg">
+<meta property="og:image:alt" content="Fartsnissen: skjermbilde fra spillet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script data-goatcounter="https://corgidogperson.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,800&display=swap" rel="stylesheet">
+<style>
+  :root { --deep:#0c1428; --ink:#f6f3ff; --muted:#aab4d4; --accent:#ffcf5a; --red:#e3383a; --green:#3aa66b; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    background:
+      radial-gradient(46% 30% at 82% 0%, rgba(255,230,170,.16), transparent 70%),
+      radial-gradient(50% 34% at 12% 8%, rgba(220,60,60,.16), transparent 70%),
+      linear-gradient(#0a1124, #17203f 55%, #0a0f1e);
+    color:var(--ink); font-family:"Baloo 2", system-ui, -apple-system, "Segoe UI", sans-serif;
+    display:flex; flex-direction:column; align-items:center; min-height:100dvh;
+  }
+  header { width:100%; max-width:900px; display:flex; align-items:center; justify-content:space-between; padding:14px 16px 6px; gap:12px; }
+  .back { color:var(--muted); text-decoration:none; font-size:.95rem; font-weight:700; padding:8px 0; }
+  .back:hover, .back:focus-visible { color:var(--ink); }
+  .date { color:var(--muted); font-size:.88rem; }
+  h1 { margin:2px 0 0; font-size:clamp(2rem, 5.6vw, 2.8rem); font-weight:800; letter-spacing:-.01em; line-height:1.05; text-align:center;
+       background:linear-gradient(180deg,#fff 30%, #ff9a8a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { margin:6px 16px 12px; max-width:520px; text-align:center; color:var(--muted); font-size:1rem; line-height:1.4; }
+  .stage { position:relative; aspect-ratio:4/5; height:min(calc(100dvh - 200px - var(--newsH, 0px)), calc((100vw - 24px) * 5 / 4), 760px); min-height:340px;
+           border-radius:18px; overflow:hidden; box-shadow:0 0 0 1px rgba(170,190,255,.14), 0 24px 60px rgba(0,0,0,.55); background:#0c1428; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  .overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+             padding:22px; background:linear-gradient(rgba(12,20,40,.66), rgba(8,12,26,.94)); z-index:3; }
+  .overlay h2 { margin:0; font-size:clamp(2rem, 7vw, 2.8rem); font-weight:800; line-height:1; }
+  .overlay .sub { margin:8px 0 14px; color:var(--muted); line-height:1.35; }
+  .legend { display:grid; gap:8px; text-align:left; max-width:340px; margin:0 auto; }
+  .legend div { display:flex; gap:12px; align-items:center; font-size:.95rem; line-height:1.25; }
+  .legend svg { flex:none; }
+  .stat { font-size:2.6rem; font-weight:800; margin:8px 0 0; line-height:1.1; }
+  .statsub { color:var(--ink); font-weight:600; }
+  .record { color:var(--accent); font-weight:700; min-height:1.4em; margin-top:2px; }
+  button.play { margin-top:16px; font:inherit; font-weight:800; font-size:1.18rem; padding:11px 38px; min-height:48px; border:0; border-radius:999px;
+                background:linear-gradient(#ff6a5c, #c8202a); color:#fff; cursor:pointer; box-shadow:0 6px 20px rgba(220,40,40,.45); }
+  button.play:hover { filter:brightness(1.08); }
+  button:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .mute { position:absolute; right:10px; top:64px; width:44px; height:44px; border-radius:50%; border:0; background:rgba(12,20,40,.6);
+          color:#fff; cursor:pointer; display:grid; place-items:center; z-index:2; }
+  .keys { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; margin:14px 16px 4px; color:var(--muted); font-size:.9rem; }
+  kbd { display:inline-block; min-width:24px; padding:1px 7px; border-radius:6px; background:#2c3560; border-bottom:2px solid #0c1428; color:#fff; font:600 .8rem "Baloo 2", sans-serif; text-align:center; }
+  .hidden { display:none !important; }
+
+  /* news: clipping beside the game (desktop) / source pill + clipping below (phone); "I virkeligheten" on game over */
+  .layout { display:flex; gap:28px; align-items:flex-start; justify-content:center; }
+  .col { display:flex; flex-direction:column; align-items:center; }
+  .col .keys { max-width:560px; }
+  .clip { width:270px; margin-top:6px; background:#f3eee2; color:#1d1a14; border-radius:4px; padding:18px 18px 14px; transform:rotate(-1.2deg);
+          box-shadow:0 18px 40px rgba(0,0,0,.5); font-family:"Source Serif 4", Georgia, serif; position:relative; }
+  .clip::before { content:""; position:absolute; top:-10px; left:50%; width:70px; height:20px; margin-left:-35px; background:rgba(255,236,170,.6); transform:rotate(3deg); }
+  .kick { font:700 .68rem/1.3 system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#b44a00; display:flex; gap:6px; align-items:center; }
+  .clip h3 { margin:8px 0; font-size:1.3rem; line-height:1.18; font-weight:800; }
+  .clip p { margin:0 0 12px; font-size:.92rem; line-height:1.45; color:#3d382d; }
+  .clip .meta { font:600 .78rem system-ui, sans-serif; color:#7a7262; border-top:1px solid #d6cfbd; padding-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .clip a { color:#b44a00; font-weight:800; text-decoration:none; padding:6px 0; }
+  .clip a:hover, .clip a:focus-visible { text-decoration:underline; }
+  .pill { display:none; }
+  @media (max-width:959px) {
+    :root { --newsH:54px; }
+    .layout { flex-direction:column; align-items:center; gap:0; }
+    .clip { transform:none; width:auto; max-width:560px; margin:16px 16px 28px; }
+    .clip::before { display:none; }
+    .pill { display:flex; gap:8px; align-items:center; max-width:calc(100% - 32px); margin:0 16px 10px; padding:7px 14px; min-height:44px; border-radius:999px;
+            background:#f3eee2; color:#1d1a14; font-size:.84rem; font-weight:600; line-height:1.25; text-decoration:none; box-shadow:0 6px 16px rgba(0,0,0,.35); font-family:system-ui, sans-serif; }
+    .pill svg { flex:none; color:#7a7262; }
+    .pill b { color:#b44a00; }
+  }
+  @media (min-width:960px) { .layout { margin-bottom:28px; } }
+  .fact { max-width:340px; margin:12px auto 0; text-align:left; background:rgba(243,238,226,.97); color:#1d1a14; border-radius:12px; padding:10px 14px;
+          font-size:.88rem; line-height:1.4; font-family:system-ui, sans-serif; }
+  .fact b { font-family:"Source Serif 4", Georgia, serif; }
+  .fact .kick { margin-bottom:3px; }
+  .btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .ghost { margin-top:16px; font:inherit; font-weight:600; padding:11px 20px; min-height:48px; border-radius:999px; border:2px solid rgba(255,255,255,.4);
+           color:#fff; text-decoration:none; display:inline-flex; align-items:center; }
+  .ghost:hover, .ghost:focus-visible { border-color:#fff; }
+  .stage { container-type:size; }
+  @container (max-height:620px) {
+    #endOv { padding:12px; }
+    #endOv .sub { display:none; }
+    #endOv h2 { font-size:1.9rem; }
+    #endOv .stat { margin-top:2px; font-size:2rem; }
+    .fact { font-size:.8rem; padding:8px 12px; margin-top:8px; }
+    .btns { gap:8px; }
+    #endOv .play, .ghost { margin-top:10px; }
+    .ghost { padding:10px 16px; }
+    #startOv { padding:14px; }
+    #startOv .sub { margin:6px 0 10px; font-size:.92rem; }
+    .legend { gap:5px; }
+    .legend div { font-size:.84rem; }
+    .legend svg { width:34px; height:30px; }
+    #startOv h2 { font-size:1.9rem; }
+    #startOv .play { margin-top:12px; }
+  }
+  @container (max-height:500px) {
+    #startOv .sub { display:none; }
+    #startOv h2 { font-size:1.6rem; margin-bottom:8px; }
+    .legend div { font-size:.76rem; gap:8px; }
+    .legend svg { width:28px; height:26px; }
+    #startOv .play { margin-top:10px; font-size:1.05rem; padding:9px 26px; }
+    #endOv h2 { font-size:1.5rem; }
+    #endOv .stat { font-size:1.6rem; }
+    .fact { font-size:.74rem; margin-top:6px; }
+    .fact .more { display:none; }
+    #endOv .statsub { font-size:.82rem; line-height:1.2; }
+    #endOv .record { min-height:0; }
+    #endOv .play, .ghost { margin-top:8px; min-height:44px; padding-top:8px; padding-bottom:8px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">← Alle spill</a>
+  <span class="date">17. desember 2026</span>
+</header>
+<h1>Fartsnissen</h1>
+<p class="lede">En nisse med gavestress ble blitzet i 30-sonen. Få gavene fram før midnatt uten å bli tatt i fotoboksen.</p>
+
+<a class="pill" href="https://www.vg.no/nyheter/i/Oy3yQE/politiet-etterlyste-julenissen-naa-har-hun-meldt-seg" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 5.5h8M4 8h8M4 10.5h5" stroke="currentColor" stroke-width="1.6"/></svg><span><b>VG:</b> Politiet etterlyste julenissen etter blinkskuddet →</span></a>
+<div class="layout">
+<div class="col">
+<div class="stage" id="stage">
+  <canvas id="c" tabindex="0" aria-label="Kjørespill: kjør nissens bil gjennom landsbyene, hold fartsgrensen og kast gaver"></canvas>
+  <div class="overlay" id="startOv">
+    <h2>Fartsnissen</h2>
+    <p class="sub">Julaften, tre landsbyer og en bil full av gaver.<br>Julealven kaster, du kjører. Fram til verkstedet før midnatt!</p>
+    <div class="legend">
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="20" cy="18" r="15" fill="#fff" stroke="#d8262e" stroke-width="5"/><text x="20" y="23.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#111">30</text></svg><span><b>Hold fartsgrensen.</b> Gass og brems med pedalene, <kbd>→</kbd> og <kbd>←</kbd>.</span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><rect x="13" y="3" width="14" height="31" rx="3" fill="#9aa3b2"/><rect x="15" y="7" width="10" height="7" rx="1.5" fill="#1b2230"/><circle cx="20" cy="10.5" r="2" fill="#ff4a3a"/><rect x="15" y="17" width="10" height="5" rx="1" fill="#1b2230"/><path d="M4 8l6 3M3 15h7M4 22l6-3" stroke="#fff6c8" stroke-width="2" stroke-linecap="round"/></svg><span><b>Fotobokser</b> blitzer deg over grensen +3. Tre blink, og førerkortet ryker.</span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M6 30 Q14 2 30 16" fill="none" stroke="#ffcf5a" stroke-width="2" stroke-dasharray="3 3"/><rect x="24" y="16" width="13" height="12" rx="2" fill="#d8262e"/><rect x="29" y="16" width="3" height="12" fill="#ffd36a"/><rect x="24" y="20.5" width="13" height="3" fill="#ffd36a"/></svg><span><b>Kast gaver</b> til hus med lys i vinduet: <kbd>Mellomrom</kbd> eller KAST. Jo fortere, jo lenger fram lander de.</span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="20" cy="18" r="14" fill="#1d2748" stroke="#ffcf5a" stroke-width="2.5"/><path d="M20 9v9l6 4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Midnatt</b> er fristen. Rekker du verkstedet, får du tidsbonus.</span></div>
+    </div>
+    <button class="play" id="startBtn">Start bilen</button>
+  </div>
+  <div class="overlay hidden" id="endOv">
+    <h2 id="endTitle">Fram før midnatt!</h2>
+    <div class="stat" id="endScore">0</div>
+    <div class="statsub" id="endStats"></div>
+    <div class="record" id="endRecord"></div>
+    <p class="sub" id="endTip"></p>
+    <div class="fact"><div class="kick">I virkeligheten</div><span id="endFact"></span></div>
+    <div class="btns"><button class="play" id="againBtn">Kjør igjen</button><a class="ghost" href="https://www.vg.no/nyheter/i/Oy3yQE/politiet-etterlyste-julenissen-naa-har-hun-meldt-seg" target="_blank" rel="noopener">Les saken hos VG</a></div>
+  </div>
+  <button class="mute" id="muteBtn" aria-label="Slå lyd av" aria-pressed="false">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path id="waves" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>
+  </button>
+</div>
+
+<div class="keys">
+  <span><kbd>→</kbd> / <kbd>D</kbd> gass · <kbd>←</kbd> / <kbd>A</kbd> brems · <kbd>Mellomrom</kbd> kast gave</span>
+  <span>Mobil: pedalene nede til venstre, KAST til høyre</span>
+</div>
+
+</div>
+<aside class="clip" aria-label="Nyheten bak spillet">
+  <div class="kick"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 5.5h8M4 8h8M4 10.5h5" stroke="currentColor" stroke-width="1.6"/></svg> Nyheten bak spillet</div>
+  <h3>Politiet etterlyste julenissen etter blinkskuddet</h3>
+  <p>En fotoboks i Delbrück-Schöning i Tyskland målte en nisse til 48,5 km/t i en 30-sone, og politiet la ut bildet på Instagram. Onsdag møtte nissen opp med en julealv og betalte boten: – Jeg var stresset med gavene. Bak det hvite skjegget satt en kvinne.</p>
+  <div class="meta"><span>VG · 17. des.</span><a href="https://www.vg.no/nyheter/i/Oy3yQE/politiet-etterlyste-julenissen-naa-har-hun-meldt-seg" target="_blank" rel="noopener">Les saken →</a></div>
+</aside>
+</div>
+
+<script src="../leaderboard.js"></script>
+<script>
+{
+const W = 560, H = 700;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const startOv = document.getElementById('startOv'), endOv = document.getElementById('endOv');
+const muteBtn = document.getElementById('muteBtn');
+let dpr = 1;
+function resize() {
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  const r = cv.getBoundingClientRect();
+  const k = Math.max(1, r.width / W) * dpr;
+  cv.width = Math.round(W * Math.min(2.4, k)); cv.height = Math.round(H * Math.min(2.4, k));
+}
+
+// ---------- helpers ----------
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rand = (a, b) => a + Math.random() * (b - a);
+function rr(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+const fmt = n => Math.round(n).toLocaleString('nb-NO');
+const FONT = '"Baloo 2", system-ui, sans-serif';
+function hash(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function shade(hex, k) {
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  if (k > 0) { r += (255 - r) * k; g += (255 - g) * k; b += (255 - b) * k; } else { r *= 1 + k; g *= 1 + k; b *= 1 + k; }
+  return `rgb(${r | 0},${g | 0},${b | 0})`;
+}
+
+// ---------- geometry ----------
+const BASE = 420;        // far sidewalk line, where houses stand
+const PORCH = 424;       // where gifts land
+const ROAD_T = 438, ROAD_B = 528;
+const CAR_Y = 512;       // wheel contact
+const CAR_SX = 150;      // car rear on screen
+const CAR_L = 128;
+const DASH = 566;        // dashboard top
+const PXK = 2.6;         // px per second per km/h
+const TOL = 3;           // camera tolerance km/h
+const MIDNIGHT = 150;    // seconds from 22:00 to 24:00
+const MAX_BLITZ = 3;
+
+// ---------- route ----------
+const ZONES = [
+  { a: 0,     b: 1700,  lim: 50, town: 'Schneedorf' },
+  { a: 1700,  b: 3100,  lim: 30, kids: true },
+  { a: 3100,  b: 4300,  lim: 50 },
+  { a: 4300,  b: 7000,  lim: 70, country: true },
+  { a: 7000,  b: 8200,  lim: 50, town: 'Tannenbach' },
+  { a: 8200,  b: 10000, lim: 30, kids: true },
+  { a: 10000, b: 11000, lim: 50 },
+  { a: 11000, b: 13200, lim: 70, country: true },
+  { a: 13200, b: 15700, lim: 30, town: 'Glöckelheim' },
+];
+const FINISH = 15900;
+const CAMS = [
+  { x: 2550 }, { x: 3900 }, { x: 6150 }, { x: 7850 }, { x: 8950 }, { x: 9750, mobile: true },
+  { x: 12350, mobile: true }, { x: 13950 }, { x: 14700, mobile: true }, { x: 15350 },
+];
+function zoneAt(x) { for (const z of ZONES) if (x < z.b) return z; return ZONES[ZONES.length - 1]; }
+
+const PLASTER = ['#efe3c8', '#f2d6cc', '#d9e4ea', '#f0dca0', '#e8e0d4', '#dfe8d2'];
+const ROOF = ['#7a3a32', '#5a4a52', '#6c3d2a', '#4a3e3a'];
+let houses = [], trees = [], lamps = [], signs = [];
+function buildRoute() {
+  houses = []; trees = []; lamps = []; signs = [];
+  let id = 0;
+  for (const z of ZONES) {
+    signs.push({ x: z.a + 30, kind: 'lim', lim: z.lim });
+    if (z.town) signs.push({ x: z.a - 40, kind: 'town', name: z.town });
+    if (z.country) signs.push({ x: z.a - 40, kind: 'end' });
+    if (z.kids) signs.push({ x: z.a - 70, kind: 'kids' });
+    if (z.country) {
+      let x = z.a + 220;
+      while (x < z.b - 200) {
+        if (hash(x) < .32) {
+          const w = 130; houses.push({ id: id++, x, w, h: 118, farm: true, col: '#b8433a', roof: '#4a3e3a', want: hash(x + 3) < .8, done: false, seed: hash(x * 1.3) });
+          x += w + 160;
+        } else { trees.push({ x, s: .8 + hash(x + 1) * .5, lights: false }); x += 60 + hash(x + 2) * 90; }
+      }
+    } else {
+      let x = z.a + 50;
+      const late = z.a > 12000 ? 1 : z.a > 6000 ? .5 : 0;
+      while (x < z.b - 120) {
+        const w = 108 + Math.floor(hash(x) * 44);
+        const n = id;
+        houses.push({ id: id++, x, w, h: 120 + hash(x + 5) * 60, gable: hash(x + 7) < .55, floors: hash(x + 9) < .5 ? 2 : 3,
+          col: PLASTER[Math.floor(hash(n + 11) * PLASTER.length)], roof: ROOF[Math.floor(hash(n + 13) * ROOF.length)],
+          want: hash(n * 2.1 + 17) < .44 + late * .1, done: false, seed: hash(x * 1.7) });
+        x += w;
+        const gap = 14 + hash(x + 19) * (60 - late * 20);
+        if (gap > 44) trees.push({ x: x + gap / 2, s: .55 + hash(x) * .2, lights: true });
+        x += gap;
+      }
+      for (let lx = z.a + 120; lx < z.b; lx += 250) lamps.push({ x: lx });
+    }
+  }
+  // no two wanted houses closer than 150px door-to-door
+  let lastDoor = -999;
+  for (const h of houses) { if (!h.want) continue; const d = h.x + h.w * .5; if (d - lastDoor < 150) h.want = false; else lastDoor = d; }
+}
+function doorX(h) { return h.x + h.w * (h.farm ? .5 : h.gable ? .5 : .34); }
+
+// ---------- sound ----------
+let ac = null, muted = false, eng = null;
+function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} return ac; }
+function tone(freq, dur, type, vol, slide, delay) {
+  if (muted || !audio()) return;
+  try {
+    const t0 = ac.currentTime + (delay || 0);
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t0);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + dur + .02);
+  } catch (e) {}
+}
+function noise(dur, vol, freq, q, delay, type) {
+  if (muted || !audio()) return;
+  try {
+    const t0 = ac.currentTime + (delay || 0);
+    const b = ac.createBuffer(1, Math.max(1, ac.sampleRate * dur | 0), ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = q || 1; g.gain.value = vol; src.buffer = b;
+    src.connect(f).connect(g).connect(ac.destination); src.start(t0);
+  } catch (e) {}
+}
+function engineStart() {
+  if (!audio() || eng) return;
+  try {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = 'sawtooth'; o2.type = 'square'; o.frequency.value = 40; o2.frequency.value = 20;
+    f.type = 'lowpass'; f.frequency.value = 300; g.gain.value = 0;
+    const g2 = ac.createGain(); g2.gain.value = .35;
+    o.connect(f); o2.connect(g2).connect(f); f.connect(g).connect(ac.destination); o.start(); o2.start();
+    eng = { o, o2, f, g };
+  } catch (e) {}
+}
+function engineSet(v, gas, on) {
+  if (!eng) return;
+  try {
+    const t = ac.currentTime, r = 38 + v * 1.1 + (gas ? 14 : 0);
+    eng.o.frequency.setTargetAtTime(r, t, .08); eng.o2.frequency.setTargetAtTime(r / 2, t, .08);
+    eng.f.frequency.setTargetAtTime(240 + v * 6 + (gas ? 220 : 0), t, .1);
+    eng.g.gain.setTargetAtTime(muted || !on ? 0 : .035 + (gas ? .02 : 0), t, .1);
+  } catch (e) {}
+}
+const sfx = {
+  throw: () => { noise(.18, .12, 1400, 1.5); tone(500, .12, 'triangle', .04, 900); },
+  land: perfect => { tone(1318, .2, 'triangle', .07); tone(1760, .26, 'triangle', .06, 0, .08); if (perfect) tone(2637, .35, 'sine', .05, 0, .16);
+    for (let i = 0; i < 4; i++) tone(3200 + i * 300, .06, 'sine', .02, 0, .05 + i * .05); },
+  miss: () => { noise(.2, .25, 500, 1, 0, 'lowpass'); tone(200, .14, 'triangle', .04, 120); },
+  blitz: () => { noise(.05, .5, 3000, 1, 0, 'highpass'); tone(2400, .08, 'square', .05); tone(180, .4, 'sawtooth', .06, 90, .1); },
+  warn: () => tone(1500, .06, 'square', .025),
+  sign: () => tone(880, .05, 'sine', .03),
+  brake: () => noise(.25, .06, 2500, 4),
+  bell: () => { tone(1760, .6, 'sine', .07); tone(2637, .4, 'sine', .03); tone(1760, .5, 'sine', .05, 0, .18); },
+  fanfare: () => { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, .45, 'triangle', .08, 0, i * .11)); },
+  midnight: () => { for (let i = 0; i < 4; i++) { tone(392, 1.2, 'sine', .07, 0, i * .55); tone(196, 1.2, 'triangle', .04, 0, i * .55); } },
+  sad: () => { [392, 349, 311, 262].forEach((f, i) => tone(f, .5, 'triangle', .07, 0, i * .18)); },
+};
+muteBtn.addEventListener('click', () => {
+  muted = !muted; muteBtn.setAttribute('aria-pressed', muted);
+  muteBtn.setAttribute('aria-label', muted ? 'Slå lyd på' : 'Slå lyd av');
+  document.getElementById('waves').setAttribute('d', muted ? 'M16 9l6 6M22 9l-6 6' : 'M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12');
+});
+
+// ---------- state ----------
+let s = null, last = 0, best = 0;
+try { best = +localStorage.getItem('fartsnissenBest') || 0; } catch (e) {}
+const snow = Array.from({ length: 90 }, () => ({ x: Math.random() * W, y: Math.random() * DASH, r: rand(.7, 2.4), v: rand(22, 55), ph: Math.random() * 6 }));
+const input = { gas: false, brake: false, kGas: false, kBrake: false };
+const ptrs = new Map();
+
+function reset() {
+  buildRoute();
+  for (const c of CAMS) { c.done = false; c.flash = 0; }
+  const wanted = houses.filter(h => h.want).length;
+  s = { running: false, done: false, t: 0, x: 0, v: 0, score: 0, gifts: wanted + 8, wanted, delivered: 0, perfect: 0, missed: 0,
+        blitz: 0, fines: 0, maxOver30: 0, flies: [], parts: [], texts: [], banner: null, shake: 0, flash: 0, snap: null,
+        cool: 0, toss: 0, overWarn: 0, lastLim: 50, brakeT: 0, bob: 0, finished: false, endT: 0, signFlash: 0 };
+}
+
+// ---------- start / end ----------
+function start() {
+  reset(); s.running = true;
+  window.Leaderboard?.start();
+  startOv.classList.add('hidden'); endOv.classList.add('hidden');
+  try { audio(); if (ac && ac.state === 'suspended') ac.resume(); engineStart(); } catch (e) {}
+  sfx.bell();
+  banner('Kl. 22:00 – julaften!', 'Schneedorf · fartsgrense 50', '#ffcf5a');
+  try { cv.focus({ preventScroll: true }); } catch (e) {}
+}
+document.getElementById('startBtn').addEventListener('click', start);
+document.getElementById('againBtn').addEventListener('click', start);
+
+function endGame(reason) {
+  if (!s.running) return;
+  s.running = false; s.done = true; s.endReason = reason;
+  const left = Math.max(0, MIDNIGHT - s.t);
+  s.timeBonus = reason === 'home' ? Math.round(left * 30) : 0;
+  s.score = Math.max(0, Math.round(s.score + s.timeBonus));
+  const newBest = s.score > best;
+  if (newBest) { best = s.score; try { localStorage.setItem('fartsnissenBest', best); } catch (e) {} }
+  window.Leaderboard?.finish(Math.round(s.score));
+  if (reason === 'home') sfx.fanfare(); else if (reason === 'midnight') sfx.midnight(); else sfx.sad();
+  setTimeout(() => {
+    const titles = { home: 'Fram før midnatt!', midnight: 'Midnatt!', licence: 'Førerkortet ryker!' };
+    document.getElementById('endTitle').textContent = titles[reason];
+    document.getElementById('endScore').textContent = fmt(s.score) + ' poeng';
+    document.getElementById('endStats').textContent = s.delivered + ' av ' + s.wanted + ' gaver levert · ' + s.blitz + ' blink' +
+      (s.timeBonus ? ' · tidsbonus ' + fmt(s.timeBonus) : '');
+    document.getElementById('endRecord').textContent = newBest ? 'Ny rekord!' : 'Rekord: ' + fmt(best) + ' poeng';
+    const top = s.maxOver30 > 0 ? s.maxOver30 : 0;
+    const you = s.blitz === 0
+      ? 'Du kom deg gjennom uten et eneste blink' + (top ? ', og toppfarten din i 30-sonene var <b>' + String(top).replace('.', ',') + ' km/t</b>' : '') + '. '
+      : 'Du ble blitzet <b>' + s.blitz + (s.blitz === 1 ? ' gang' : ' ganger') + '</b>' + (top ? ', med toppfart <b>' + String(top).replace('.', ',') + ' km/t</b> i 30-sonene' : '') + '. ';
+    document.getElementById('endFact').innerHTML = you + 'Den ekte nissen ble målt til <b>48,5 km/t i en 30-sone</b> i Tyskland<span class="more"> og havnet på politiets Instagram</span>. ' +
+      'Hun meldte seg med en julealv og betalte boten: – Jeg var stresset med gavene.';
+    document.getElementById('endTip').textContent = reason === 'licence'
+      ? 'Tips: slipp gassen ved hvert nytt skilt. Fotoboksene står ofte i 30-sonene.'
+      : reason === 'midnight' ? 'Tips: på landeveien er grensen 70. Der kan du ta igjen tid.'
+      : s.delivered < s.wanted ? 'Tips: kast litt før døra. Gaven flyr videre med farten til bilen.' : 'Alle gavene levert! Nissemor er stolt.';
+    endOv.classList.remove('hidden');
+    document.getElementById('againBtn').focus();
+  }, 1300);
+}
+
+function banner(txt, sub, col) { s.banner = { txt, sub, col, life: 2.6 }; }
+function floatText(x, y, txt, col, size) { s.texts.push({ x, y, txt, col, size: size || 18, life: 1.2 }); }
+function burst(x, y, n, cols, sp, life, g) {
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = rand(sp * .3, sp);
+    s.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - sp * .3, life: rand(life * .5, life), max: life, col: cols[i % cols.length], r: rand(1.5, 3.5), g: g ?? 300, world: true }); }
+}
+
+// ---------- actions ----------
+function throwGift() {
+  if (!s.running || s.cool > 0) return;
+  if (s.gifts <= 0) { floatText(CAR_SX + 70, 400, 'Tom for gaver!', '#ff8a7a', 16); sfx.miss(); s.cool = .5; return; }
+  s.gifts--; s.cool = .34; s.toss = .3;
+  const v = s.v * PXK;
+  s.flies.push({ x: s.x + 86, y: CAR_Y - 64, vx: v + 30, vy: -330, rot: 0, vr: rand(-6, 6), col: ['#d8262e', '#2f8a5a', '#3a6fc8', '#e8b030', '#8a3fae'][Math.floor(Math.random() * 5)], t: 0 });
+  sfx.throw();
+}
+function landGift(f) {
+  // find a wanting house door near the landing point
+  let hit = null, dist = 1e9;
+  for (const h of houses) {
+    if (!h.want || h.done) continue;
+    const d = Math.abs(f.x - doorX(h));
+    if (d < 34 && d < dist) { dist = d; hit = h; }
+  }
+  const sx = f.x - camX();
+  if (hit) {
+    hit.done = true; hit.doneT = 0; hit.giftCol = f.col;
+    const perfect = dist < 11;
+    const pts = perfect ? 150 : 100;
+    s.score += pts; s.delivered++; if (perfect) s.perfect++;
+    floatText(sx, PORCH - 50, perfect ? 'Perfekt! +' + pts : '+' + pts, perfect ? '#ffe17a' : '#fff', perfect ? 22 : 19);
+    burst(f.x, PORCH - 6, perfect ? 26 : 16, ['#ffe17a', '#ffffff', '#ff7a6a', '#8fe0a8'], 160, .9, 220);
+    sfx.land(perfect);
+  } else {
+    s.missed++;
+    floatText(sx, PORCH - 34, 'Bom!', '#9fb2d8', 16);
+    burst(f.x, PORCH, 12, ['#ffffff', '#dfe8ff'], 90, .6, 300);
+    sfx.miss();
+  }
+}
+function camX() { return s.x - CAR_SX; }
+
+function blitz(cam, lim) {
+  cam.flash = 1;
+  const over = Math.round(s.v - lim);
+  const fine = over * 12;
+  s.blitz++; s.fines += fine; s.score -= fine;
+  s.flash = 1; s.shake = .5;
+  s.snap = { v: Math.round(s.v * 10) / 10, lim, life: 3, mobile: !!cam.mobile };
+  floatText(W / 2, 250, 'BLITZ! −' + fine, '#ff6a5c', 26);
+  sfx.blitz();
+  if (s.blitz >= MAX_BLITZ) { banner('Førerkortet er tatt!', 'Tre blink på én kveld', '#ff6a5c'); setTimeout(() => endGame('licence'), 900); s.v = Math.min(s.v, 20); }
+}
+
+// ---------- update ----------
+function update(dt) {
+  for (const fl of snow) { fl.y += fl.v * dt; fl.x += (Math.sin(fl.ph + fl.y * .02) * 14 - (s ? s.v * .9 : 0)) * dt; if (fl.y > DASH) { fl.y = -4; fl.x = Math.random() * W; } if (fl.x < -4) fl.x += W + 8; }
+  if (!s) return;
+  s.shake = Math.max(0, s.shake - dt); s.flash = Math.max(0, s.flash - dt * 2.2);
+  s.cool = Math.max(0, s.cool - dt); s.toss = Math.max(0, s.toss - dt); s.signFlash = Math.max(0, s.signFlash - dt);
+  if (s.banner) { s.banner.life -= dt; if (s.banner.life <= 0) s.banner = null; }
+  if (s.snap) { s.snap.life -= dt; if (s.snap.life <= 0) s.snap = null; }
+  for (const c of CAMS) c.flash = Math.max(0, c.flash - dt * 2);
+  for (const h of houses) if (h.done) h.doneT += dt;
+
+  const gas = input.gas || input.kGas, brk = input.brake || input.kBrake;
+  if (s.running && !s.finished) {
+    s.t += dt;
+    let acc;
+    if (brk) acc = -48; else if (gas) acc = 26 * (1 - s.v / 96) + 2; else acc = -5 - s.v * .04;
+    const v0 = s.v;
+    s.v = clamp(s.v + acc * dt, 0, 92);
+    if (brk && v0 > 12) { s.brakeT += dt; if (s.brakeT > .25) { sfx.brake(); s.brakeT = 0; } }
+    const px = s.x;
+    s.x += s.v * PXK * dt;
+    const z = zoneAt(s.x + CAR_L);
+    if (z.lim !== s.lastLim) { s.lastLim = z.lim; s.signFlash = 1.2; sfx.sign();
+      if (z.town) banner(z.town, 'Fartsgrense ' + z.lim, '#ffcf5a');
+      else if (z.country) banner('Landevei', 'Fartsgrense 70', '#9fe0b0');
+      else if (z.kids) banner('30-sone', 'Skole og barnehage', '#ff8a7a');
+    }
+    if (z.lim === 30 && s.v > 30) s.maxOver30 = Math.max(s.maxOver30, Math.round(s.v * 10) / 10);
+    // over-limit warning beep
+    if (s.v > z.lim + TOL) { s.overWarn -= dt; if (s.overWarn <= 0) { sfx.warn(); s.overWarn = .45; } } else s.overWarn = 0;
+    // cameras
+    for (const c of CAMS) {
+      if (c.done) continue;
+      if (px + CAR_L < c.x && s.x + CAR_L >= c.x) { c.done = true; const lim = zoneAt(c.x).lim; if (s.v > lim + TOL) blitz(c, lim); }
+    }
+    // exhaust
+    if (Math.random() < dt * (gas ? 22 : 8)) s.parts.push({ x: s.x - 4, y: CAR_Y - 12, vx: -20 - Math.random() * 20, vy: -14 - Math.random() * 10, life: 1, max: 1, col: 'smoke', r: rand(3, 6), g: -10, world: true });
+    if (s.t >= MIDNIGHT && s.running) { s.finished = true; s.v = 0; banner('Midnatt!', 'Gavene rakk ikke fram', '#9fb2d8'); setTimeout(() => endGame('midnight'), 600); }
+    if (s.x + CAR_L > FINISH && s.running) { s.finished = true; banner('Fram til verkstedet!', 'Tidsbonus for hvert sekund til midnatt', '#9fe0b0'); setTimeout(() => endGame('home'), 900); }
+  } else if (s.finished) {
+    s.v = Math.max(0, s.v - 40 * dt); s.x += s.v * PXK * dt;
+  }
+  engineSet(s.v, gas && s.running, s.running || s.finished);
+  s.bob += dt * (4 + s.v * .12);
+
+  for (const f of s.flies) {
+    f.t += dt; f.vy += 1000 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= (1 - .3 * dt); f.rot += f.vr * dt;
+    if (f.vy > 0 && f.y >= PORCH) { f.dead = true; landGift(f); }
+  }
+  s.flies = s.flies.filter(f => !f.dead);
+  for (const p of s.parts) { p.life -= dt; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.col === 'smoke') p.r += dt * 6; }
+  s.parts = s.parts.filter(p => p.life > 0);
+  for (const t of s.texts) { t.life -= dt; t.y -= 34 * dt; }
+  s.texts = s.texts.filter(t => t.life > 0);
+}
+
+// ---------- drawing: scenery ----------
+function drawSky(c, cx) {
+  let g = c.createLinearGradient(0, 0, 0, BASE); g.addColorStop(0, '#060b1e'); g.addColorStop(.55, '#152452'); g.addColorStop(1, '#3a3f78');
+  c.fillStyle = g; c.fillRect(0, 0, W, BASE + 20);
+  for (let i = 0; i < 70; i++) { const tw = .5 + .5 * Math.sin(performance.now() / 600 + i * 3); c.fillStyle = `rgba(255,255,255,${(.2 + hash(i) * .5) * (.6 + tw * .4)})`; c.fillRect(hash(i * 3) * W, 60 + hash(i * 7) * 200, 1.3, 1.3); }
+  // moon
+  const mx = 450, my = 120;
+  g = c.createRadialGradient(mx, my, 10, mx, my, 120); g.addColorStop(0, 'rgba(255,240,200,.35)'); g.addColorStop(1, 'rgba(255,240,200,0)');
+  c.fillStyle = g; c.fillRect(mx - 120, my - 120, 240, 240);
+  g = c.createRadialGradient(mx - 8, my - 8, 4, mx, my, 30); g.addColorStop(0, '#fffbea'); g.addColorStop(1, '#ead9a8');
+  c.fillStyle = g; c.beginPath(); c.arc(mx, my, 28, 0, 7); c.fill();
+  c.fillStyle = 'rgba(180,160,120,.25)'; c.beginPath(); c.arc(mx + 8, my - 6, 6, 0, 7); c.arc(mx - 9, my + 9, 4, 0, 7); c.arc(mx + 4, my + 12, 3, 0, 7); c.fill();
+  // far mountains (parallax .06)
+  const p1 = cx * .06;
+  c.fillStyle = '#26305e'; c.beginPath(); c.moveTo(0, 330);
+  for (let x = -40; x <= W + 40; x += 20) { const wx = x + p1; const y = 250 + Math.sin(wx * .011) * 30 + Math.sin(wx * .027 + 1) * 16; c.lineTo(x - (p1 % 20), y); }
+  c.lineTo(W, 330); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(230,236,255,.55)';
+  c.beginPath();
+  for (let x = -40; x <= W + 40; x += 20) { const wx = x + p1; const y = 250 + Math.sin(wx * .011) * 30 + Math.sin(wx * .027 + 1) * 16; c.lineTo(x - (p1 % 20), y); }
+  for (let x = W + 40; x >= -40; x -= 20) { const wx = x + p1; const y = 250 + Math.sin(wx * .011) * 30 + Math.sin(wx * .027 + 1) * 16; c.lineTo(x - (p1 % 20), y + 8 + Math.sin(wx * .09) * 4); }
+  c.fill();
+  // mid hills with forest (parallax .25)
+  const p2 = cx * .25;
+  g = c.createLinearGradient(0, 300, 0, BASE); g.addColorStop(0, '#2c3a6a'); g.addColorStop(1, '#1d2650');
+  c.fillStyle = g; c.beginPath(); c.moveTo(0, BASE);
+  const hy = x => 330 + Math.sin(x * .006) * 22 + Math.sin(x * .017) * 10;
+  for (let x = 0; x <= W; x += 10) c.lineTo(x, hy(x + p2));
+  c.lineTo(W, BASE); c.closePath(); c.fill();
+  const t0 = Math.floor(p2 / 26);
+  for (let i = t0 - 1; i < t0 + W / 26 + 2; i++) {
+    if (hash(i) < .35) continue;
+    const x = i * 26 - p2 + hash(i + 3) * 16, y = hy(i * 26 + hash(i + 3) * 16) + 4, sz = 18 + hash(i + 5) * 16;
+    c.fillStyle = '#18224a'; c.beginPath(); c.moveTo(x, y - sz); c.lineTo(x + sz * .35, y); c.lineTo(x - sz * .35, y); c.fill();
+    c.fillStyle = 'rgba(220,230,255,.35)'; c.beginPath(); c.moveTo(x, y - sz); c.lineTo(x + sz * .12, y - sz * .62); c.lineTo(x - sz * .12, y - sz * .62); c.fill();
+  }
+  // church spire every so often
+  const ci = Math.floor((p2 + 300) / 1300);
+  for (let k = ci - 1; k <= ci + 1; k++) {
+    const x = k * 1300 + 400 - p2; if (x < -60 || x > W + 60) continue;
+    const y = hy(k * 1300 + 400) + 2;
+    c.fillStyle = '#16204a'; c.fillRect(x - 10, y - 40, 20, 40); c.beginPath(); c.moveTo(x - 12, y - 40); c.lineTo(x, y - 80); c.lineTo(x + 12, y - 40); c.fill();
+    c.fillStyle = '#ffcf7a'; c.fillRect(x - 3, y - 32, 6, 9);
+  }
+}
+
+function drawTree(c, x, y, s, lights, t) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(0, 2, 30, 5, 0, 0, 7); c.fill();
+  c.fillStyle = '#4a3020'; c.fillRect(-4, -14, 8, 16);
+  const tiers = [[-14, 34, 30], [-38, 28, 28], [-60, 21, 26], [-80, 13, 22]];
+  for (const [ty, w, h] of tiers) {
+    const g = c.createLinearGradient(-w, 0, w, 0); g.addColorStop(0, '#173d2e'); g.addColorStop(.6, '#245a40'); g.addColorStop(1, '#173d2e');
+    c.fillStyle = g; c.beginPath(); c.moveTo(0, ty - h); c.lineTo(w, ty); c.lineTo(-w, ty); c.closePath(); c.fill();
+    c.fillStyle = '#eef3ff'; c.beginPath(); c.moveTo(-w, ty); c.quadraticCurveTo(-w * .5, ty - 7, 0, ty - 4); c.quadraticCurveTo(w * .5, ty - 8, w, ty); c.quadraticCurveTo(w * .4, ty - 3, 0, ty - 1); c.quadraticCurveTo(-w * .4, ty - 2, -w, ty); c.fill();
+  }
+  if (lights) {
+    const cols = ['#ff5a4a', '#ffd35a', '#6ad0ff', '#8aff9a'];
+    for (let i = 0; i < 14; i++) {
+      const ty = -18 - i * 5, w = 30 - i * 2;
+      const lx = Math.sin(i * 2.3) * w * .8;
+      const on = Math.sin(t * 3 + i) > -.3;
+      c.fillStyle = on ? cols[i % 4] : 'rgba(80,80,80,.6)';
+      c.beginPath(); c.arc(lx, ty, 2.2, 0, 7); c.fill();
+      if (on) { c.globalAlpha = .25; c.beginPath(); c.arc(lx, ty, 6, 0, 7); c.fill(); c.globalAlpha = 1; }
+    }
+    // star
+    c.fillStyle = '#ffe17a'; star(c, 0, -104, 7);
+  }
+  c.restore();
+}
+function star(c, x, y, r) { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad); } c.closePath(); c.fill(); }
+
+function drawHouse(c, h, sx, t) {
+  const x = sx, w = h.w, hh = h.h, y0 = BASE - hh;
+  const lit = h.want || h.seed > .55;
+  // shadow
+  c.fillStyle = 'rgba(5,8,20,.35)'; c.fillRect(x + 6, y0 + 8, w, hh - 8);
+  if (h.farm) return drawFarm(c, h, sx, t);
+  // body
+  let g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, shade(h.col, -.42)); g.addColorStop(.5, shade(h.col, -.3)); g.addColorStop(1, shade(h.col, -.5));
+  c.fillStyle = g; c.fillRect(x, y0, w, hh);
+  // timber frame
+  const fl = h.floors, fh = hh / fl;
+  c.strokeStyle = '#2c1a14'; c.lineWidth = 4;
+  c.strokeRect(x + 2, y0 + 2, w - 4, hh - 2);
+  for (let i = 1; i < fl; i++) { c.beginPath(); c.moveTo(x, y0 + i * fh); c.lineTo(x + w, y0 + i * fh); c.stroke(); }
+  c.lineWidth = 3;
+  const cols = Math.max(3, Math.round(w / 34));
+  for (let f = 0; f < fl; f++) {
+    for (let i = 1; i < cols; i++) { const bx = x + i * w / cols; c.beginPath(); c.moveTo(bx, y0 + f * fh); c.lineTo(bx, y0 + (f + 1) * fh); c.stroke(); }
+    if (f > 0 || h.seed > .5) {
+      const k = (f + Math.floor(h.seed * 3)) % 2;
+      c.beginPath();
+      if (k) { c.moveTo(x, y0 + f * fh); c.lineTo(x + w / cols, y0 + (f + 1) * fh); c.moveTo(x + w, y0 + f * fh); c.lineTo(x + w - w / cols, y0 + (f + 1) * fh); }
+      else { c.moveTo(x + w / cols, y0 + f * fh); c.lineTo(x, y0 + (f + 1) * fh); c.moveTo(x + w - w / cols, y0 + f * fh); c.lineTo(x + w, y0 + (f + 1) * fh); }
+      c.stroke();
+    }
+  }
+  // windows
+  const dX = doorX(h);
+  for (let f = 0; f < fl; f++) {
+    for (let i = 0; i < cols; i++) {
+      const wx = x + (i + .5) * w / cols, wy = y0 + f * fh + fh * .5;
+      if (f === fl - 1 && Math.abs(wx - (dX - x + x)) < w / cols * .7) continue;
+      if (hash(h.id * 7 + f * 3 + i) < .18) continue;
+      const ww = Math.min(18, w / cols - 10), wh = Math.min(22, fh - 16);
+      const on = lit && (h.want ? true : hash(h.id + f + i * 5) > .4) || (h.done);
+      drawWindow(c, wx, wy, ww, wh, on, h, t);
+    }
+  }
+  // door
+  const dw = 22, dh = Math.min(38, fh - 4), dy = BASE - dh;
+  c.fillStyle = '#3a2216'; rr(c, dX - dw / 2 - 3, dy - 3, dw + 6, dh + 3, [10, 10, 0, 0]); c.fill();
+  g = c.createLinearGradient(dX - dw / 2, 0, dX + dw / 2, 0); g.addColorStop(0, '#6a3a22'); g.addColorStop(1, '#4a2616');
+  c.fillStyle = g; rr(c, dX - dw / 2, dy, dw, dh, [9, 9, 0, 0]); c.fill();
+  c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 1; c.beginPath(); c.moveTo(dX, dy + 4); c.lineTo(dX, BASE); c.stroke();
+  c.fillStyle = '#e8c070'; c.beginPath(); c.arc(dX + 6, dy + dh * .55, 1.6, 0, 7); c.fill();
+  // lantern
+  c.fillStyle = '#222'; c.fillRect(dX + dw / 2 + 4, dy + 2, 5, 8);
+  if (lit) { c.fillStyle = '#ffd77a'; c.fillRect(dX + dw / 2 + 5, dy + 4, 3, 5); glow(c, dX + dw / 2 + 6.5, dy + 6, 26, 'rgba(255,200,110,.35)'); }
+  // wreath for wanting houses
+  if (h.want) {
+    c.strokeStyle = '#2c6a3c'; c.lineWidth = 4; c.beginPath(); c.arc(dX, dy + 11, 6, 0, 7); c.stroke();
+    c.fillStyle = '#d8262e'; c.beginPath(); c.arc(dX - 2, dy + 17, 1.6, 0, 7); c.arc(dX + 3, dy + 16, 1.6, 0, 7); c.fill();
+  }
+  // steps
+  c.fillStyle = '#8a8a98'; c.fillRect(dX - 17, BASE - 2, 34, 5); c.fillStyle = '#a4a4b4'; c.fillRect(dX - 14, BASE - 5, 28, 4);
+  c.fillStyle = '#eef3ff'; c.fillRect(dX - 17, BASE - 3, 34, 1.5);
+  // roof
+  const rh = h.gable ? w * .62 : w * .38, over = 10;
+  c.fillStyle = shade(h.roof, -.25);
+  c.beginPath();
+  if (h.gable) { c.moveTo(x - over, y0 + 2); c.lineTo(x + w / 2, y0 - rh); c.lineTo(x + w + over, y0 + 2); }
+  else { c.moveTo(x - over, y0 + 2); c.lineTo(x + w * .18, y0 - rh); c.lineTo(x + w * .82, y0 - rh); c.lineTo(x + w + over, y0 + 2); }
+  c.closePath(); c.fill();
+  if (h.gable) {
+    // gable wall with small attic window
+    c.fillStyle = shade(h.col, -.38); c.beginPath(); c.moveTo(x + 6, y0); c.lineTo(x + w / 2, y0 - rh + 12); c.lineTo(x + w - 6, y0); c.closePath(); c.fill();
+    c.strokeStyle = '#2c1a14'; c.lineWidth = 3; c.beginPath(); c.moveTo(x + w / 2, y0 - rh + 14); c.lineTo(x + w / 2, y0); c.moveTo(x + w * .25, y0 - rh * .38); c.lineTo(x + w * .75, y0 - rh * .38); c.stroke();
+    drawWindow(c, x + w / 2, y0 - rh * .2, 12, 13, lit && h.seed > .3, h, t, true);
+  } else {
+    // dormer
+    const dx = x + w * .62;
+    c.fillStyle = shade(h.col, -.38); c.fillRect(dx - 12, y0 - rh * .62, 24, rh * .62);
+    drawWindow(c, dx, y0 - rh * .34, 12, 12, lit, h, t, true);
+    c.fillStyle = shade(h.roof, -.25); c.beginPath(); c.moveTo(dx - 17, y0 - rh * .58); c.lineTo(dx, y0 - rh * .9); c.lineTo(dx + 17, y0 - rh * .58); c.fill();
+    c.fillStyle = '#eef3ff'; c.beginPath(); c.moveTo(dx - 17, y0 - rh * .58); c.lineTo(dx, y0 - rh * .9); c.lineTo(dx + 17, y0 - rh * .58); c.lineTo(dx, y0 - rh * .82); c.fill();
+  }
+  // roof tiles hint
+  c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 1;
+  // snow cap
+  c.fillStyle = '#eef3ff';
+  c.beginPath();
+  if (h.gable) { c.moveTo(x - over - 2, y0 + 3); c.lineTo(x + w / 2, y0 - rh - 3); c.lineTo(x + w + over + 2, y0 + 3); c.lineTo(x + w + over - 6, y0 + 6); c.lineTo(x + w / 2, y0 - rh + 7); c.lineTo(x - over + 6, y0 + 6); }
+  else { c.moveTo(x - over - 2, y0 + 3); c.lineTo(x + w * .18, y0 - rh - 3); c.lineTo(x + w * .82, y0 - rh - 3); c.lineTo(x + w + over + 2, y0 + 3); c.lineTo(x + w + over - 4, y0 + 7);
+         c.lineTo(x + w * .8, y0 - rh + 10); c.lineTo(x + w * .2, y0 - rh + 10); c.lineTo(x - over + 4, y0 + 7); }
+  c.closePath(); c.fill();
+  // icicles
+  c.fillStyle = 'rgba(220,235,255,.85)';
+  for (let i = 0; i < w + 2 * over; i += 7) { const len = 3 + hash(h.id * 13 + i) * 7; c.beginPath(); c.moveTo(x - over + i, y0 + 3); c.lineTo(x - over + i + 2, y0 + 3 + len); c.lineTo(x - over + i + 4, y0 + 3); c.fill(); }
+  // chimney + smoke
+  const chx = x + w * (h.gable ? .7 : .3), chTop = h.gable ? y0 - rh * .62 : y0 - rh - 14;
+  c.fillStyle = '#5a3a32'; c.fillRect(chx - 7, chTop, 14, h.gable ? rh * .4 : 22);
+  c.fillStyle = '#eef3ff'; c.fillRect(chx - 9, chTop - 3, 18, 5);
+  if (lit) for (let i = 0; i < 5; i++) {
+    const k = ((t * .35 + i / 5 + h.seed) % 1);
+    c.fillStyle = `rgba(200,205,230,${.28 * (1 - k)})`;
+    c.beginPath(); c.arc(chx + Math.sin(k * 5 + h.seed * 9) * 6 - k * 18, chTop - 6 - k * 50, 4 + k * 10, 0, 7); c.fill();
+  }
+  // delivered gift on the steps + waving kid
+  if (h.done) {
+    drawGiftBox(c, dX + 10, BASE - 12, 12, h.giftCol || '#d8262e', 0);
+  }
+}
+function drawWindow(c, wx, wy, ww, wh, on, h, t, small) {
+  if (on) {
+    glow(c, wx, wy, ww * 2.2, h.done ? 'rgba(255,190,90,.4)' : 'rgba(255,200,110,.28)');
+    const g = c.createLinearGradient(0, wy - wh / 2, 0, wy + wh / 2); g.addColorStop(0, '#ffe7a0'); g.addColorStop(1, '#ffb24a');
+    c.fillStyle = g;
+  } else c.fillStyle = '#1b2238';
+  c.fillRect(wx - ww / 2, wy - wh / 2, ww, wh);
+  if (on && h.done && !small && h.doneT < 6) {
+    // kid silhouette waving
+    const a = Math.sin(t * 9) * .5;
+    c.fillStyle = 'rgba(60,30,20,.75)';
+    c.beginPath(); c.arc(wx, wy + 1, 3.4, 0, 7); c.fill(); c.fillRect(wx - 4, wy + 4, 8, 8);
+    c.save(); c.translate(wx + 4, wy + 5); c.rotate(-1.2 + a); c.fillRect(0, -1.2, 7, 2.4); c.restore();
+  }
+  c.strokeStyle = '#2c1a14'; c.lineWidth = 2; c.strokeRect(wx - ww / 2, wy - wh / 2, ww, wh);
+  c.lineWidth = 1.4; c.beginPath(); c.moveTo(wx, wy - wh / 2); c.lineTo(wx, wy + wh / 2); c.moveTo(wx - ww / 2, wy); c.lineTo(wx + ww / 2, wy); c.stroke();
+  if (!small) { c.fillStyle = '#eef3ff'; c.fillRect(wx - ww / 2 - 2, wy + wh / 2, ww + 4, 3); }
+  if (on && !small && h.want && !h.done) {
+    // candle bridge silhouette
+    c.fillStyle = 'rgba(80,40,20,.6)'; c.beginPath(); c.moveTo(wx - ww / 2 + 2, wy + wh / 2); c.lineTo(wx, wy + wh / 2 - 6); c.lineTo(wx + ww / 2 - 2, wy + wh / 2); c.fill();
+  }
+}
+function glow(c, x, y, r, col) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,200,110,0)');
+  c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+}
+function drawFarm(c, h, sx, t) {
+  const x = sx, w = h.w, hh = h.h, y0 = BASE - hh * .65;
+  let g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#6a2420'); g.addColorStop(1, '#4a1814');
+  c.fillStyle = g; c.fillRect(x, y0, w, BASE - y0);
+  c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1;
+  for (let i = 6; i < w; i += 7) { c.beginPath(); c.moveTo(x + i, y0); c.lineTo(x + i, BASE); c.stroke(); }
+  c.fillStyle = '#efe7d8'; c.fillRect(x, y0, 4, BASE - y0); c.fillRect(x + w - 4, y0, 4, BASE - y0);
+  // roof
+  c.fillStyle = '#3a2e2c'; c.beginPath(); c.moveTo(x - 10, y0 + 2); c.lineTo(x + w / 2, y0 - 48); c.lineTo(x + w + 10, y0 + 2); c.fill();
+  c.fillStyle = '#eef3ff'; c.beginPath(); c.moveTo(x - 12, y0 + 3); c.lineTo(x + w / 2, y0 - 51); c.lineTo(x + w + 12, y0 + 3); c.lineTo(x + w + 4, y0 + 7); c.lineTo(x + w / 2, y0 - 40); c.lineTo(x - 4, y0 + 7); c.fill();
+  const dX = doorX(h);
+  for (const wx of [x + 24, x + w - 24]) drawWindow(c, wx, y0 + 26, 16, 18, h.want || h.done || h.seed > .5, h, t);
+  c.fillStyle = '#efe7d8'; c.fillRect(dX - 14, BASE - 40, 28, 40);
+  c.fillStyle = '#5a2a1a'; c.fillRect(dX - 11, BASE - 37, 22, 37);
+  if (h.want) { c.strokeStyle = '#2c6a3c'; c.lineWidth = 4; c.beginPath(); c.arc(dX, BASE - 26, 6, 0, 7); c.stroke(); c.fillStyle = '#d8262e'; c.beginPath(); c.arc(dX, BASE - 20, 2, 0, 7); c.fill(); }
+  glow(c, dX + 18, BASE - 34, 22, 'rgba(255,200,110,.35)'); c.fillStyle = '#ffd77a'; c.fillRect(dX + 16, BASE - 37, 4, 6);
+  c.fillStyle = '#8a8a98'; c.fillRect(dX - 17, BASE - 2, 34, 5);
+  if (h.done) drawGiftBox(c, dX + 10, BASE - 12, 12, h.giftCol || '#d8262e', 0);
+}
+function drawGiftBox(c, x, y, sz, col, rot) {
+  c.save(); c.translate(x, y); c.rotate(rot);
+  const g = c.createLinearGradient(-sz / 2, -sz / 2, sz / 2, sz / 2); g.addColorStop(0, shade(col, .2)); g.addColorStop(1, shade(col, -.25));
+  c.fillStyle = g; rr(c, -sz / 2, -sz / 2, sz, sz, 2); c.fill();
+  c.fillStyle = '#ffe08a'; c.fillRect(-sz * .1, -sz / 2, sz * .2, sz); c.fillRect(-sz / 2, -sz * .1, sz, sz * .2);
+  c.beginPath(); c.ellipse(-sz * .2, -sz / 2 - 2, sz * .22, sz * .14, -.5, 0, 7); c.ellipse(sz * .2, -sz / 2 - 2, sz * .22, sz * .14, .5, 0, 7); c.fill();
+  c.restore();
+}
+function drawMarker(c, x, t, h) {
+  const y = BASE - h.h - (h.farm ? 0 : h.gable ? h.w * .62 : h.w * .38) - 26 + Math.sin(t * 3 + h.id) * 4;
+  const yy = Math.max(84, y);
+  glow(c, x, yy, 30, 'rgba(255,220,120,.35)');
+  c.fillStyle = 'rgba(255,250,235,.96)'; rr(c, x - 15, yy - 14, 30, 26, 9); c.fill();
+  c.beginPath(); c.moveTo(x - 5, yy + 11); c.lineTo(x, yy + 18); c.lineTo(x + 5, yy + 11); c.fill();
+  drawGiftBox(c, x, yy + 1, 13, '#d8262e', 0);
+}
+
+function drawLamp(c, sx, t) {
+  const x = sx, top = BASE - 112;
+  glow(c, x + 12, top + 10, 70, 'rgba(255,210,130,.22)');
+  c.fillStyle = '#1a1c28'; c.fillRect(x - 2, top, 4, BASE - top + 10);
+  c.strokeStyle = '#1a1c28'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, top + 6); c.quadraticCurveTo(x + 2, top - 4, x + 12, top); c.stroke();
+  c.fillStyle = '#1a1c28'; c.beginPath(); c.moveTo(x + 5, top); c.lineTo(x + 19, top); c.lineTo(x + 16, top + 10); c.lineTo(x + 8, top + 10); c.fill();
+  c.fillStyle = '#ffe7a0'; c.fillRect(x + 9, top + 3, 6, 6);
+  // light pool on sidewalk/road
+  c.save(); c.globalCompositeOperation = 'lighter';
+  const g = c.createRadialGradient(x + 12, BASE + 30, 4, x + 12, BASE + 30, 80); g.addColorStop(0, 'rgba(255,200,120,.18)'); g.addColorStop(1, 'rgba(255,200,120,0)');
+  c.fillStyle = g; c.beginPath(); c.ellipse(x + 12, BASE + 34, 80, 26, 0, 0, 7); c.fill();
+  c.restore();
+}
+
+function drawSign(c, sg, sx, t) {
+  const x = sx;
+  if (sg.kind === 'lim') {
+    c.fillStyle = '#7a8090'; c.fillRect(x - 2, BASE - 78, 4, 88);
+    c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.arc(x + 2, BASE - 86, 19, 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(x, BASE - 88, 19, 0, 7); c.fill();
+    c.strokeStyle = '#d8262e'; c.lineWidth = 5; c.beginPath(); c.arc(x, BASE - 88, 16.5, 0, 7); c.stroke();
+    c.fillStyle = '#111'; c.font = '700 17px Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(sg.lim, x, BASE - 87);
+    c.fillStyle = 'rgba(255,255,255,.4)'; c.fillRect(x - 12, BASE - 102, 8, 2);
+  } else if (sg.kind === 'town' || sg.kind === 'end') {
+    c.fillStyle = '#7a8090'; c.fillRect(x - 30, BASE - 60, 3, 70); c.fillRect(x + 27, BASE - 60, 3, 70);
+    c.fillStyle = '#f2c230'; rr(c, x - 38, BASE - 84, 76, 30, 3); c.fill();
+    c.strokeStyle = '#222'; c.lineWidth = 2; rr(c, x - 35, BASE - 81, 70, 24, 2); c.stroke();
+    c.fillStyle = '#111'; c.font = `800 ${sg.name && sg.name.length > 10 ? 10 : 12}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(sg.kind === 'town' ? sg.name : 'Landevei', x, BASE - 68);
+    if (sg.kind === 'end') { c.strokeStyle = '#c8202a'; c.lineWidth = 3; c.beginPath(); c.moveTo(x - 32, BASE - 58); c.lineTo(x + 32, BASE - 80); c.stroke(); }
+  } else if (sg.kind === 'kids') {
+    c.fillStyle = '#7a8090'; c.fillRect(x - 2, BASE - 70, 4, 80);
+    c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x, BASE - 106); c.lineTo(x + 20, BASE - 70); c.lineTo(x - 20, BASE - 70); c.closePath(); c.fill();
+    c.strokeStyle = '#d8262e'; c.lineWidth = 4; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x, BASE - 102); c.lineTo(x + 16, BASE - 73); c.lineTo(x - 16, BASE - 73); c.closePath(); c.stroke();
+    c.fillStyle = '#111'; c.beginPath(); c.arc(x - 4, BASE - 89, 2.4, 0, 7); c.arc(x + 4, BASE - 87, 2, 0, 7); c.fill();
+    c.fillRect(x - 6, BASE - 86, 4, 8); c.fillRect(x + 2, BASE - 85, 4, 7);
+  }
+}
+
+function drawCam(c, cam, sx, t) {
+  const x = sx;
+  if (cam.mobile) {
+    // parked radar van with tripod
+    c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(x + 6, BASE + 4, 50, 6, 0, 0, 7); c.fill();
+    let g = c.createLinearGradient(0, BASE - 50, 0, BASE); g.addColorStop(0, '#5a6270'); g.addColorStop(1, '#2e333e');
+    c.fillStyle = g; rr(c, x - 40, BASE - 50, 80, 44, [12, 6, 4, 4]); c.fill();
+    c.fillStyle = '#141826'; rr(c, x + 14, BASE - 45, 22, 16, 4); c.fill(); c.fillRect(x - 32, BASE - 44, 40, 12);
+    c.fillStyle = '#1a1a1a'; for (const wx of [x - 24, x + 24]) { c.beginPath(); c.arc(wx, BASE - 4, 9, 0, 7); c.fill(); c.fillStyle = '#777'; c.beginPath(); c.arc(wx, BASE - 4, 3.5, 0, 7); c.fill(); c.fillStyle = '#1a1a1a'; }
+    // tripod in front
+    c.strokeStyle = '#2a2a32'; c.lineWidth = 2; c.beginPath(); c.moveTo(x + 56, BASE - 26); c.lineTo(x + 48, BASE + 2); c.moveTo(x + 56, BASE - 26); c.lineTo(x + 64, BASE + 2); c.moveTo(x + 56, BASE - 26); c.lineTo(x + 56, BASE + 2); c.stroke();
+    c.fillStyle = '#3a3e48'; rr(c, x + 48, BASE - 38, 16, 13, 2); c.fill();
+    c.fillStyle = '#ff3a2a'; c.globalAlpha = .6 + .4 * Math.sin(t * 6); c.beginPath(); c.arc(x + 61, BASE - 32, 2.4, 0, 7); c.fill(); c.globalAlpha = 1;
+    c.fillStyle = '#0a0c14'; c.beginPath(); c.arc(x + 54, BASE - 32, 3.4, 0, 7); c.fill();
+    if (cam.flash > 0) flashBurst(c, x + 56, BASE - 32, cam.flash);
+    return;
+  }
+  // classic blitzer column
+  c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(x + 4, BASE + 6, 18, 4, 0, 0, 7); c.fill();
+  const g = c.createLinearGradient(x - 12, 0, x + 12, 0); g.addColorStop(0, '#6a7282'); g.addColorStop(.45, '#c6ccd6'); g.addColorStop(1, '#5a6272');
+  c.fillStyle = g; rr(c, x - 12, BASE - 112, 24, 120, [8, 8, 2, 2]); c.fill();
+  c.fillStyle = '#141826'; rr(c, x - 8, BASE - 104, 16, 18, 3); c.fill(); rr(c, x - 8, BASE - 80, 16, 12, 3); c.fill();
+  c.fillStyle = '#0a0c14'; c.beginPath(); c.arc(x + 2, BASE - 95, 4.5, 0, 7); c.fill();
+  c.fillStyle = 'rgba(160,200,255,.6)'; c.beginPath(); c.arc(x + 1, BASE - 96.5, 1.5, 0, 7); c.fill();
+  c.fillStyle = '#ff3a2a'; c.globalAlpha = .5 + .5 * Math.sin(t * 5 + cam.x); c.beginPath(); c.arc(x - 4, BASE - 100, 1.8, 0, 7); c.fill(); c.globalAlpha = 1;
+  c.fillStyle = '#eef3ff'; rr(c, x - 13, BASE - 115, 26, 6, 3); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(x - 6, BASE - 60, 2, 60);
+  if (cam.flash > 0) flashBurst(c, x + 2, BASE - 95, cam.flash);
+}
+function flashBurst(c, x, y, k) {
+  c.save(); c.globalCompositeOperation = 'lighter';
+  const r = 40 + 140 * (1 - k);
+  const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,255,255,${k})`); g.addColorStop(.3, `rgba(230,240,255,${k * .6})`); g.addColorStop(1, 'rgba(200,220,255,0)');
+  c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+  c.restore();
+}
+
+function drawWorkshop(c, sx, t) {
+  const x = sx, w = 220, y0 = BASE - 150;
+  glow(c, x + w / 2, y0 + 60, 180, 'rgba(255,190,100,.25)');
+  let g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#7a2a22'); g.addColorStop(1, '#5a1a16');
+  c.fillStyle = g; c.fillRect(x, y0, w, 150);
+  c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1; for (let i = 8; i < w; i += 9) { c.beginPath(); c.moveTo(x + i, y0); c.lineTo(x + i, BASE); c.stroke(); }
+  c.fillStyle = '#3a2420'; c.beginPath(); c.moveTo(x - 14, y0 + 2); c.lineTo(x + w / 2, y0 - 70); c.lineTo(x + w + 14, y0 + 2); c.fill();
+  c.fillStyle = '#eef3ff'; c.beginPath(); c.moveTo(x - 16, y0 + 3); c.lineTo(x + w / 2, y0 - 74); c.lineTo(x + w + 16, y0 + 3); c.lineTo(x + w + 6, y0 + 8); c.lineTo(x + w / 2, y0 - 60); c.lineTo(x - 6, y0 + 8); c.fill();
+  // open garage door with warm light
+  g = c.createLinearGradient(0, BASE - 90, 0, BASE); g.addColorStop(0, '#ffcf7a'); g.addColorStop(1, '#ff9a4a');
+  c.fillStyle = g; c.fillRect(x + 40, BASE - 90, 140, 90);
+  c.fillStyle = 'rgba(120,50,20,.5)'; for (let i = 0; i < 4; i++) c.fillRect(x + 50 + i * 34, BASE - 40, 22, 40 - i * 4);
+  c.strokeStyle = '#eef3ff'; c.lineWidth = 4; c.strokeRect(x + 40, BASE - 90, 140, 90);
+  // sign
+  c.fillStyle = '#2a3a2a'; rr(c, x + 50, y0 - 18, 120, 26, 6); c.fill();
+  c.fillStyle = '#ffe17a'; c.font = `800 15px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Verkstedet', x + w / 2, y0 - 5);
+  // string lights along roof
+  for (let i = 0; i < 12; i++) { const k = i / 11; const lx = x - 8 + k * (w + 16), ly = y0 + 6 - Math.sin(k * Math.PI) * 64 + 6;
+    c.fillStyle = ['#ff5a4a', '#ffd35a', '#6ad0ff', '#8aff9a'][i % 4]; c.globalAlpha = Math.sin(t * 4 + i) > -.4 ? 1 : .35; c.beginPath(); c.arc(lx, ly, 3, 0, 7); c.fill(); c.globalAlpha = 1; }
+}
+
+// ---------- the car ----------
+function drawCar(c, sx, t) {
+  const v = s.v, bob = Math.sin(s.bob) * (v > 2 ? 1.2 : .3);
+  const brk = (input.brake || input.kBrake) && s.running;
+  const x = sx, y = CAR_Y;
+  // headlight beam
+  c.save(); c.globalCompositeOperation = 'lighter';
+  const hg = c.createLinearGradient(x + CAR_L, 0, x + CAR_L + 260, 0); hg.addColorStop(0, 'rgba(255,240,190,.32)'); hg.addColorStop(1, 'rgba(255,240,190,0)');
+  c.fillStyle = hg; c.beginPath(); c.moveTo(x + CAR_L - 4, y - 30 + bob); c.lineTo(x + CAR_L + 280, y - 46); c.lineTo(x + CAR_L + 280, y + 14); c.lineTo(x + CAR_L - 4, y - 22 + bob); c.closePath(); c.fill();
+  c.restore();
+  // shadow
+  c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.ellipse(x + CAR_L / 2, y + 2, CAR_L * .55, 7, 0, 0, 7); c.fill();
+  c.save(); c.translate(0, bob);
+  // gifts on roof rack
+  const n = Math.min(6, Math.ceil(s.gifts / Math.max(1, (s.wanted + 8) / 6)));
+  const stack = [[30, 0, 20, '#d8262e'], [52, 0, 18, '#2f8a5a'], [72, 0, 16, '#3a6fc8'], [38, -18, 16, '#e8b030'], [58, -17, 14, '#8a3fae'], [46, -32, 12, '#d8262e']];
+  for (let i = 0; i < n; i++) { const [gx, gy, sz, col] = stack[i]; drawGiftBox(c, x + gx + sz / 2, y - 62 + gy - sz / 2, sz, col, Math.sin(i * 2) * .06); }
+  c.fillStyle = '#2a2a30'; c.fillRect(x + 26, y - 62, 72, 3);
+  // body
+  let g = c.createLinearGradient(0, y - 58, 0, y - 6); g.addColorStop(0, '#ff5a4a'); g.addColorStop(.5, '#d8262e'); g.addColorStop(1, '#8a1218');
+  c.fillStyle = g;
+  c.beginPath();
+  c.moveTo(x + 4, y - 14);
+  c.quadraticCurveTo(x, y - 30, x + 10, y - 34);
+  c.lineTo(x + 26, y - 36);
+  c.quadraticCurveTo(x + 32, y - 58, x + 52, y - 59);
+  c.lineTo(x + 86, y - 59);
+  c.quadraticCurveTo(x + 100, y - 58, x + 108, y - 38);
+  c.quadraticCurveTo(x + 126, y - 34, x + 128, y - 22);
+  c.lineTo(x + 127, y - 12);
+  c.quadraticCurveTo(x + 64, y - 6, x + 4, y - 14);
+  c.closePath(); c.fill();
+  // windows
+  c.fillStyle = '#1b2440';
+  c.beginPath(); c.moveTo(x + 32, y - 38); c.quadraticCurveTo(x + 38, y - 54, x + 54, y - 55); c.lineTo(x + 64, y - 55); c.lineTo(x + 64, y - 38); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(x + 69, y - 38); c.lineTo(x + 69, y - 55); c.lineTo(x + 85, y - 55); c.quadraticCurveTo(x + 96, y - 54, x + 103, y - 38); c.closePath(); c.fill();
+  // elf (back seat, throwing)
+  const arm = s.toss > 0 ? (s.toss / .3) : 0;
+  c.save(); c.beginPath(); c.moveTo(x + 32, y - 38); c.quadraticCurveTo(x + 38, y - 54, x + 54, y - 55); c.lineTo(x + 64, y - 55); c.lineTo(x + 64, y - 38); c.closePath(); c.clip();
+  c.fillStyle = '#f2c8a8'; c.beginPath(); c.arc(x + 50, y - 43, 6, 0, 7); c.fill();
+  c.fillStyle = '#2f8a4a'; c.beginPath(); c.moveTo(x + 43, y - 46); c.quadraticCurveTo(x + 50, y - 58, x + 40, y - 66); c.lineTo(x + 57, y - 46); c.fill();
+  c.fillStyle = '#111'; c.fillRect(x + 52, y - 44, 1.6, 1.6);
+  c.restore();
+  if (arm > 0) { c.strokeStyle = '#2f8a4a'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + 56, y - 46); c.lineTo(x + 60 + arm * 8, y - 62 - arm * 6); c.stroke(); }
+  // santa (driver, front)
+  c.save(); c.beginPath(); c.moveTo(x + 69, y - 38); c.lineTo(x + 69, y - 55); c.lineTo(x + 85, y - 55); c.quadraticCurveTo(x + 96, y - 54, x + 103, y - 38); c.closePath(); c.clip();
+  c.fillStyle = '#f2c8a8'; c.beginPath(); c.arc(x + 86, y - 46, 7, 0, 7); c.fill();
+  c.fillStyle = '#ff9a8a'; c.beginPath(); c.arc(x + 90, y - 44, 2, 0, 7); c.fill();
+  c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x + 80, y - 45); c.quadraticCurveTo(x + 84, y - 30, x + 95, y - 32); c.quadraticCurveTo(x + 96, y - 40, x + 93, y - 45); c.closePath(); c.fill();
+  c.fillStyle = '#111'; c.fillRect(x + 89, y - 49, 1.8, 1.8);
+  c.fillStyle = '#d8262e'; c.beginPath(); c.moveTo(x + 78, y - 50); c.quadraticCurveTo(x + 86, y - 60, x + 94, y - 50); c.fill();
+  c.fillStyle = '#fff'; c.fillRect(x + 78, y - 52, 16, 3.5);
+  c.restore();
+  // santa's hat tip flapping out of the window
+  const flap = Math.sin(t * 10) * .25 - v * .006;
+  c.save(); c.translate(x + 79, y - 54); c.rotate(-2.4 + flap);
+  c.fillStyle = '#d8262e'; c.beginPath(); c.moveTo(0, -3); c.quadraticCurveTo(10, -4, 18, 0); c.quadraticCurveTo(10, 4, 0, 3); c.fill();
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(19, 0, 3.5, 0, 7); c.fill();
+  c.restore();
+  // window highlights + pillar
+  c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.moveTo(x + 40, y - 40); c.lineTo(x + 50, y - 54); c.lineTo(x + 55, y - 54); c.lineTo(x + 45, y - 40); c.fill();
+  c.fillStyle = '#a8161e'; c.fillRect(x + 64, y - 56, 5, 18);
+  // door line, handle, highlight
+  c.strokeStyle = 'rgba(80,0,0,.5)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x + 66, y - 37); c.lineTo(x + 66, y - 12); c.stroke();
+  c.fillStyle = '#f0d8a0'; c.fillRect(x + 72, y - 31, 7, 2);
+  c.fillStyle = 'rgba(255,255,255,.3)'; c.beginPath(); c.moveTo(x + 12, y - 31); c.quadraticCurveTo(x + 64, y - 36, x + 118, y - 32); c.lineTo(x + 118, y - 30); c.quadraticCurveTo(x + 64, y - 34, x + 12, y - 29); c.fill();
+  // snowy roof edge
+  c.fillStyle = '#eef3ff'; c.beginPath(); c.moveTo(x + 42, y - 59); c.quadraticCurveTo(x + 70, y - 63, x + 96, y - 58); c.lineTo(x + 92, y - 57); c.quadraticCurveTo(x + 70, y - 60, x + 46, y - 57); c.fill();
+  // bumpers + lights
+  c.fillStyle = '#c8ccd4'; rr(c, x + 118, y - 18, 12, 5, 2); c.fill(); rr(c, x - 1, y - 18, 10, 5, 2); c.fill();
+  c.fillStyle = '#fff6d0'; c.beginPath(); c.ellipse(x + 124, y - 27, 4, 5, 0, 0, 7); c.fill();
+  glow(c, x + 126, y - 27, 18, 'rgba(255,240,190,.6)');
+  c.fillStyle = brk ? '#ff2a1a' : '#8a1a1a'; rr(c, x + 1, y - 30, 5, 8, 2); c.fill();
+  if (brk) glow(c, x + 2, y - 26, 26, 'rgba(255,40,20,.55)');
+  c.restore();
+  // wheels
+  for (const wx of [x + 28, x + 102]) {
+    c.fillStyle = '#141418'; c.beginPath(); c.arc(wx, y - 9, 12, 0, 7); c.fill();
+    c.fillStyle = '#b8bcc6'; c.beginPath(); c.arc(wx, y - 9, 6, 0, 7); c.fill();
+    c.strokeStyle = '#6a6e78'; c.lineWidth = 1.5;
+    const a = s.x / 12;
+    for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(wx, y - 9); c.lineTo(wx + Math.cos(a + k * 2.1) * 6, y - 9 + Math.sin(a + k * 2.1) * 6); c.stroke(); }
+  }
+}
+
+// ---------- render ----------
+function render() {
+  const c = ctx, t = performance.now() / 1000;
+  const k = cv.width / W;
+  c.setTransform(k, 0, 0, k, 0, 0);
+  const sh = s && s.shake > 0 ? s.shake * 8 : 0;
+  c.save();
+  if (sh) c.translate(rand(-sh, sh), rand(-sh, sh));
+  const cx = s ? camX() : 0;
+  drawSky(c, cx);
+
+  const vis = (x, w) => x - cx + w > -80 && x - cx < W + 80;
+  // ground behind houses
+  c.fillStyle = '#d6def2'; c.fillRect(0, BASE - 14, W, 16);
+  for (const tr of trees) if (vis(tr.x, 40)) drawTree(c, tr.x - cx, BASE - 2, tr.s, tr.lights, t);
+  for (const l of lamps) if (vis(l.x, 30)) drawLamp(c, l.x - cx, t);
+  for (const h of houses) if (vis(h.x, h.w + 20)) drawHouse(c, h, h.x - cx, t);
+  if (vis(FINISH - 40, 260)) drawWorkshop(c, FINISH - 40 - cx, t);
+  // country fences
+  for (const z of ZONES) if (z.country) {
+    for (let fx = Math.max(z.a, Math.floor((cx - 20) / 46) * 46); fx < Math.min(z.b, cx + W + 20); fx += 46) {
+      const x = fx - cx; c.fillStyle = '#5a4030'; c.fillRect(x, BASE - 24, 5, 26);
+      c.fillRect(x - 23, BASE - 18, 46, 3); c.fillRect(x - 23, BASE - 10, 46, 3);
+      c.fillStyle = '#eef3ff'; c.fillRect(x - 1, BASE - 26, 7, 3);
+    }
+  }
+  // sidewalk
+  let g = c.createLinearGradient(0, BASE, 0, ROAD_T); g.addColorStop(0, '#9aa2b8'); g.addColorStop(1, '#7a8298');
+  c.fillStyle = g; c.fillRect(0, BASE, W, ROAD_T - BASE);
+  c.strokeStyle = 'rgba(40,46,70,.4)'; c.lineWidth = 1;
+  for (let i = Math.floor(cx / 36) * 36; i < cx + W; i += 36) { c.beginPath(); c.moveTo(i - cx, BASE); c.lineTo(i - cx - 6, ROAD_T); c.stroke(); }
+  c.fillStyle = '#eef3ff'; c.fillRect(0, BASE, W, 2);
+  c.fillStyle = '#c8cede'; c.fillRect(0, ROAD_T - 4, W, 4);
+  // signs + cameras on the sidewalk
+  for (const sg of signs) if (vis(sg.x, 40)) drawSign(c, sg, sg.x - cx, t);
+  for (const cam of CAMS) if (vis(cam.x, 70)) drawCam(c, cam, cam.x - cx, t);
+  // markers for wanting houses
+  if (s) for (const h of houses) if (h.want && !h.done && vis(h.x, h.w)) drawMarker(c, doorX(h) - cx, t, h);
+  // road
+  g = c.createLinearGradient(0, ROAD_T, 0, ROAD_B); g.addColorStop(0, '#2a2e44'); g.addColorStop(1, '#1c1f30');
+  c.fillStyle = g; c.fillRect(0, ROAD_T, W, ROAD_B - ROAD_T);
+  c.fillStyle = 'rgba(230,236,255,.08)'; c.fillRect(0, ROAD_T + 14, W, 6); c.fillRect(0, ROAD_T + 52, W, 8);
+  c.fillStyle = 'rgba(240,240,250,.75)';
+  for (let i = Math.floor(cx / 70) * 70; i < cx + W + 70; i += 70) c.fillRect(i - cx, ROAD_T + 34, 34, 3);
+  // flying gifts (behind car roof line is fine)
+  if (s) {
+    // finish line
+    const fx = FINISH - cx; if (fx > -20 && fx < W + 20) { for (let j = 0; j < 9; j++) for (let i = 0; i < 2; i++) { c.fillStyle = (i + j) % 2 ? '#fff' : '#222'; c.fillRect(fx + i * 8, ROAD_T + j * 10, 8, 10); } }
+    drawCar(c, CAR_SX, t);
+    for (const f of s.flies) {
+      const sc = 1 - Math.min(1, f.t / .6) * .25;
+      c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(f.x - cx, PORCH + 2, 7 * sc, 2, 0, 0, 7); c.fill();
+      drawGiftBox(c, f.x - cx, f.y, 15 * sc, f.col, f.rot);
+    }
+    for (const p of s.parts) {
+      const a = clamp(p.life / p.max, 0, 1), x = p.x - (p.world ? cx : 0);
+      if (p.col === 'smoke') { c.fillStyle = `rgba(200,206,226,${a * .35})`; c.beginPath(); c.arc(x, p.y, p.r, 0, 7); c.fill(); }
+      else { c.globalAlpha = a; c.fillStyle = p.col; c.beginPath(); c.arc(x, p.y, p.r, 0, 7); c.fill(); c.globalAlpha = 1; }
+    }
+  }
+  // near snowbank
+  g = c.createLinearGradient(0, ROAD_B, 0, DASH); g.addColorStop(0, '#c8d2ea'); g.addColorStop(1, '#8a96b8');
+  c.fillStyle = g; c.beginPath(); c.moveTo(0, DASH);
+  const p3 = cx * 1.15;
+  for (let x = 0; x <= W; x += 8) c.lineTo(x, ROAD_B + 4 + Math.sin((x + p3) * .03) * 4 + Math.sin((x + p3) * .011) * 6);
+  c.lineTo(W, DASH); c.closePath(); c.fill();
+  for (let i = Math.floor(p3 / 160); i < (p3 + W) / 160 + 1; i++) {
+    const x = i * 160 - p3 + 40;
+    c.fillStyle = '#e8ecf4'; c.fillRect(x, ROAD_B - 18, 5, 40); c.fillStyle = '#222'; c.fillRect(x, ROAD_B - 14, 5, 7); c.fillStyle = '#ff8a2a'; c.fillRect(x + 1, ROAD_B - 13, 3, 4);
+  }
+  // falling snow
+  c.fillStyle = 'rgba(255,255,255,.85)';
+  for (const fl of snow) { c.beginPath(); c.arc(fl.x, fl.y, fl.r, 0, 7); c.fill(); }
+  if (s) {
+    for (const tx of s.texts) {
+      c.globalAlpha = clamp(tx.life * 1.5, 0, 1); c.font = `800 ${tx.size}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.lineWidth = 4; c.strokeStyle = 'rgba(10,14,30,.8)'; c.strokeText(tx.txt, tx.x, tx.y); c.fillStyle = tx.col; c.fillText(tx.txt, tx.x, tx.y); c.globalAlpha = 1;
+    }
+  }
+  c.restore();
+  if (s && s.flash > 0) { c.fillStyle = `rgba(255,255,255,${s.flash * .85})`; c.fillRect(0, 0, W, DASH); }
+  drawHud(c, t);
+  drawDash(c, t);
+  if (s && s.snap) drawSnap(c, s.snap);
+  if (s && s.banner) drawBanner(c, s.banner);
+}
+
+function drawHud(c, t) {
+  if (!s) return;
+  c.fillStyle = 'rgba(10,14,32,.78)'; rr(c, 8, 8, W - 16, 48, 14); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = 1; rr(c, 8.5, 8.5, W - 17, 47, 14); c.stroke();
+  // clock
+  const mins = Math.min(120, s.t / MIDNIGHT * 120), hh = 22 + Math.floor(mins / 60), mm = Math.floor(mins % 60);
+  const late = s.t > MIDNIGHT - 25;
+  c.save(); c.translate(32, 32);
+  c.fillStyle = '#1d2748'; c.beginPath(); c.arc(0, 0, 15, 0, 7); c.fill();
+  c.strokeStyle = late ? '#ff6a5c' : '#ffcf5a'; c.lineWidth = 2.4; c.beginPath(); c.arc(0, 0, 15, 0, 7); c.stroke();
+  c.strokeStyle = '#fff'; c.lineWidth = 2; c.lineCap = 'round';
+  const ma = mm / 60 * Math.PI * 2 - Math.PI / 2, ha = ((hh % 12) + mm / 60) / 12 * Math.PI * 2 - Math.PI / 2;
+  c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(ma) * 11, Math.sin(ma) * 11); c.moveTo(0, 0); c.lineTo(Math.cos(ha) * 7, Math.sin(ha) * 7); c.stroke();
+  c.restore();
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  c.fillStyle = late && Math.sin(t * 8) > 0 ? '#ff6a5c' : '#fff'; c.font = `800 20px ${FONT}`;
+  c.fillText(String(Math.min(24, hh)).padStart(2, '0') + ':' + String(hh >= 24 ? 0 : mm).padStart(2, '0'), 54, 32);
+  c.fillStyle = '#aab4d4'; c.font = `600 10px ${FONT}`; c.fillText('midnatt er fristen', 54, 46);
+  // route progress
+  const px = 170, pw = 150, prog = clamp((s.x + CAR_L) / FINISH, 0, 1);
+  c.fillStyle = 'rgba(255,255,255,.12)'; rr(c, px, 36, pw, 6, 3); c.fill();
+  for (const z of ZONES) if (z.town) { c.fillStyle = 'rgba(255,207,90,.5)'; c.fillRect(px + z.a / FINISH * pw, 34, 2, 10); }
+  c.fillStyle = '#ff6a5c'; rr(c, px, 36, Math.max(6, pw * prog), 6, 3); c.fill();
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(px + pw * prog, 39, 4, 0, 7); c.fill();
+  c.fillStyle = '#aab4d4'; c.font = `600 10px ${FONT}`; c.fillText('Verkstedet', px + pw - 46, 28);
+  drawGiftBox(c, px + 6, 23, 11, '#d8262e', 0);
+  c.fillStyle = '#fff'; c.font = `800 14px ${FONT}`; c.fillText(s.delivered + '/' + s.wanted, px + 16, 28);
+  c.fillStyle = '#aab4d4'; c.font = `600 10px ${FONT}`; c.fillText('(' + s.gifts + ' igjen)', px + 56, 28);
+  // blitz lives
+  c.textAlign = 'right'; c.fillStyle = '#aab4d4'; c.font = `700 10px ${FONT}`; c.fillText('BLINK', W - 138, 26);
+  for (let i = 0; i < MAX_BLITZ; i++) {
+    const bx = W - 140 - (MAX_BLITZ - 1 - i) * 0 + i * 0, x = W - 186 + i * 18 - 0, used = i < s.blitz;
+    c.fillStyle = used ? '#ff6a5c' : '#3a4470'; rr(c, x - 6 + 52, 32, 12, 16, 3); c.fill();
+    c.fillStyle = used ? '#fff3c0' : '#1a2040'; c.beginPath(); c.arc(x + 52, 37, 2.6, 0, 7); c.fill();
+  }
+  // score
+  c.fillStyle = '#ffcf5a'; c.font = `800 20px ${FONT}`; c.fillText(fmt(s.score), W - 22, 32);
+  c.fillStyle = '#aab4d4'; c.font = `600 10px ${FONT}`; c.fillText('poeng', W - 22, 46);
+}
+
+// dashboard controls
+const PED_B = { x: 16, y: DASH + 16, w: 100, h: 108 };
+const PED_G = { x: 126, y: DASH + 16, w: 100, h: 108 };
+const SPEEDO = { x: 336, y: DASH + 76, r: 58 };
+const KAST = { x: 488, y: DASH + 68, r: 52 };
+function drawPedal(c, p, label, on, col) {
+  c.save();
+  const dy = on ? 4 : 0;
+  c.fillStyle = 'rgba(0,0,0,.45)'; rr(c, p.x + 3, p.y + 6, p.w, p.h, 14); c.fill();
+  const g = c.createLinearGradient(0, p.y, 0, p.y + p.h); g.addColorStop(0, on ? shade(col, .15) : '#4a4e5e'); g.addColorStop(1, on ? shade(col, -.3) : '#262a36');
+  c.fillStyle = g; rr(c, p.x, p.y + dy, p.w, p.h - dy, 14); c.fill();
+  c.strokeStyle = on ? shade(col, .4) : 'rgba(255,255,255,.12)'; c.lineWidth = 2; rr(c, p.x + 1, p.y + dy + 1, p.w - 2, p.h - dy - 2, 13); c.stroke();
+  c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 3;
+  for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(p.x + 18, p.y + dy + 20 + i * 14); c.lineTo(p.x + p.w - 18, p.y + dy + 20 + i * 14); c.stroke(); }
+  c.fillStyle = '#fff'; c.font = `800 15px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(label, p.x + p.w / 2, p.y + p.h - 14 + dy / 2);
+  c.restore();
+}
+function drawDash(c, t) {
+  let g = c.createLinearGradient(0, DASH, 0, H); g.addColorStop(0, '#2a1c18'); g.addColorStop(.08, '#1a1210'); g.addColorStop(1, '#0c0807');
+  c.fillStyle = g; c.fillRect(0, DASH, W, H - DASH);
+  c.fillStyle = 'rgba(255,255,255,.06)'; c.fillRect(0, DASH, W, 2);
+  c.strokeStyle = 'rgba(255,220,180,.12)'; c.setLineDash([4, 4]); c.lineWidth = 1; c.beginPath(); c.moveTo(0, DASH + 7); c.lineTo(W, DASH + 7); c.stroke(); c.setLineDash([]);
+  const gas = input.gas || input.kGas, brk = input.brake || input.kBrake;
+  drawPedal(c, PED_B, 'BREMS', brk, '#c8202a');
+  drawPedal(c, PED_G, 'GASS', gas, '#2f9a5a');
+  // speedometer
+  const v = s ? s.v : 0, lim = s ? zoneAt(s.x + CAR_L).lim : 50;
+  const a0 = Math.PI * .8, a1 = Math.PI * 2.2, toA = kmh => a0 + (a1 - a0) * clamp(kmh / 100, 0, 1);
+  const { x, y, r } = SPEEDO;
+  c.fillStyle = '#0a0a10'; c.beginPath(); c.arc(x, y, r + 6, 0, 7); c.fill();
+  g = c.createRadialGradient(x, y - 20, 5, x, y, r); g.addColorStop(0, '#2a3050'); g.addColorStop(1, '#141828');
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  c.strokeStyle = '#c8ccd8'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r + 3, 0, 7); c.stroke();
+  // red zone above limit + tolerance
+  c.strokeStyle = 'rgba(255,70,60,.85)'; c.lineWidth = 7; c.beginPath(); c.arc(x, y, r - 8, toA(lim + TOL), a1); c.stroke();
+  c.strokeStyle = 'rgba(80,220,130,.7)'; c.beginPath(); c.arc(x, y, r - 8, a0, toA(lim)); c.stroke();
+  for (let kmh = 0; kmh <= 100; kmh += 10) {
+    const a = toA(kmh), big = kmh % 20 === 0;
+    c.strokeStyle = '#e8ecf6'; c.lineWidth = big ? 2 : 1;
+    c.beginPath(); c.moveTo(x + Math.cos(a) * (r - 3), y + Math.sin(a) * (r - 3)); c.lineTo(x + Math.cos(a) * (r - (big ? 14 : 9)), y + Math.sin(a) * (r - (big ? 14 : 9))); c.stroke();
+    if (big) { c.fillStyle = '#c8ccd8'; c.font = `600 9px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(kmh, x + Math.cos(a) * (r - 23), y + Math.sin(a) * (r - 23)); }
+  }
+  const over = v > lim + TOL;
+  const na = toA(v);
+  c.strokeStyle = over ? '#ff4a3a' : '#ffb84a'; c.lineWidth = 3; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x - Math.cos(na) * 8, y - Math.sin(na) * 8); c.lineTo(x + Math.cos(na) * (r - 10), y + Math.sin(na) * (r - 10)); c.stroke();
+  c.fillStyle = '#c8ccd8'; c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill();
+  c.fillStyle = over ? (Math.sin(t * 12) > 0 ? '#ff4a3a' : '#fff') : '#fff'; c.font = `800 22px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(Math.round(v), x, y + 26);
+  c.fillStyle = '#8a92b0'; c.font = `600 9px ${FONT}`; c.fillText('km/t', x, y + 42);
+  // limit sign beside the speedo
+  const lx = x - 76 + 2, ly = DASH + 30, pulse = s && s.signFlash > 0 ? 1 + Math.sin(s.signFlash * 14) * .12 : 1;
+  c.save(); c.translate(x + 70, DASH + 22); c.scale(pulse, pulse);
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 16, 0, 7); c.fill();
+  c.strokeStyle = '#d8262e'; c.lineWidth = 4.5; c.beginPath(); c.arc(0, 0, 13.5, 0, 7); c.stroke();
+  c.fillStyle = '#111'; c.font = '700 13px Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lim, 0, 1);
+  c.restore();
+  // throw button
+  const ready = s && s.cool <= 0 && s.gifts > 0;
+  c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.arc(KAST.x + 3, KAST.y + 5, KAST.r, 0, 7); c.fill();
+  g = c.createRadialGradient(KAST.x - 12, KAST.y - 16, 6, KAST.x, KAST.y, KAST.r); g.addColorStop(0, ready ? '#ffe28a' : '#8a8470'); g.addColorStop(1, ready ? '#e0961a' : '#4a4436');
+  c.fillStyle = g; c.beginPath(); c.arc(KAST.x, KAST.y, KAST.r, 0, 7); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 2; c.beginPath(); c.arc(KAST.x, KAST.y, KAST.r - 3, Math.PI * 1.1, Math.PI * 1.7); c.stroke();
+  drawGiftBox(c, KAST.x, KAST.y - 10, 26, '#d8262e', -.12);
+  c.fillStyle = ready ? '#3a2300' : '#2a2620'; c.font = `800 15px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('KAST', KAST.x, KAST.y + 24);
+}
+function drawSnap(c, sn) {
+  const a = clamp(Math.min(sn.life * 3, (3 - sn.life) * 6), 0, 1);
+  c.save(); c.globalAlpha = a; c.translate(W - 118, 238); c.rotate(.05);
+  c.fillStyle = 'rgba(0,0,0,.4)'; rr(c, -96, -78, 196, 172, 6); c.fill();
+  c.fillStyle = '#f6f3ea'; rr(c, -100, -84, 196, 172, 6); c.fill();
+  // photo
+  c.fillStyle = '#1a1e2a'; c.fillRect(-90, -74, 176, 112);
+  // car front view in the photo
+  c.fillStyle = '#c8202a'; rr(c, -46, -10, 92, 40, 10); c.fill();
+  c.fillStyle = '#2a3040'; rr(c, -36, -40, 72, 34, 8); c.fill();
+  c.fillStyle = '#d8262e'; rr(c, -40, -44, 80, 8, 4); c.fill();
+  c.fillStyle = '#fff8d0'; c.beginPath(); c.arc(-32, 10, 7, 0, 7); c.arc(32, 10, 7, 0, 7); c.fill();
+  // santa face
+  c.fillStyle = '#f2c8a8'; c.beginPath(); c.arc(-8, -22, 9, 0, 7); c.fill();
+  c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-18, -22); c.quadraticCurveTo(-8, 2, 2, -22); c.fill();
+  c.fillStyle = '#d8262e'; c.beginPath(); c.moveTo(-18, -27); c.quadraticCurveTo(-8, -42, 2, -27); c.fill(); c.fillStyle = '#fff'; c.fillRect(-18, -29, 20, 4);
+  c.fillStyle = '#111'; c.fillRect(-12, -26, 2, 2); c.fillRect(-5, -26, 2, 2);
+  // elf
+  c.fillStyle = '#f2c8a8'; c.beginPath(); c.arc(18, -20, 7, 0, 7); c.fill();
+  c.fillStyle = '#2f8a4a'; c.beginPath(); c.moveTo(11, -23); c.lineTo(24, -40); c.lineTo(25, -23); c.fill();
+  // grain + data strip
+  c.fillStyle = 'rgba(255,255,255,.06)'; for (let i = 0; i < 40; i++) c.fillRect(-90 + hash(i) * 176, -74 + hash(i + 9) * 112, 2, 2);
+  c.fillStyle = 'rgba(0,0,0,.6)'; c.fillRect(-90, 22, 176, 16);
+  c.fillStyle = '#ffcf5a'; c.font = `700 10px ui-monospace, monospace`; c.textAlign = 'left'; c.textBaseline = 'middle';
+  c.fillText((sn.mobile ? 'RADAR' : 'FOTOBOKS') + ' · ' + sn.lim + '-SONE', -86, 30);
+  c.textAlign = 'right'; c.fillText(String(sn.v).replace('.', ',') + ' km/t', 82, 30);
+  c.fillStyle = '#1d1a14'; c.font = `800 16px ${FONT}`; c.textAlign = 'center'; c.fillText('Smil til kameraet!', -2, 58);
+  c.fillStyle = '#7a7262'; c.font = `600 11px ${FONT}`; c.fillText('Blink ' + s.blitz + ' av ' + MAX_BLITZ, -2, 76);
+  c.restore();
+}
+function drawBanner(c, b) {
+  const a = clamp(Math.min(b.life, 2.6 - b.life) * 3, 0, 1);
+  c.save(); c.globalAlpha = a; c.translate(W / 2, 112 + (1 - a) * 10);
+  c.fillStyle = 'rgba(10,14,32,.86)'; rr(c, -150, -30, 300, 58, 14); c.fill();
+  c.strokeStyle = b.col; c.lineWidth = 2; rr(c, -150, -30, 300, 58, 14); c.stroke();
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = b.col; c.font = `800 22px ${FONT}`; c.fillText(b.txt, 0, -8);
+  c.fillStyle = '#dbe2f7'; c.font = `600 13px ${FONT}`; c.fillText(b.sub, 0, 15);
+  c.restore();
+}
+
+// ---------- input ----------
+function canvasPt(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
+function regionAt(p) {
+  const inR = (b) => p.x >= b.x - 6 && p.x <= b.x + b.w + 4 && p.y >= b.y - 10 && p.y <= H;
+  if (inR(PED_B)) return 'brake';
+  if (inR(PED_G)) return 'gas';
+  if (Math.hypot(p.x - KAST.x, p.y - KAST.y) < KAST.r + 14) return 'throw';
+  if (p.y < DASH && p.y > 60) return 'throw';
+  return null;
+}
+function syncPtrs() { input.gas = false; input.brake = false; for (const r of ptrs.values()) { if (r === 'gas') input.gas = true; if (r === 'brake') input.brake = true; } }
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+  try { if (ac && ac.state === 'suspended') ac.resume(); } catch (er) {}
+  const r = regionAt(canvasPt(e));
+  if (r === 'throw') { throwGift(); return; }
+  if (r) { ptrs.set(e.pointerId, r); syncPtrs(); }
+});
+cv.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const r = regionAt(canvasPt(e));
+  if (r === 'gas' || r === 'brake') { ptrs.set(e.pointerId, r); syncPtrs(); }
+});
+const up = e => { if (ptrs.delete(e.pointerId)) syncPtrs(); };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+cv.addEventListener('contextmenu', e => e.preventDefault());
+const GAS_K = ['ArrowRight', 'ArrowUp', 'KeyD', 'KeyW'], BRK_K = ['ArrowLeft', 'ArrowDown', 'KeyA', 'KeyS'];
+addEventListener('keydown', e => {
+  if (e.target && e.target.tagName === 'INPUT') return;
+  if (GAS_K.includes(e.code)) { input.kGas = true; e.preventDefault(); }
+  else if (BRK_K.includes(e.code)) { input.kBrake = true; e.preventDefault(); }
+  else if (e.code === 'Space') { e.preventDefault(); if (s && s.running) throwGift(); else if (!startOv.classList.contains('hidden')) start(); }
+  else if (e.code === 'KeyM') muteBtn.click();
+});
+addEventListener('keyup', e => {
+  if (GAS_K.includes(e.code)) input.kGas = false;
+  if (BRK_K.includes(e.code)) input.kBrake = false;
+});
+addEventListener('blur', () => { input.kGas = input.kBrake = false; ptrs.clear(); syncPtrs(); });
+
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+  update(dt); render();
+  requestAnimationFrame(loop);
+}
+reset();
+s.x = 380; // show a bit of village behind the start screen
+resize(); addEventListener('resize', resize);
+if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+requestAnimationFrame(t => { last = t; loop(t); });
+
+// debug hook for automated tests
+window.__nisse = { get state() { return s; }, houses: () => houses, cams: CAMS, zoneAt, doorX, throwGift };
+window.Leaderboard?.init({ game: '2026-12-17-fartsnissen', format: n => fmt(n) + ' poeng' });
+}
+</script>
+</body>
+</html>
