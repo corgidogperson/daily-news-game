@@ -75,7 +75,12 @@ Each game should look like a small indie game made by a good studio, not a progr
   game-over function (the `?.` keeps the game working if the script fails to load). The score must be a whole number where higher is better. The widget adds a nickname field and rank line above
   the "I virkeligheten" box and a "Toppliste" button in the header; check that the game-over screen still fits on a phone.
   It hides itself when Supabase isn't configured, so test it with a mocked `https://*.supabase.co/rest/v1/rpc/*` route.
-- **Self-contained.** One HTML file plus `thumb.jpg`, and the shared `../leaderboard.js`. No other external assets or
+- **Fullskjerm on phones and tablets.** Load `<script src="../fullscreen.js"></script>` right after `../leaderboard.js`.
+  On touch devices, tapping a start or retry button (`button.play` inside `#stage`) makes the stage fill the screen with a
+  "Lukk" bar on top, and a "Fullskjerm" button in the header goes back in mid-round; desktop is untouched. It needs the usual `<div class="stage" id="stage">` with a CSS `aspect-ratio`,
+  and the canvas must follow window `resize` events. If a round starts another way, call `window.GameFullscreen?.enter()`
+  from that tap. Test it at phone size with touch emulation (`isMobile`/`hasTouch`) or with `?fs=1` on the URL.
+- **Self-contained.** One HTML file plus `thumb.jpg`, and the shared `../leaderboard.js` and `../fullscreen.js`. No other external assets or
   network requests besides Google Fonts, the leaderboard's calls to Supabase, and the GoatCounter visitor-stats script,
   which `tools/seo.js` adds to the `<!-- seo -->` block.
   Add a `<meta name="claude:search">` description after `<title>`.
