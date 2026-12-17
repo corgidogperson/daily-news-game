@@ -27,6 +27,10 @@ The front page (`index.html`) is a newspaper-style portal that renders `games/ga
    (date, story and topic, link to the source article, game, style).
    Then run `node tools/seo.js`: it adds search and sharing tags (meta description from `dek`, canonical, Open Graph
    with `thumb.jpg`, GoatCounter stats) to the new game's `<head>` and regenerates `sitemap.xml`. Don't hand-edit the `<!-- seo -->` block.
+   Add the game's leaderboard limits as a new row at the end of the `insert into public.lb_games` list in
+   `supabase/leaderboard.sql` (slug, max_score, max_per_sec, min_seconds), with a short comment on how you worked them out
+   from the scoring code: the best score you can imagine a very good player reaching, with headroom of about 2–3×.
+   A game without a row only gets strict defaults (100 000 points, 500 a second), and too low a limit rejects real scores.
 9. Commit, push the branch (`git push -u origin <branch>`), and open a pull request into `main` with the REST API:
    `gh api repos/corgidogperson/daily-news-game/pulls -f title="Dagens spill YYYY-MM-DD: <title>" -f head=<branch> -f base=main -F body=@<body file>`.
    The body is for the owner's review and should contain:
@@ -35,6 +39,9 @@ The front page (`index.html`) is a newspaper-style portal that renders `games/ga
    - the news story with its source link, why it was chosen, the topic and style (and how they differ from recent days)
    - how to play, and what was tested (sizes, console errors, a play-through)
    - "Merging publishes it at `https://nyhetsspill.no/games/<slug>/`."
+   - "Before or after merging, run this in Supabase → SQL Editor to set the leaderboard limits:" followed by the one
+     `insert into public.lb_games (slug, max_score, max_per_sec, min_seconds) values (...) on conflict (slug) do nothing;`
+     line for the game in a code block (merging doesn't change the database).
    Don't merge the pull request yourself. If yesterday's pull request is still open, leave it alone: build today's from `main`.
 
 ## Quality bar for every game
