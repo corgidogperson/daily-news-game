@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-18",
+    slug: "2026-12-18-ekornfred",
+    title: "Ekornfred",
+    topic: "Natur og dyr",
+    style: "Plattformspill",
+    dek: "Stortinget har flertall for å frede ekornet. Hopp fra grein til grein mellom furustammene, samle nøtter og klatre mot freden i tretoppen før måren tar deg igjen.",
+    headline: "Rødt støtter jaktforbud: Nå kan ekornet fredes",
+    story: "Rødt vil stemme for å fjerne ekornet fra listen over arter det er lov å jakte på. Med Rødts ni mandater har forslaget fra Ap, SV, KrF, Venstre og MDG 89 av 169 stemmer, og ekornjakten kan avvikles innen 1. april 2028.",
+    source: { name: "VG", url: "https://www.vg.no/nyheter/i/6PkBJL/ekornjakten-kan-bli-forbudt" },
+    controls: "Piltaster eller A/D og mellomrom, eller knappene på skjermen",
+    minutes: 2
+  },
+  {
     date: "2026-12-17",
     slug: "2026-12-17-fartsnissen",
     title: "Fartsnissen",
