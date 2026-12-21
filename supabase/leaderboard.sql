@@ -201,5 +201,6 @@ insert into public.lb_games (slug, max_score, max_per_sec, min_seconds) values
   ('2026-12-15-ordroing',            50000,  250, 15),  -- metres; 60 s plus bell bonuses, long words ~200 m
   ('2026-12-16-pakkeboksen',         60000,  300, 15),  -- 180 s day, 10–15 points a cell plus row bonuses
   ('2026-12-17-fartsnissen',         30000,  400, 15),  -- 150 s night, 100–150 a gift, time bonus up to 4 500
-  ('2026-12-18-ekornfred',           40000,  400,  8)   -- 10 a metre + 25 a nut (150 gold); a great 3-min climb is ~900 m + nuts ≈ 12 000; round lasts ≥ ~10 s
+  ('2026-12-18-ekornfred',           40000,  400,  8),  -- 10 a metre + 25 a nut (150 gold); a great 3-min climb is ~900 m + nuts ≈ 12 000; round lasts ≥ ~10 s
+  ('2026-12-21-nordlysjakt',         30000,  300, 15)   -- ≤100 × Kp bonus (×3 at Kp 9) × 1.3 red × 1.5 motif a photo; a near-perfect bot got ~8 700 in 3 min; 3 misses take ≥ ~20 s
 on conflict (slug) do nothing;

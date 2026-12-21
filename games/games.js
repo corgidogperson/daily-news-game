@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-21",
+    slug: "2026-12-21-nordlysjakt",
+    title: "Nordlysjakt",
+    topic: "Vær og verdensrom",
+    style: "Foto og timing",
+    dek: "Kp-indeksen var på fem av ni, og nordlyset danset over landet. Snu kameraet rundt fjorden og knips hvert utbrudd mens det er på topp, før skyene, billysene og duggen tar bildet.",
+    headline: "Varsler kraftig nordlys i kveld – her er sjansen størst",
+    story: "Kp-indeksen var på fem av ni søndag kveld, nok til at nordlyset kunne sees over store deler av landet. Men det tette skydekket i Sør-Norge la en demper på lysshowet, og statsmeteorologen mente Troms og ytre Finnmark hadde størst sjanse for klarvær.",
+    source: { name: "NRK", url: "https://www.nrk.no/artikkel/varsler-kraftig-nordlys-i-kveld-her-er-sjansen-storst-1536596" },
+    controls: "Piltaster eller dra over himmelen, mellomrom eller utløseren for å knipse, pil ned for å tørke linsen",
+    minutes: 3
+  },
+  {
     date: "2026-12-18",
     slug: "2026-12-18-ekornfred",
     title: "Ekornfred",
