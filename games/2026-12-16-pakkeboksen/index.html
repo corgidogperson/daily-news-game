@@ -186,7 +186,6 @@
 </aside>
 </div>
 
-<script src="../leaderboard.js"></script>
 <script src="../fullscreen.js"></script>
 <script>
 {
@@ -684,7 +683,6 @@ addEventListener('keydown', e => {
 // ---------- start / end ----------
 function start() {
   reset(); s.running = true;
-  window.Leaderboard?.start();
   startOv.classList.add('hidden'); endOv.classList.add('hidden');
   try { audio(); if (ac && ac.state === 'suspended') ac.resume(); } catch (e) {}
   sfx.bell();
@@ -701,7 +699,6 @@ function endGame(reason) {
   s.score = Math.round(s.score);
   const newBest = s.score > best;
   if (newBest) { best = s.score; try { localStorage.setItem('pakkeboksBest', best); } catch (e) {} }
-  window.Leaderboard?.finish(Math.round(s.score));
   if (reason === 'closed') sfx.fanfare(); else sfx.sad();
   setTimeout(() => {
     document.getElementById('endTitle').textContent = reason === 'closed' ? 'Stengetid kl. 22!' : 'Hentestedet er sprengt';
@@ -1079,7 +1076,6 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__pakke = { get state() { return s; }, place: (i, x, y) => tryPlace(s.queue[i], x, y), fits };
-window.Leaderboard?.init({ game: '2026-12-16-pakkeboksen', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

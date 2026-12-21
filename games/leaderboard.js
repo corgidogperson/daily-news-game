@@ -1,3 +1,4 @@
+// PAUSED: no game loads this file right now (the online toppliste is switched off). Kept so it can come back.
 // Toppliste for nyhetsspill.no, shared by every game. Talks to Supabase's REST API with plain fetch (no library).
 // The database side is in supabase/leaderboard.sql. Until SUPABASE_URL and SUPABASE_KEY are filled in, nothing shows.
 //

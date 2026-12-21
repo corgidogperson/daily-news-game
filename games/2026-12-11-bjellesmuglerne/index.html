@@ -168,7 +168,6 @@
 </aside>
 </div>
 
-<script src="../leaderboard.js"></script>
 <script src="../fullscreen.js"></script>
 <script>
 {
@@ -704,7 +703,6 @@ cv.addEventListener('pointerdown', e => { e.preventDefault(); press(); });
 // ---------- start / end ----------
 function start() {
   reset(); s.running = true;
-  window.Leaderboard?.start();
   startOv.classList.add('hidden'); endOv.classList.add('hidden');
   try { audio(); if (ac && ac.state === 'suspended') ac.resume(); } catch (e) {}
   startCrowd(); setCrowd(.06);
@@ -720,7 +718,6 @@ function endGame(reason) {
   if (reason === 'final' && won) s.score += 500;
   const newBest = s.score > best;
   if (newBest) { best = s.score; try { localStorage.setItem('bjelleBest', best); } catch (e) {} }
-  window.Leaderboard?.finish(Math.round(s.score));
   setCrowd(reason === 'final' && won ? .12 : .02);
   if (reason === 'final') { sfx.horn(); if (won) for (let i = 0; i < 90; i++) confetto(true); }
   const min = Math.round(clockMin());
@@ -1027,7 +1024,6 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__bjelle = { get state() { return s; }, press: () => press() };
-window.Leaderboard?.init({ game: '2026-12-11-bjellesmuglerne', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

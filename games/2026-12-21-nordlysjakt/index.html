@@ -191,7 +191,6 @@
 </aside>
 </div>
 
-<script src="../leaderboard.js"></script>
 <script src="../fullscreen.js"></script>
 <script>
 {
@@ -371,7 +370,6 @@ function spawnAurora() {
 // ---------- start / end ----------
 function start() {
   reset(); s.running = true;
-  window.Leaderboard?.start();
   startOv.classList.add('hidden'); endOv.classList.add('hidden');
   try { audio(); if (ac && ac.state === 'suspended') ac.resume(); padStart(); } catch (e) {}
   sfx.kp();
@@ -389,7 +387,6 @@ function end() {
   const newBest = s.score > best;
   if (newBest) best = s.score;
   try { localStorage.setItem('nordlysjaktBest', best); } catch (e) {}
-  window.Leaderboard?.finish(Math.round(s.score));
   setTimeout(() => {
     const kp = Math.floor(s.kp);
     document.getElementById('endTitle').textContent = s.photos >= 25 ? 'For en natt!' : s.photos >= 10 ? 'Håpet slukner' : 'Håpet er ute';
@@ -1043,7 +1040,6 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__nordlys = { get state() { return s; }, input, shutter, wipeLens, wrapD };
-window.Leaderboard?.init({ game: '2026-12-21-nordlysjakt', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

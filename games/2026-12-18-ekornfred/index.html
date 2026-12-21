@@ -188,7 +188,6 @@
 </aside>
 </div>
 
-<script src="../leaderboard.js"></script>
 <script src="../fullscreen.js"></script>
 <script>
 {
@@ -349,7 +348,6 @@ function genRow() {
 // ---------- start / end ----------
 function start() {
   reset(); s.running = true;
-  window.Leaderboard?.start();
   startOv.classList.add('hidden'); endOv.classList.add('hidden');
   try { audio(); if (ac && ac.state === 'suspended') ac.resume(); windStart(); } catch (e) {}
   sfx.mile();
@@ -371,7 +369,6 @@ function caught() {
   if (newBest) best = s.score;
   bestM = Math.max(bestM, s.maxH);
   try { localStorage.setItem('ekornfredBest', best); localStorage.setItem('ekornfredBestM', Math.round(bestM)); } catch (e) {}
-  window.Leaderboard?.finish(Math.round(s.score));
   setTimeout(() => {
     const m = Math.round(s.maxH);
     document.getElementById('endTitle').textContent = m >= 250 ? 'Nesten i fred!' : 'Måren nappet deg i halen!';
@@ -1072,7 +1069,6 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__ekorn = { get state() { return s; }, input, TL, TR };
-window.Leaderboard?.init({ game: '2026-12-18-ekornfred', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

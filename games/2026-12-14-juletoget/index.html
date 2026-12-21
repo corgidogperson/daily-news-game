@@ -169,7 +169,6 @@
 </aside>
 </div>
 
-<script src="../leaderboard.js"></script>
 <script src="../fullscreen.js"></script>
 <script>
 {
@@ -576,7 +575,6 @@ addEventListener('pointercancel', () => { pointerDown = false; });
 // ---------- start / end ----------
 function start() {
   reset(); s.running = true;
-  window.Leaderboard?.start();
   startOv.classList.add('hidden'); endOv.classList.add('hidden');
   try { audio(); if (ac && ac.state === 'suspended') ac.resume(); } catch (e) {}
   sfx.whistle();
@@ -593,7 +591,6 @@ function endGame(reason) {
   if (reason === 'arrived') s.score += Math.round(s.spirit) * 10;
   const newBest = s.score > best;
   if (newBest) { best = s.score; try { localStorage.setItem('juletogBest', best); } catch (e) {} }
-  window.Leaderboard?.finish(Math.round(s.score));
   if (reason === 'arrived') sfx.fanfare(); else sfx.sad();
   const sv = s.served, total = sv.kakao + sv.kake;
   setTimeout(() => {
@@ -1041,7 +1038,6 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__juletog = { get state() { return s; } };
-window.Leaderboard?.init({ game: '2026-12-14-juletoget', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

@@ -4,7 +4,7 @@
 // (iPhone Safari has no fullscreen for pages). A slim bar above the game has the title and a close button.
 // The stage keeps its aspect ratio, so the canvas is never stretched. Desktop (mouse) is left alone.
 //
-// Use in a game (see CLAUDE.md): <script src="../fullscreen.js"></script> after ../leaderboard.js.
+// Use in a game (see CLAUDE.md): <script src="../fullscreen.js"></script> before the game script.
 // The page needs `<div class="stage" id="stage">` with the start/retry buttons as `button.play` inside it.
 // Games that start a round some other way can call window.GameFullscreen?.enter() from the tap that starts it.
 (function () {

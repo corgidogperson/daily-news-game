@@ -186,7 +186,6 @@
 </aside>
 </div>
 
-<script src="../leaderboard.js"></script>
 <script src="../fullscreen.js"></script>
 <script>
 {
@@ -374,7 +373,6 @@ function reset() {
 // ---------- start / end ----------
 function start() {
   reset(); s.running = true;
-  window.Leaderboard?.start();
   startOv.classList.add('hidden'); endOv.classList.add('hidden');
   try { audio(); if (ac && ac.state === 'suspended') ac.resume(); engineStart(); } catch (e) {}
   sfx.bell();
@@ -392,7 +390,6 @@ function endGame(reason) {
   s.score = Math.max(0, Math.round(s.score + s.timeBonus));
   const newBest = s.score > best;
   if (newBest) { best = s.score; try { localStorage.setItem('fartsnissenBest', best); } catch (e) {} }
-  window.Leaderboard?.finish(Math.round(s.score));
   if (reason === 'home') sfx.fanfare(); else if (reason === 'midnight') sfx.midnight(); else sfx.sad();
   setTimeout(() => {
     const titles = { home: 'Fram før midnatt!', midnight: 'Midnatt!', licence: 'Førerkortet ryker!' };
@@ -1234,7 +1231,6 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__nisse = { get state() { return s; }, houses: () => houses, cams: CAMS, zoneAt, doorX, throwGift };
-window.Leaderboard?.init({ game: '2026-12-17-fartsnissen', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>
