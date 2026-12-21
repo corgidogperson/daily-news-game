@@ -1,3 +1,4 @@
+-- PAUSED: no game uses the toppliste right now. Kept so it can come back.
 -- Toppliste for nyhetsspill.no
 -- Run this once in Supabase: Dashboard → SQL Editor → New query → paste → Run. Safe to run again.
 --

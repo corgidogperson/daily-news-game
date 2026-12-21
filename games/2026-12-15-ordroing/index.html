@@ -170,7 +170,6 @@
 </aside>
 </div>
 
-<script src="../leaderboard.js"></script>
 <script src="../fullscreen.js"></script>
 <script>
 {
@@ -437,7 +436,6 @@ const startBtn = document.getElementById('startBtn'), againBtn = document.getEle
 function start() {
   audio(); reset(); s.phase = 'play';
   startOv.classList.add('hidden'); endOv.classList.add('hidden');
-  window.Leaderboard?.start();
   s.strokeQ = 2; // two launch strokes: RO! RO!
   say('Legg ditt første ord!', '#ffc65c');
   cv.focus?.();
@@ -449,7 +447,6 @@ function endGame() {
   const score = Math.round(s.target);
   const newBest = score > best;
   if (newBest) { best = score; try { localStorage.setItem('ordroingBest', best); } catch (e) {} }
-  window.Leaderboard?.finish(score);
   sfxLur();
   document.getElementById('endScore').textContent = fmt(score) + ' m';
   const n = s.words.length;
@@ -1002,7 +999,6 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__ordroing = { get state() { return s; }, wordsIn, has: w => DICT.has(w) };
-window.Leaderboard?.init({ game: '2026-12-15-ordroing', format: n => fmt(n) + ' m' });
 }
 </script>
 </body>

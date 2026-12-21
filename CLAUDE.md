@@ -27,10 +27,6 @@ The front page (`index.html`) is a newspaper-style portal that renders `games/ga
    (date, story and topic, link to the source article, game, style).
    Then run `node tools/seo.js`: it adds search and sharing tags (meta description from `dek`, canonical, Open Graph
    with `thumb.jpg`, GoatCounter stats) to the new game's `<head>` and regenerates `sitemap.xml`. Don't hand-edit the `<!-- seo -->` block.
-   Add the game's leaderboard limits as a new row at the end of the `insert into public.lb_games` list in
-   `supabase/leaderboard.sql` (slug, max_score, max_per_sec, min_seconds), with a short comment on how you worked them out
-   from the scoring code: the best score you can imagine a very good player reaching, with headroom of about 2–3×.
-   A game without a row only gets strict defaults (100 000 points, 500 a second), and too low a limit rejects real scores.
 9. Commit, push the branch (`git push -u origin <branch>`), and open a pull request into `main` with the REST API:
    `gh api repos/corgidogperson/daily-news-game/pulls -f title="Dagens spill YYYY-MM-DD: <title>" -f head=<branch> -f base=main -F body=@<body file>`.
    The body is for the owner's review and should contain:
@@ -39,9 +35,6 @@ The front page (`index.html`) is a newspaper-style portal that renders `games/ga
    - the news story with its source link, why it was chosen, the topic and style (and how they differ from recent days)
    - how to play, and what was tested (sizes, console errors, a play-through)
    - "Merging publishes it at `https://nyhetsspill.no/games/<slug>/`."
-   - "Before or after merging, run this in Supabase → SQL Editor to set the leaderboard limits:" followed by the one
-     `insert into public.lb_games (slug, max_score, max_per_sec, min_seconds) values (...) on conflict (slug) do nothing;`
-     line for the game in a code block (merging doesn't change the database).
    Don't merge the pull request yourself. If yesterday's pull request is still open, leave it alone: build today's from `main`.
 
 ## Quality bar for every game
@@ -68,20 +61,15 @@ Each game should look like a small indie game made by a good studio, not a progr
     the game on desktop, and below it on phones, where a one-line source pill also sits above the game;
   - an "I virkeligheten" box on the game-over screen that ties the player's result to the real story ("Du berget 18 av
     25 tonn. Det ekte vogntoget …"), with a "Les saken hos <outlet>" button next to the retry button.
-- **Toppliste.** Every game uses the shared leaderboard in `games/leaderboard.js` (database side: `supabase/leaderboard.sql`).
-  Load it with `<script src="../leaderboard.js"></script>` before the game script, then in the game's own script call
-  `window.Leaderboard?.init({ game: '<slug>', format: n => fmt(n) + ' poeng' })` once (inside the game's scope, so `format` can use
-  its helpers), `window.Leaderboard?.start()` when a round starts and `window.Leaderboard?.finish(Math.round(score))` in the
-  game-over function (the `?.` keeps the game working if the script fails to load). The score must be a whole number where higher is better. The widget adds a nickname field and rank line above
-  the "I virkeligheten" box and a "Toppliste" button in the header; check that the game-over screen still fits on a phone.
-  It hides itself when Supabase isn't configured, so test it with a mocked `https://*.supabase.co/rest/v1/rpc/*` route.
-- **Fullskjerm on phones and tablets.** Load `<script src="../fullscreen.js"></script>` right after `../leaderboard.js`.
+- **No shared leaderboard (for now).** The online toppliste is switched off: don't load `../leaderboard.js`, don't call
+  `window.Leaderboard`, and don't add rows to `supabase/leaderboard.sql`. The personal best score in localStorage stays.
+- **Fullskjerm on phones and tablets.** Load `<script src="../fullscreen.js"></script>` before the game script.
   On touch devices, tapping a start or retry button (`button.play` inside `#stage`) makes the stage fill the screen with a
   "Lukk" bar on top, and a "Fullskjerm" button in the header goes back in mid-round; desktop is untouched. It needs the usual `<div class="stage" id="stage">` with a CSS `aspect-ratio`,
   and the canvas must follow window `resize` events. If a round starts another way, call `window.GameFullscreen?.enter()`
   from that tap. Test it at phone size with touch emulation (`isMobile`/`hasTouch`) or with `?fs=1` on the URL.
-- **Self-contained.** One HTML file plus `thumb.jpg`, and the shared `../leaderboard.js` and `../fullscreen.js`. No other external assets or
-  network requests besides Google Fonts, the leaderboard's calls to Supabase, and the GoatCounter visitor-stats script,
+- **Self-contained.** One HTML file plus `thumb.jpg`, and the shared `../fullscreen.js`. No other external assets or
+  network requests besides Google Fonts and the GoatCounter visitor-stats script,
   which `tools/seo.js` adds to the `<!-- seo -->` block.
   Add a `<meta name="claude:search">` description after `<title>`.
 - No real people's likenesses, no brand logos, no real company names as game elements.
