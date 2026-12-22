@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-22",
+    slug: "2026-12-22-soppelhaugen",
+    title: "Nåla i søppelhaugen",
+    topic: "Hverdag og gjenvinning",
+    style: "Gripeklo og fysikk",
+    dek: "En familie i Ålesund kastet mobilen med søppelet. Styr gripekloa over haugen, ring etter mobilen og grav fram riktig pose før batteriet er tomt.",
+    headline: "Rydda litt for grundig: – Trudde det var tapt for alltid",
+    story: "En familie i Ålesund kastet alt som lå i gangen, og mobilen og nettbrettet ble med til gjenvinningsstasjonen. Det var søndag og stengt, men en ansatt slapp bonusfaren inn. Overvåkingsvideoen viste hvor søppelet lå, og til slutt falt begge deler ut av en bærepose.",
+    source: { name: "NRK", url: "https://www.nrk.no/artikkel/rydda-litt-for-grundig-trudde-det-var-tapt-for-alltid-1536653" },
+    controls: "Piltaster og mellomrom, R for å ringe, eller dra og bruk knappene på skjermen",
+    minutes: 3
+  },
+  {
     date: "2026-12-21",
     slug: "2026-12-21-nordlysjakt",
     title: "Nordlysjakt",
