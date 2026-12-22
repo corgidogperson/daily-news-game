@@ -170,6 +170,7 @@
 </div>
 
 <script src="../fullscreen.js"></script>
+<script src="../challenge.js"></script>
 <script>
 {
 const W = 440, H = 640;
@@ -591,6 +592,7 @@ function endGame(reason) {
   if (reason === 'arrived') s.score += Math.round(s.spirit) * 10;
   const newBest = s.score > best;
   if (newBest) { best = s.score; try { localStorage.setItem('juletogBest', best); } catch (e) {} }
+  window.Challenge?.finish(s.score);
   if (reason === 'arrived') sfx.fanfare(); else sfx.sad();
   const sv = s.served, total = sv.kakao + sv.kake;
   setTimeout(() => {
@@ -1038,6 +1040,7 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__juletog = { get state() { return s; } };
+window.Challenge?.init({ title: 'Juletoget', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

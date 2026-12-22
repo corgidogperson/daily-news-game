@@ -1,6 +1,7 @@
 // Search and sharing tags for every game, plus sitemap.xml: node tools/seo.js
 // Reads games/games.js, writes a marked <!-- seo --> block after each game's <title>/claude:search meta
 // (description, canonical, Open Graph, Twitter card, favicon links, GoatCounter visitor stats) and regenerates sitemap.xml. Safe to run again.
+// Also writes games/<slug>/utfordring/index.html, the page behind challenge links (see games/challenge.js).
 const fs = require('fs');
 const path = require('path');
 const BASE = 'https://nyhetsspill.no/';
@@ -44,6 +45,37 @@ for (const g of games) {
     html = html.replace(anchor[0], anchor[0] + tags + '\n');
   }
   fs.writeFileSync(file, html);
+
+  // No canonical or og:url here: either could make LinkedIn swap the shared address for one without the score.
+  if (!fs.existsSync(path.join(root, 'games', g.slug, 'share.jpg'))) console.warn('Missing share.jpg, run: node tools/share.js games/' + g.slug);
+  const ask = `Klarer du å slå meg i «${g.title}»?`;
+  fs.mkdirSync(path.join(root, 'games', g.slug, 'utfordring'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'games', g.slug, 'utfordring/index.html'), `<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Written by tools/seo.js. Don't edit by hand. -->
+<title>${esc(ask)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="Dagens Nyhetsspill">
+<meta property="og:title" content="${esc(ask)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${url}share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="${esc(ask)}">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  var m = /[?&]p=(\\d{1,9})(?:&|$)/.exec(location.search);
+  location.replace((location.hostname === 'nyhetsspill.no' ? '../' : '../index.html') + (m ? '?utfordring=' + m[1] : ''));
+</script>
+</head>
+<body><p><a href="../index.html">Spill ${esc(g.title)}</a></p></body>
+</html>
+`);
 }
 
 const lastmod = games.length ? games[0].date : new Date().toISOString().slice(0, 10);

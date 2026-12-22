@@ -27,6 +27,8 @@ The front page (`index.html`) is a newspaper-style portal that renders `games/ga
    (date, story and topic, link to the source article, game, style).
    Then run `node tools/seo.js`: it adds search and sharing tags (meta description from `dek`, canonical, Open Graph
    with `thumb.jpg`, GoatCounter stats) to the new game's `<head>` and regenerates `sitemap.xml`. Don't hand-edit the `<!-- seo -->` block.
+   Before that, run `node tools/share.js games/<slug>`: it makes `share.jpg`, the wide preview for challenge links, from `thumb.jpg`.
+   `seo.js` then also writes `utfordring/index.html`, the page those links open. Commit both.
 9. Commit, push the branch (`git push -u origin <branch>`), and open a pull request into `main` with the REST API:
    `gh api repos/corgidogperson/daily-news-game/pulls -f title="Dagens spill YYYY-MM-DD: <title>" -f head=<branch> -f base=main -F body=@<body file>`.
    The body is for the owner's review and should contain:
@@ -63,12 +65,17 @@ Each game should look like a small indie game made by a good studio, not a progr
     25 tonn. Det ekte vogntoget …"), with a "Les saken hos <outlet>" button next to the retry button.
 - **No shared leaderboard (for now).** The online toppliste is switched off: don't load `../leaderboard.js`, don't call
   `window.Leaderboard`, and don't add rows to `supabase/leaderboard.sql`. The personal best score in localStorage stays.
+- **Utfordre en venn.** Load `<script src="../challenge.js"></script>` right after `fullscreen.js`. At the end of the game script call
+  `window.Challenge?.init({ title: '<title>', format: n => fmt(n) + ' poeng' })`, and in the game over function
+  `window.Challenge?.finish(score)` with the final score, before the end screen shows. It adds the button, the score to beat and
+  who won. It needs `#startOv` with an `h2`, `#startBtn`, `#endOv`, `#endRecord` and `.btns`, and a score where higher is better.
+  Test it by opening the game with `?utfordring=1000`: check the start and game-over screens at phone size.
 - **Fullskjerm on phones and tablets.** Load `<script src="../fullscreen.js"></script>` before the game script.
   On touch devices, tapping a start or retry button (`button.play` inside `#stage`) makes the stage fill the screen with a
   "Lukk" bar on top, and a "Fullskjerm" button in the header goes back in mid-round; desktop is untouched. It needs the usual `<div class="stage" id="stage">` with a CSS `aspect-ratio`,
   and the canvas must follow window `resize` events. If a round starts another way, call `window.GameFullscreen?.enter()`
   from that tap. Test it at phone size with touch emulation (`isMobile`/`hasTouch`) or with `?fs=1` on the URL.
-- **Self-contained.** One HTML file plus `thumb.jpg`, and the shared `../fullscreen.js`. No other external assets or
+- **Self-contained.** One HTML file plus `thumb.jpg`, `share.jpg`, the generated `utfordring/` page, and the shared `../fullscreen.js` and `../challenge.js`. No other external assets or
   network requests besides Google Fonts and the GoatCounter visitor-stats script,
   which `tools/seo.js` adds to the `<!-- seo -->` block.
   Add a `<meta name="claude:search">` description after `<title>`.
