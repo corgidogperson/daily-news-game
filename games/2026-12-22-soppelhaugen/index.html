@@ -191,6 +191,7 @@
 </div>
 
 <script src="../fullscreen.js"></script>
+<script src="../challenge.js"></script>
 <script>
 {
 const W = 480, H = 640;
@@ -494,6 +495,7 @@ function end() {
   s.score = Math.round(s.score);
   const nb = s.score > best; if (nb) best = s.score;
   try { localStorage.setItem('soppelhaugenBest', best); } catch (e) {}
+  window.Challenge?.finish(s.score);
   const me = s;
   setTimeout(() => {
     if (s !== me) return;
@@ -977,6 +979,7 @@ for (let i = 0; i < 240; i++) physics(1 / 120);
 resize();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { bg = null; resize(); });
 requestAnimationFrame(t => { last = t; loop(t); });
+window.Challenge?.init({ title: 'Nåla i søppelhaugen', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

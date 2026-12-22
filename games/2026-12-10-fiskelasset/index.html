@@ -173,6 +173,7 @@
 </div>
 
 <script src="../fullscreen.js"></script>
+<script src="../challenge.js"></script>
 <script>
 {
 const FACT = 'Det ekte vogntoget veltet på E6 ved Ramberg i Steinkjer natt til torsdag. Det kjørte sakte, og <b>ingen ble skadd</b>.';
@@ -595,6 +596,7 @@ function endGame(won) {
   const kg = s.sorted * KG_PER;
   const newBest = s.score > best;
   if (newBest) { best = s.score; try { localStorage.setItem('fiskBest', best); } catch (e) {} }
+  window.Challenge?.finish(s.score);
   setTimeout(() => {
     document.getElementById('endTitle').textContent = won ? 'Lasset er berget!' : 'Fisken er tapt!';
     document.getElementById('endScore').textContent = fmt(s.score) + ' poeng';
@@ -852,6 +854,7 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__fisk = { get state() { return s; }, front: () => front() };
+window.Challenge?.init({ title: 'Fisk på avveie!', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

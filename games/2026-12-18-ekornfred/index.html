@@ -189,6 +189,7 @@
 </div>
 
 <script src="../fullscreen.js"></script>
+<script src="../challenge.js"></script>
 <script>
 {
 const W = 480, H = 720;
@@ -369,6 +370,7 @@ function caught() {
   if (newBest) best = s.score;
   bestM = Math.max(bestM, s.maxH);
   try { localStorage.setItem('ekornfredBest', best); localStorage.setItem('ekornfredBestM', Math.round(bestM)); } catch (e) {}
+  window.Challenge?.finish(s.score);
   setTimeout(() => {
     const m = Math.round(s.maxH);
     document.getElementById('endTitle').textContent = m >= 250 ? 'Nesten i fred!' : 'Måren nappet deg i halen!';
@@ -1069,6 +1071,7 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__ekorn = { get state() { return s; }, input, TL, TR };
+window.Challenge?.init({ title: 'Ekornfred', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

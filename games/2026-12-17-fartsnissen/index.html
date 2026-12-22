@@ -187,6 +187,7 @@
 </div>
 
 <script src="../fullscreen.js"></script>
+<script src="../challenge.js"></script>
 <script>
 {
 const W = 560, H = 700;
@@ -390,6 +391,7 @@ function endGame(reason) {
   s.score = Math.max(0, Math.round(s.score + s.timeBonus));
   const newBest = s.score > best;
   if (newBest) { best = s.score; try { localStorage.setItem('fartsnissenBest', best); } catch (e) {} }
+  window.Challenge?.finish(s.score);
   if (reason === 'home') sfx.fanfare(); else if (reason === 'midnight') sfx.midnight(); else sfx.sad();
   setTimeout(() => {
     const titles = { home: 'Fram før midnatt!', midnight: 'Midnatt!', licence: 'Førerkortet ryker!' };
@@ -1231,6 +1233,7 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__nisse = { get state() { return s; }, houses: () => houses, cams: CAMS, zoneAt, doorX, throwGift };
+window.Challenge?.init({ title: 'Fartsnissen', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

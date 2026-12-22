@@ -192,6 +192,7 @@
 </div>
 
 <script src="../fullscreen.js"></script>
+<script src="../challenge.js"></script>
 <script>
 {
 const W = 480, H = 640;
@@ -387,6 +388,7 @@ function end() {
   const newBest = s.score > best;
   if (newBest) best = s.score;
   try { localStorage.setItem('nordlysjaktBest', best); } catch (e) {}
+  window.Challenge?.finish(s.score);
   setTimeout(() => {
     const kp = Math.floor(s.kp);
     document.getElementById('endTitle').textContent = s.photos >= 25 ? 'For en natt!' : s.photos >= 10 ? 'Håpet slukner' : 'Håpet er ute';
@@ -1040,6 +1042,7 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__nordlys = { get state() { return s; }, input, shutter, wipeLens, wrapD };
+window.Challenge?.init({ title: 'Nordlysjakt', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

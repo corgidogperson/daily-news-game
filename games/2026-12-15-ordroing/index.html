@@ -171,6 +171,7 @@
 </div>
 
 <script src="../fullscreen.js"></script>
+<script src="../challenge.js"></script>
 <script>
 {
 // ---------- word list (common Norwegian bokmål words, 3–8 letters, frequency order) ----------
@@ -447,6 +448,7 @@ function endGame() {
   const score = Math.round(s.target);
   const newBest = score > best;
   if (newBest) { best = score; try { localStorage.setItem('ordroingBest', best); } catch (e) {} }
+  window.Challenge?.finish(score);
   sfxLur();
   document.getElementById('endScore').textContent = fmt(score) + ' m';
   const n = s.words.length;
@@ -999,6 +1001,7 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__ordroing = { get state() { return s; }, wordsIn, has: w => DICT.has(w) };
+window.Challenge?.init({ title: 'Ordroing', format: n => fmt(n) + ' m' });
 }
 </script>
 </body>

@@ -169,6 +169,7 @@
 </div>
 
 <script src="../fullscreen.js"></script>
+<script src="../challenge.js"></script>
 <script>
 {
 const W = 440, H = 640;
@@ -718,6 +719,7 @@ function endGame(reason) {
   if (reason === 'final' && won) s.score += 500;
   const newBest = s.score > best;
   if (newBest) { best = s.score; try { localStorage.setItem('bjelleBest', best); } catch (e) {} }
+  window.Challenge?.finish(s.score);
   setCrowd(reason === 'final' && won ? .12 : .02);
   if (reason === 'final') { sfx.horn(); if (won) for (let i = 0; i < 90; i++) confetto(true); }
   const min = Math.round(clockMin());
@@ -1024,6 +1026,7 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__bjelle = { get state() { return s; }, press: () => press() };
+window.Challenge?.init({ title: 'Bjellesmuglerne', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>

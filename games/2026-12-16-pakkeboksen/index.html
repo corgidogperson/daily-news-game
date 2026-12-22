@@ -187,6 +187,7 @@
 </div>
 
 <script src="../fullscreen.js"></script>
+<script src="../challenge.js"></script>
 <script>
 {
 const W = 440, H = 640;
@@ -699,6 +700,7 @@ function endGame(reason) {
   s.score = Math.round(s.score);
   const newBest = s.score > best;
   if (newBest) { best = s.score; try { localStorage.setItem('pakkeboksBest', best); } catch (e) {} }
+  window.Challenge?.finish(s.score);
   if (reason === 'closed') sfx.fanfare(); else sfx.sad();
   setTimeout(() => {
     document.getElementById('endTitle').textContent = reason === 'closed' ? 'Stengetid kl. 22!' : 'Hentestedet er sprengt';
@@ -1076,6 +1078,7 @@ requestAnimationFrame(t => { last = t; loop(t); });
 
 // debug hook for automated tests
 window.__pakke = { get state() { return s; }, place: (i, x, y) => tryPlace(s.queue[i], x, y), fits };
+window.Challenge?.init({ title: 'Pakkeboksen', format: n => fmt(n) + ' poeng' });
 }
 </script>
 </body>
