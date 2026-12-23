@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-23",
+    slug: "2026-12-23-skogens-gull",
+    title: "Skogens gull",
+    topic: "Mat og priser",
+    style: "Rutetegning",
+    dek: "Multene koster nesten 800 kroner kiloen. Tegn ruter for humlene, frakt pollen fra hannblomst til hunnblomst og redd multeåret før blomstene visner.",
+    headline: "Blodpris på multer – klimaendringer gir færre bær",
+    story: "Kiloprisen på multer nærmer seg 800 kroner i mange butikker før jul. I nord kom våren så tidlig at multene blomstret før det var nok insekter til å pollinere dem, og i sør ble det for varmt og tørt. En forsker ved NIBIO mener også at færre gidder å plukke.",
+    source: { name: "NRK", url: "https://www.nrk.no/artikkel/blodpris-pa-multer-klimaendringer-gir-farre-bar-1536687" },
+    controls: "Dra ruter med mus eller finger, eller styr med piltaster og bytt humle med mellomrom",
+    minutes: 3
+  },
+  {
     date: "2026-12-22",
     slug: "2026-12-22-soppelhaugen",
     title: "Nåla i søppelhaugen",
