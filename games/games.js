@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-24",
+    slug: "2026-12-24-blindsjakk",
+    title: "Blindsjakk",
+    topic: "Sjakk",
+    style: "Hukommelse",
+    dek: "Magnus Carlsen tapte da han måtte flytte brikkene med bind for øynene. Se på brettet, husk det, og slå alle brikkene i blinde før klokka går ut.",
+    headline: "Youtube-stjerna fikk Carlsen til å gjøre noe han aldri har gjort før",
+    story: "Magnus Carlsen måtte gi tapt mot Mr. Beast i et parti med bind for øynene. Han har spilt slik hundrevis av ganger, men da har andre flyttet brikkene. Denne gangen måtte han føle seg fram selv, og han hadde fem minutter mot motstanderens ti.",
+    source: { name: "NRK", url: "https://www.nrk.no/artikkel/youtube-stjerna-fikk-carlsen-til-a-gjore-noe-han-aldri-har-gjort-for-1536667" },
+    controls: "Trykk på ruta du vil til, eller bruk piltaster og mellomrom, F for å kjenne etter",
+    minutes: 4
+  },
+  {
     date: "2026-12-23",
     slug: "2026-12-23-skogens-gull",
     title: "Skogens gull",
