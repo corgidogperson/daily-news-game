@@ -19,7 +19,8 @@ The front page (`index.html`) is a newspaper-style portal that renders `games/ga
    physics, sorting, management/tycoon, word game, clicker, platformer, stealth, tower defense…).
 5. Build `games/YYYY-MM-DD-<slug>/index.html` to the quality bar below. Spend real effort here: this is the product.
 6. Test it with Playwright: no console errors, start the game, play it for a while with real input, and look at
-   screenshots at desktop (1280×900) and phone (390×844) sizes. Fix anything that looks off or plays badly, then look again.
+   screenshots at desktop (1280×900) and phone (390×844) sizes. Also play it once as a first-time player
+   (empty localStorage): is it clear from the game alone what to do, and why? Fix anything that looks off or plays badly, then look again.
 7. Make the thumbnail: `node tools/thumb.js games/<slug> --click "<start button selector>" --keys <held keys> --wait <ms> --selector "<game area>"`.
    It writes `thumb.jpg`. Look at it: it should show the game mid-play with the main character visible, not a menu.
 8. Add an entry at the **top** of `games/games.js` (same fields as the existing entries: date, slug, title, topic,
@@ -54,6 +55,14 @@ Each game should look like a small indie game made by a good studio, not a progr
   with the score, best score (localStorage, wrapped in try/catch) and a retry button.
 - **Game feel.** Ramp the difficulty, give feedback for every action (sound via WebAudio with a mute button, a flash,
   a particle), and keep a round to about 1–5 minutes.
+- **Clear instructions in the game.** A first-time player who has read nothing else must understand what to do, on both phone and desktop.
+  - Start screen: the goal in one plain sentence first, then the controls and rules with small drawn icons. Show touch wording on phones
+    and keyboard/mouse wording on desktop.
+  - Teach by doing: the first round introduces one rule at a time while the player tries it, with the thing to press highlighted and no
+    time pressure. Make it skippable, and don't force it on returning players (localStorage).
+  - Explain every number, symbol and colour the player has to read, new mechanics when they first appear, and why a mistake was a mistake.
+  - Keep the rules within reach during play: a "?" button that pauses and shows them.
+  - `games/2026-12-25-trygg-is/` is an example (practice trip, help button, hints when the player is stuck).
 - **Crisp and responsive.** Scale the canvas by devicePixelRatio. Keep the aspect ratio fixed and fit it to the screen
   on phones and desktops without scrolling during play. Support keyboard and touch (44px targets).
 - **Text.** Norwegian UI, a Google Font (via fonts.googleapis.com) with system fallbacks. A "← Alle spill" link to `../../index.html`.
