@@ -76,8 +76,24 @@
   .tools svg { flex:none; }
   .tools i { font-style:normal; background:rgba(120,190,240,.3); border-radius:999px; padding:0 8px; min-width:26px; }
   .tools button[aria-pressed="true"] i { background:rgba(90,40,0,.2); }
+  .help { position:absolute; right:calc(5% + 30px); top:calc(5.5% - 22px); width:44px; height:44px; border:0; background:none; color:#fff; cursor:pointer; display:grid; place-items:center; z-index:2; }
+  .card { position:absolute; left:10px; right:10px; top:calc(11.5% + 4px); z-index:2; background:#fbf6e9; color:#22336f; border-radius:16px; padding:12px 14px; box-shadow:inset 0 0 0 4px #fbf6e9, inset 0 0 0 6px #c33a34, 0 8px 22px rgba(8,16,44,.45);
+          display:flex; flex-direction:column; gap:8px; text-align:left; font-size:1.05rem; line-height:1.3; font-weight:600; }
+  .card b { color:#b52f2b; font-weight:800; }
+  .card .row { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:40px; }
+  .card .dots { font-size:.85rem; font-weight:800; color:#6a5b48; }
+  .card button { font:inherit; font-weight:800; font-size:1rem; min-height:44px; border-radius:999px; border:0; cursor:pointer; padding:6px 20px; }
+  #cardNext { background:linear-gradient(#ffdf7d, #f7a73a); color:#3a1a05; box-shadow:0 3px 0 #8c4312; }
+  #cardSkip { background:none; color:#4a5684; padding:6px 8px; text-decoration:underline; margin-left:auto; }
+  .card.nudge { animation:nudge .35s; }
+  @keyframes nudge { 25% { transform:translateX(-7px); } 75% { transform:translateX(7px); } }
+  .tools button.want { animation:want .8s infinite alternate; }
+  @keyframes want { to { box-shadow:0 0 0 5px #ffd76a, 0 0 22px #ffd76a; border-color:#fff; } }
+  @media (prefers-reduced-motion:reduce) { .card.nudge { animation:none; } .tools button.want { animation:none; box-shadow:0 0 0 5px #ffd76a; } }
+  button.ghost { background:none; cursor:pointer; }
   .hidden { display:none !important; }
-  @media (pointer:coarse) { .kb { display:none; } }
+  .tch { display:none; }
+  @media (pointer:coarse) { .kb { display:none; } .tch { display:inline; } }
 
   /* news: clipping beside the game (desktop) / source pill + clipping below (phone); "I virkeligheten" on game over */
   .layout { display:flex; gap:28px; align-items:flex-start; justify-content:center; }
@@ -114,6 +130,7 @@
   .ghost:hover, .ghost:focus-visible { border-color:#fff; }
   .stage { container-type:size; }
   @container (max-height:640px) {
+    .card { font-size:.95rem; padding:10px 14px; gap:4px; line-height:1.25; }
     #endOv { padding:12px; }
     #endOv .sub { display:none; }
     #endOv h2 { font-size:1.9rem; }
@@ -122,16 +139,16 @@
     .btns { gap:8px; }
     #endOv .play, .ghost { margin-top:10px; }
     .ghost { padding:10px 16px; }
-    #startOv { padding:14px; }
+    #startOv, #helpOv { padding:14px; }
     #startOv .sub { margin:6px 0 10px; font-size:.92rem; }
     .legend { gap:6px; }
     .legend div { font-size:.84rem; }
     .legend svg { width:34px; height:30px; }
-    #startOv h2 { font-size:1.9rem; }
+    #startOv h2, #helpOv h2 { font-size:1.9rem; }
     #startOv .play { margin-top:12px; }
   }
   @container (max-height:520px) {
-    #startOv .sub { display:none; }
+    #startOv .sub { margin:2px 0 6px; font-size:.84rem; line-height:1.25; }
     #startOv h2 { font-size:1.6rem; margin-bottom:8px; }
     .legend div { font-size:.76rem; gap:8px; }
     .legend svg { width:28px; height:26px; }
@@ -167,15 +184,27 @@
   </div>
   <div class="overlay" id="startOv">
     <h2>Trygg is</h2>
-    <p class="sub">Gå fra land til øya før det blir mørkt. Snøscooteren følger sporet ditt.</p>
+    <p class="sub">Kom deg over isen til øya før det blir mørkt. Trykk på en rute for å gå dit.</p>
     <div class="legend">
-      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><rect x="3" y="1" width="34" height="34" rx="7" fill="#2f74a8" stroke="#1a2147" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 27l9-5 5 3 13-8" fill="none" stroke="#cfeeff" stroke-width="1.2" opacity=".7"/><text x="20" y="26" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-weight="900" font-size="24" fill="#8ff0b4" stroke="#0d1e4a" stroke-width="4" paint-order="stroke">2</text></svg><span><b>Tallet</b> sier hvor mange av de åtte rutene rundt som har svak is</span></div>
-      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><rect x="12" y="2" width="16" height="13" rx="3.500" fill="#4fb6d8" stroke="#1a2147" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 15v18M16 18l8 3M16 23l8 3M17 28l6 2" fill="none" stroke="#1a2147" stroke-width="4.500" stroke-linecap="round"/><path d="M20 15v18M16 18l8 3M16 23l8 3M17 28l6 2" fill="none" stroke="#ffc64d" stroke-width="2" stroke-linecap="round"/></svg><span><b>Bor</b> i en rute du er usikker på. Du har tre hull per tur<span class="kb"> (<kbd>B</kbd> og pil)</span></span></div>
-      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M15 33q1-14-1-27" fill="none" stroke="#1a2147" stroke-width="5.5" stroke-linecap="round"/><path d="M15 33q1-14-1-27" fill="none" stroke="#b98350" stroke-width="2.8" stroke-linecap="round"/><path d="M14 6q8-4 16 1l-4 4 4 5q-8-4-16 0z" fill="#ff4b3e" stroke="#1a2147" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>Sett en stikke</b> der isen er svak: hold inne på ruta<span class="kb">, eller høyreklikk</span></span></div>
-      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M9 6h9v12c6 1 10 3 10 8v3H8z" fill="#e5524a" stroke="#1a2147" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 10h9M9 14h9" stroke="#fff" stroke-width="2.2"/></svg><span><b>Tråkker du gjennom,</b> blir du våt på beina. Du har tre tørre sokker</span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><rect x="3.0" y="1.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="14.5" y="1.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="26.0" y="1.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="3.0" y="12.5" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="14.5" y="12.5" width="10.5" height="10.5" rx="2.5" fill="#2f74a8" stroke="#1a2147" stroke-width="1.6"/><rect x="26.0" y="12.5" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="3.0" y="24.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="14.5" y="24.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="26.0" y="24.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><circle cx="31.3" cy="6.3" r="3.6" fill="#0c2150"/><text x="19.8" y="21.6" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-weight="900" font-size="11" fill="#fff">1</text></svg><span><b>Tallet</b> sier hvor mange av de åtte rutene rundt som har svak is</span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M15 33q1-14-1-27" fill="none" stroke="#1a2147" stroke-width="5.5" stroke-linecap="round"/><path d="M15 33q1-14-1-27" fill="none" stroke="#b98350" stroke-width="2.8" stroke-linecap="round"/><path d="M14 6q8-4 16 1l-4 4 4 5q-8-4-16 0z" fill="#ff4b3e" stroke="#1a2147" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>Svak is?</b> Sett en stikke. <span class="tch">Hold fingeren på ruta</span><span class="kb">Høyreklikk på ruta</span></span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><rect x="12" y="2" width="16" height="13" rx="3.500" fill="#4fb6d8" stroke="#1a2147" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 15v18M16 18l8 3M16 23l8 3M17 28l6 2" fill="none" stroke="#1a2147" stroke-width="4.500" stroke-linecap="round"/><path d="M20 15v18M16 18l8 3M16 23l8 3M17 28l6 2" fill="none" stroke="#ffc64d" stroke-width="2" stroke-linecap="round"/></svg><span><b>Usikker?</b> Trykk Bor og så på ruta. Du har tre hull per tur</span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M9 6h9v12c6 1 10 3 10 8v3H8z" fill="#e5524a" stroke="#1a2147" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 10h9M9 14h9" stroke="#fff" stroke-width="2.2"/></svg><span><b>Tråkker du feil,</b> mister du en tørr sokk. Du har tre</span></div>
     </div>
-    <button class="play" id="startBtn">Ut på isen</button>
+    <div class="btns"><button class="play" id="startBtn">Ut på isen</button><button class="ghost hidden" id="tutBtn" type="button">Øv først</button></div>
   </div>
+  <div class="overlay hidden" id="helpOv">
+    <h2>Slik spiller du</h2>
+    <p class="sub">Kom deg over isen til øya før det blir mørkt. Trykk på en rute for å gå dit.</p>
+    <div class="legend">
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><rect x="3.0" y="1.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="14.5" y="1.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="26.0" y="1.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="3.0" y="12.5" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="14.5" y="12.5" width="10.5" height="10.5" rx="2.5" fill="#2f74a8" stroke="#1a2147" stroke-width="1.6"/><rect x="26.0" y="12.5" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="3.0" y="24.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="14.5" y="24.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><rect x="26.0" y="24.0" width="10.5" height="10.5" rx="2.5" fill="#eef4ff" stroke="#1a2147" stroke-width="1.6"/><circle cx="31.3" cy="6.3" r="3.6" fill="#0c2150"/><text x="19.8" y="21.6" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-weight="900" font-size="11" fill="#fff">1</text></svg><span><b>Tallet</b> sier hvor mange av de åtte rutene rundt som har svak is</span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M15 33q1-14-1-27" fill="none" stroke="#1a2147" stroke-width="5.5" stroke-linecap="round"/><path d="M15 33q1-14-1-27" fill="none" stroke="#b98350" stroke-width="2.8" stroke-linecap="round"/><path d="M14 6q8-4 16 1l-4 4 4 5q-8-4-16 0z" fill="#ff4b3e" stroke="#1a2147" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b>Svak is?</b> Sett en stikke. <span class="tch">Hold fingeren på ruta</span><span class="kb">Høyreklikk på ruta</span></span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><rect x="12" y="2" width="16" height="13" rx="3.500" fill="#4fb6d8" stroke="#1a2147" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 15v18M16 18l8 3M16 23l8 3M17 28l6 2" fill="none" stroke="#1a2147" stroke-width="4.500" stroke-linecap="round"/><path d="M20 15v18M16 18l8 3M16 23l8 3M17 28l6 2" fill="none" stroke="#ffc64d" stroke-width="2" stroke-linecap="round"/></svg><span><b>Usikker?</b> Trykk Bor og så på ruta. Du har tre hull per tur</span></div>
+      <div><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M9 6h9v12c6 1 10 3 10 8v3H8z" fill="#e5524a" stroke="#1a2147" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 10h9M9 14h9" stroke="#fff" stroke-width="2.2"/></svg><span><b>Tråkker du feil,</b> mister du en tørr sokk. Du har tre</span></div>
+    </div>
+    <button class="play" id="helpClose" type="button">Fortsett</button>
+  </div>
+  <div class="card hidden" id="card" role="status"><div id="cardTxt"></div><div class="row"><span class="dots" id="cardN"></span><button id="cardSkip" type="button">Hopp over</button><button id="cardNext" type="button">Neste</button></div></div>
   <div class="overlay hidden" id="endOv">
     <h2 id="endTitle">Mørket kom!</h2>
     <div class="scorerow"><canvas class="endpic" id="endPic" width="144" height="144" aria-hidden="true"></canvas><div><div class="stat" id="endScore">0</div><div class="statsub" id="endStats"></div></div></div>
@@ -184,6 +213,7 @@
     <div class="fact"><div class="kick">I virkeligheten</div><span id="endFact"></span></div>
     <div class="btns"><button class="play" id="againBtn">Prøv igjen</button><a class="ghost" href="https://www.vg.no/nyheter/i/j3zmAz/oensker-seg-trygg-is-til-jul" target="_blank" rel="noopener">Les saken hos VG</a></div>
   </div>
+  <button class="help hidden" id="helpBtn" type="button" aria-label="Slik spiller du"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9.300a3 3 0 1 1 4.300 2.700c-.9.500-1.300 1-1.300 2"/><path d="M12 17.400v.1" stroke-width="2.800"/></svg></button>
   <button class="mute" id="muteBtn" aria-label="Slå lyd av" aria-pressed="false">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path id="waves" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>
   </button>
@@ -307,12 +337,49 @@ function makeBoard(l) {
     if (h < pickHoles) { pick = b; pickHoles = h; }
     if (h <= q.drills) break;
   }
-  const b = pick; b.flag = new Uint8Array(n); b.cover = new Uint8Array(n); b.item = new Uint8Array(n); b.pop = new Float32Array(n).fill(1); b.flash = new Float32Array(n); b.rim = new Float32Array(n);
+  return dress(pick, l);
+}
+function dress(b, l) {
+  const n = b.weak.length; b.flag = new Uint8Array(n); b.cover = new Uint8Array(n); b.item = new Uint8Array(n); b.pop = new Float32Array(n).fill(1); b.flash = new Float32Array(n); b.rim = new Float32Array(n);
+  if (tut) return b;
   const free = []; for (let i = C * 2; i < n; i++) if (!b.weak[i]) free.push(i);
   const put = t => { if (free.length) b.item[free.splice(ri(free.length), 1)[0]] = t; };
   put(1); put(1); if (l > 2) put(1); if (l > 1 && Math.random() < .6) put(2); if (l > 2 && s.lives < 3 && Math.random() < .55) put(3);
   return b;
 }
+
+/* ---------- practice trip: one rule at a time, no clock ---------- */
+const TOUCH = matchMedia('(pointer:coarse)').matches;
+let tut = null, paused = false, taught = false; try { taught = localStorage.getItem('tryggis-ovd') === '1'; } catch (e) {}
+// at: cell to reach, flag: cell to mark, drill: cell to test, ring: cells to outline, num: the number being explained
+const LESSON = [
+  { txt: '<b>Målet:</b> Kom deg over isen til øya. Under snøen er isen svak noen steder.', next: 'Neste', isle: true },
+  { txt: () => (TOUCH ? 'Trykk' : 'Klikk') + ' på den merkede ruta for å gå dit.', at: 0, ring: [0] },
+  { txt: '<b>Tallet 1</b> betyr at én av rutene rundt har svak is. Bare én av dem har snø på seg. Da må det være den!', next: 'Skjønner', num: 0, ring: [7] },
+  { txt: () => '<b>Sett en stikke</b> der, så du husker det. ' + (TOUCH ? 'Hold fingeren på ruta, eller bruk Stikke-knappen.' : 'Høyreklikk på ruta, eller bruk Stikke-knappen.'), flag: 7, ring: [7], tool: 'tFlag' },
+  { txt: '<b>Dette ettallet</b> har fått stikka si. Da er resten av rutene rundt det trygge. Gå til den merkede ruta.', at: 16, num: 8, ring: [16] },
+  { txt: '<b>Tallet 2:</b> To ruter rundt er svake, men hvilke? Når du er usikker, trykk <b>Bor</b> og så på ruta.', drill: 23, ring: [23], num: 16, tool: 'tDrill' },
+  { txt: 'Trygt! Gå dit, så kommer snøscooteren etter i sporet ditt.', at: 23, ring: [23] },
+  { txt: '<b>Nå går sola ned.</b> Kom fram før det blir mørkt. Tråkker du gjennom isen, mister du en av tre tørre sokker.', next: 'Start tur 1', isle: true }
+];
+function practiceBoard() {
+  const R = 4, n = R * C, q = { R, time: 60, drills: 3, drift: 0, thaw: 0, lead: false }, o = { R, q, weak: new Uint8Array(n), known: new Uint8Array(n), n8: [], n4: [] };
+  for (let i = 0; i < n; i++) { o.n8.push(around(R, i, N8)); o.n4.push(around(R, i, N4)); }
+  for (const i of [7, 17, 22, 27]) o.weak[i] = 1; for (let c = 0; c < C; c++) openCell(o, o.known, c);
+  return o;
+}
+function startPractice() { tut = { i: 0 }; start(); lesson(0); }
+function lesson(i) {
+  tut.i = i; const L = LESSON[i], last = i === LESSON.length - 1; $('cardTxt').innerHTML = typeof L.txt === 'function' ? L.txt() : L.txt; $('cardN').textContent = 'Øvelse ' + (i + 1) + ' av ' + LESSON.length;
+  $('cardNext').classList.toggle('hidden', !L.next); $('cardNext').textContent = L.next || ''; $('cardSkip').classList.toggle('hidden', last); $('card').classList.remove('hidden');
+  for (const id of ['tWalk', 'tDrill', 'tFlag']) $(id).classList.toggle('want', id === L.tool);
+  if (i) sfx.item();
+}
+function endPractice() { tut = null; taught = true; try { localStorage.setItem('tryggis-ovd', '1'); } catch (e) {} $('card').classList.add('hidden'); for (const id of ['tWalk', 'tDrill', 'tFlag']) $(id).classList.remove('want'); start(); }
+function did(what, i) { if (tut && s.phase !== 'ride' && LESSON[tut.i][what] === i && tut.i < LESSON.length - 1) lesson(tut.i + 1); }
+function nudge() { const c = $('card'); c.classList.remove('nudge'); void c.offsetWidth; c.classList.add('nudge'); sfx.no(); }
+function allowed(i, how) { const L = LESSON[tut.i]; return b.known[i] === 1 ? how !== 'drill' && L.at !== undefined && s.phase !== 'ride' : how === 'flag' ? L.flag === i : how === 'drill' ? L.drill === i : L.at === i; }
+function setHelp(on) { if (on && !s.running) return; paused = on; $('helpOv').classList.toggle('hidden', !on); if (on) $('helpClose').focus({ preventScroll: true }); else cv.focus({ preventScroll: true }); }
 
 /* ---------- state ---------- */
 const s = { running: false, score: 0, lives: 3, trips: 0, stars: 0, l: 1, phase: 'idle', mode: 'walk', time: 1, left: 1, drills: 3, t: 0, shake: 0, wind: 0, flashR: 0 };
@@ -327,7 +394,7 @@ function pop(txt, x, y, col = '#ffe08a', big) { pops.push({ txt, x, y, t: 0, col
 function add(n, x, y, label) { s.score += n; if (x !== undefined) pop('+' + n + (label ? ' ' + label : ''), x, y); }
 
 function startLevel(l) {
-  s.l = l; b = makeBoard(l); s.time = s.left = b.q.time; s.drills = b.q.drills; s.phase = 'intro'; s.introT = 0; s.driftT = b.q.drift * .8; s.thawT = b.q.thaw * .8; lastRow = 0; s.wind = 0;
+  s.l = l; b = tut ? dress(practiceBoard(), 1) : makeBoard(l); s.idle = 0; s.hint = null; s.time = s.left = b.q.time; s.drills = b.q.drills; s.phase = 'intro'; s.introT = 0; s.driftT = b.q.drift * .8; s.thawT = b.q.thaw * .8; lastRow = 0; s.wind = 0;
   Object.assign(ch, { cell: 3, next: -1, path: [], act: null, x: 3, y: 0, face: 1, busy: 0, drill: 0, wet: 0, cheer: 0 }); Object.assign(dog, { x: 2.2, y: -.25 });
   ride = null; hold = null; setMode('walk'); cam = camGoal(true); lakeArt = null;
   let sub = 'Finn trygg vei for ' + CARGO[(l - 1) % CARGO.length][0], d = 2.2;
@@ -336,11 +403,11 @@ function startLevel(l) {
   if (b.q.drift) once('drift', 'Snøfokk! Tallene føyker igjen til du går forbi');
   if (b.q.lead) once('lead', 'Åpen råk! Finn stedet der isen holder');
   if (b.q.thaw) once('thaw', 'Mildvær! Isen svekkes, så tallene kan øke');
-  say('Tur ' + l, sub, d);
+  if (!tut) say('Tur ' + l, sub, d);
 }
 function start() {
   audio(); Object.assign(s, { running: true, score: 0, lives: 3, trips: 0, stars: 0, shake: 0 }); for (const k in seen) delete seen[k];
-  parts = []; pops = []; startOv.classList.add('hidden'); endOv.classList.add('hidden'); tools.classList.remove('hidden');
+  parts = []; pops = []; startOv.classList.add('hidden'); endOv.classList.add('hidden'); $('helpBtn').classList.toggle('hidden', !!tut); paused = false; $('helpOv').classList.add('hidden'); tools.classList.remove('hidden');
   startLevel(1); cv.focus({ preventScroll: true }); wind(true);
 }
 function setMode(m) {
@@ -352,8 +419,9 @@ const base = () => ch.next >= 0 ? ch.next : ch.cell;
 function command(i, how) {
   if (!s.running || (s.phase !== 'play' && s.phase !== 'intro') || ch.busy > 0) return;
   if (s.phase === 'intro') s.phase = 'play';
-  how = how || s.mode; const k = b.known[i];
-  if (how === 'flag') { if (!k) { b.flag[i] ^= 1; b.rim[i] = 1; sfx.stick(); } else if (k === 1) how = 'walk'; else return; if (how === 'flag') return; }
+  how = how || s.mode; const k = b.known[i]; s.idle = 0; s.hint = null;
+  if (tut && !allowed(i, how)) { nudge(); return; }
+  if (how === 'flag') { if (!k) { b.flag[i] ^= 1; b.rim[i] = 1; sfx.stick(); if (b.flag[i]) did('flag', i); if (tut) setMode('walk'); } else if (k === 1) how = 'walk'; else return; if (how === 'flag') return; }
   if (how === 'walk' && !k && b.flag[i]) { say('Her står det en stikke', 'Fjern den hvis du vil gå hit', 1.3); b.rim[i] = 1; sfx.no(); return; }
   if (k >= 2) { sfx.no(); b.rim[i] = 1; return; }
   const re = reach(b, b.known, base()); let goal = -1;
@@ -379,6 +447,7 @@ function act(a) {
     b.known[i] = 2; b.flag[i] = 0; b.pop[i] = 0; s.lives--; s.shake = 1; s.flashR = 1; ch.busy = .75; ch.wet = .75; ch.target = i; sfx.splash();
     for (let k = 0; k < 34; k++) parts.push({ x: x + rnd(-18, 18), y: y + rnd(-10, 10), vx: rnd(-150, 150), vy: rnd(-330, -60), g: 700, t: 0, d: rnd(.4, .9), r: rnd(2, 6), col: k % 3 ? '#8fd4f2' : '#eefaff' });
     pop('Plask!', x, y - 30, '#a9e8ff', true);
+    if (s.l < 3 && s.lives > 0) say('Svak is!', 'Tallene rundt telte med denne ruta', 2.4);
     return;
   }
   reveal(i); ch.next = i;
@@ -389,7 +458,7 @@ function arrive(i) {
   if (b.item[i]) { const t = b.item[i]; b.item[i] = 0; sfx.item();
     if (t === 1) { s.stars++; add(50, x, y - 40); } else if (t === 2) { s.drills += 2; $('drillN').textContent = s.drills; pop('+2 hull', x, y - 40, '#9fe7ff'); } else { s.lives = Math.min(3, s.lives + 1); pop('Tørre sokker!', x, y - 40, '#ffb3a6'); } }
   if (r > lastRow) { s.score += (r - lastRow) * 5; lastRow = r; }
-  if (r === b.R - 1) finishTrip();
+  if (r === b.R - 1) finishTrip(); else did('at', i);
 }
 function finishTrip() {
   ch.path = []; ch.act = null; ch.cheer = 9; s.phase = 'ride'; s.trips++; setMode('walk');
@@ -401,13 +470,24 @@ function finishTrip() {
   const sticks = []; raw.slice(2, -2).forEach(([x, y], i) => { if (i % 2 === 0) sticks.push({ x: x + .36, y: y - .1, t: 0 }); });
   ride = { p, len, t: 0, d: 1.3 + b.R * .1, sticks, done: false, cargo: CARGO[(s.l - 1) % CARGO.length][1] };
   const sec = Math.ceil(s.left), bonus = 100 + 20 * s.l, tb = sec * 4, db = s.drills * 20;
-  s.score += bonus + tb + db; say('Trygg vei!', '+' + bonus + ' for turen · +' + tb + ' for dagslys' + (db ? ' · +' + db + ' for bor' : ''), 2.6);
+  s.score += bonus + tb + db; if (!tut) say('Trygg vei!', '+' + bonus + ' for turen · +' + tb + ' for dagslys' + (db ? ' · +' + db + ' for bor' : ''), 2.6);
+  if (tut) $('card').classList.add('hidden');
   sfx.win(s.l); sfx.motor(ride.d);
 }
 function along(f) {
   const D = f * ride.len[ride.len.length - 1]; let i = 1; while (i < ride.len.length - 1 && ride.len[i] < D) i++;
   const a = ride.p[i - 1], z = ride.p[i], q = clamp((D - ride.len[i - 1]) / (ride.len[i] - ride.len[i - 1] || 1), 0, 1);
   return { x: px(lerp(a[0], z[0], q)), y: py(lerp(a[1], z[1], q)), a: Math.atan2(z[0] - a[0], z[1] - a[1]) };
+}
+// On the first two trips, point out something the numbers already tell when the player has been stuck for a while
+function coach(dt) {
+  if (s.l > 2 || ch.busy > 0 || ch.next >= 0) return;
+  s.idle += dt; if (s.idle < 7 || s.hint) return;
+  const re = reach(b, b.known, base()), f = deduce(b, b.known, b.cover); let safe = -1, thin = -1, unsure = -1;
+  for (const i of re.q) for (const j of b.n4[i]) if (!b.known[j]) { if (f[j] === 1) { if (j > safe) safe = j; } else if (f[j] === 2) { if (!b.flag[j] && j > thin) thin = j; } else if (j > unsure) unsure = j; }
+  if (safe >= 0) { s.hint = { i: safe }; say('Hint: Trygg is her', 'Tallene rundt peker ut svak is andre steder', 4); }
+  else if (unsure >= 0 && s.drills > 0) { s.hint = { i: unsure, drill: true }; say('Hint: Usikkert her', 'Trykk Bor, og så på den merkede ruta', 4); }
+  else if (thin >= 0) { s.hint = { i: thin }; say('Hint: Svak is her', 'Sett en stikke, og let et annet sted', 4); } else s.idle = 0;
 }
 function canCross() {
   const open = b.known.map((k, i) => k === 1 || (!k && !b.weak[i]) ? 1 : 0), re = reach(b, open, base());
@@ -442,10 +522,12 @@ function over(why) {
 
 /* ---------- update ---------- */
 function camGoal(raw) {
+  if (tut && (s.phase !== 'ride' || (ride && ride.t > ride.d + 1.2))) { const c = $('card'), low = (c.offsetTop + c.offsetHeight) / (stage.clientWidth / W) + 26; return -(b.R * T) - low - (LESSON[tut.i].isle ? 190 : 0); }
   const top = HUD + 8, bot = H - botPad, focus = s.phase === 'ride' && ride ? along(clamp(ride.t / ride.d, 0, 1)).y : -(ch.y + .5) * T;
   return clamp(focus - lerp(top, bot, .63), -(b.R * T) - 215 - top, 150 - bot); // cam = world y at the top of the canvas
 }
 function update(dt) {
+  if (paused) return;
   s.t += dt;
   for (const f of flakes) { f.x += (18 + s.wind * 620 * f.z) * dt * f.z + Math.sin(s.t + f.p) * .3; f.y += (34 + s.wind * 60) * f.z * dt; if (f.x > W + 5) f.x = -5; if (f.y > H) { f.y = -5; f.x = rnd(W); } }
   parts = parts.filter(p => { p.t += dt; if (p.t > 0) { p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; } return p.t < p.d; });
@@ -458,7 +540,8 @@ function update(dt) {
   if (!s.running) return;
   if (s.phase === 'intro' && (s.introT += dt) > 2) s.phase = 'play';
   if (s.phase === 'play') {
-    const was = s.left; s.left -= dt;
+    if (!tut) coach(dt);
+    const was = s.left; if (!tut) s.left -= dt;
     if (s.left < 10 && Math.ceil(was) !== Math.ceil(s.left)) sfx.tick();
     if (b.q.drift && (s.driftT -= dt) < 0) { s.driftT = b.q.drift * rnd(.8, 1.2); drift(); }
     if (b.q.thaw && (s.thawT -= dt) < 0) { s.thawT = b.q.thaw * rnd(.8, 1.2); thaw(); }
@@ -470,7 +553,7 @@ function update(dt) {
     for (const k of ride.sticks) if (py(k.y) > a.y - 60 && !k.t) { k.t = .01; } else if (k.t) k.t = Math.min(1, k.t + dt * 6);
     if (f < .97 && f > .02) for (let k = 0; k < 2; k++) parts.push({ x: a.x + rnd(-14, 14) - Math.sin(a.a) * 40, y: a.y + 34, vx: rnd(-70, 70), vy: rnd(-30, 50), g: 60, t: 0, d: rnd(.3, .7), r: rnd(2, 7), col: 'rgba(240,246,255,.8)' });
     if (ride.t > ride.d && !ride.done) { ride.done = true; sfx.shots(); for (let q = 0; q < 3; q++) for (let k = 0; k < 22; k++) { const an = rnd(TAU), v = rnd(40, 190); parts.push({ x: 180 + q * 120, y: py(b.R - 1) - 215 + (q % 2) * 30, vx: Math.cos(an) * v, vy: Math.sin(an) * v, g: 90, t: -q * .26, d: rnd(.6, 1.1), r: rnd(1.5, 4), col: ['#ffd76a', '#ff8a73', '#a6ecff'][q], glow: 1 }); } }
-    if (ride.t > ride.d + 1.25) startLevel(s.l + 1);
+    if (ride.t > ride.d + 1.25) { if (!tut) startLevel(s.l + 1); else if (tut.i < LESSON.length - 1) { s.score = 0; lesson(LESSON.length - 1); } }
   }
   const gx = ch.x - ch.face * .52, gy = ch.y - .16, dd = Math.hypot(gx - dog.x, gy - dog.y);
   if (dd > .12) { const v = Math.min(dd, dt * (3 + dd * 5)); dog.x += (gx - dog.x) / dd * v; dog.y += (gy - dog.y) / dd * v; dog.step += v * 9; if (Math.abs(gx - dog.x) > .05) dog.face = Math.sign(gx - dog.x); } else { dog.face = ch.face; dog.step = 0; }
@@ -481,7 +564,7 @@ function walk(dt) {
     ch.busy -= dt;
     if (ch.wet > 0) { ch.wet -= dt; if (ch.busy <= 0) { ch.wet = 0; if (s.lives <= 0) return over('wet'); } }
     if (ch.drill > 0) { ch.drill -= dt; if (Math.random() < .6) parts.push({ x: px(ch.target % C) + rnd(-6, 6), y: py(Math.floor(ch.target / C)), vx: rnd(-90, 90), vy: rnd(-140, -30), g: 420, t: 0, d: .4, r: rnd(2, 4), col: '#dff4ff' });
-      if (ch.drill <= 0) { const i = ch.target; ch.drill = 0; b.flag[i] = 0; if (b.weak[i]) { b.known[i] = 3; b.pop[i] = 0; sfx.creak(); pop('Tynn is!', px(i % C), py(Math.floor(i / C)) - 34, '#ffb3a6'); } else { reveal(i); pop('Trygt!', px(i % C), py(Math.floor(i / C)) - 34, '#b9f5cf'); } } }
+      if (ch.drill <= 0) { const i = ch.target; ch.drill = 0; b.flag[i] = 0; if (b.weak[i]) { b.known[i] = 3; b.pop[i] = 0; sfx.creak(); pop('Tynn is!', px(i % C), py(Math.floor(i / C)) - 34, '#ffb3a6'); } else { reveal(i); pop('Trygt!', px(i % C), py(Math.floor(i / C)) - 34, '#b9f5cf'); } did('drill', i); } }
     return;
   }
   let move = dt * 8.5;
@@ -664,7 +747,7 @@ function draw() {
   // banks of snow along both sides of the lake
   for (const x of [-52, W - 28]) { ctx.fillStyle = '#8ba6d6'; rr(ctx, x, topY - 20, 80, b.R * T + 40, 20); ctx.fill(); ctx.fillStyle = '#eef4ff'; rr(ctx, x + (x < 0 ? -4 : 5), topY - 20, 80, b.R * T + 40, 20); ctx.fill(); }
   const steps = s.running && s.phase !== 'ride' ? reach(b, b.known, base()) : null, front = new Set();
-  if (steps && s.mode !== 'flag') for (const i of steps.q) for (const j of (s.mode === 'drill' ? b.n8 : b.n4)[i]) if (!b.known[j] && !b.flag[j]) front.add(j);
+  if (steps && !tut && s.mode !== 'flag') for (const i of steps.q) for (const j of (s.mode === 'drill' ? b.n8 : b.n4)[i]) if (!b.known[j] && !b.flag[j]) front.add(j);
   for (let r = r1; r >= r0; r--) for (let c = 0; c < C; c++) {
     const i = idx(r, c), x = X0 + c * T, y = -(r + 1) * T, k = b.known[i], p = b.pop[i];
     if (!k || (k === 1 && p < 1)) {
@@ -701,6 +784,12 @@ function draw() {
     if ((!k && b.flag[i]) || k === 3) list.push([y + 18, () => stick(ctx, x, y + 20, 1.05 + Math.max(0, b.rim[i]) * .2, .06)]);
   }
   const homeX = px(3), sy = 62;
+  const L = tut && s.phase !== 'ride' ? LESSON[tut.i] : s.hint ? { ring: [s.hint.i] } : null;
+  if (L) {
+    const u = .5 + Math.sin(s.t * 6) * .5, box = (i, col, w, g) => { ctx.strokeStyle = col; ctx.lineWidth = w; rr(ctx, px(i % C) - 38 - g, py(Math.floor(i / C)) - 38 - g, 76 + g * 2, 76 + g * 2, 14); ctx.stroke(); };
+    if (L.num !== undefined) { for (const j of b.n8[L.num]) { ctx.fillStyle = 'rgba(255,215,106,.22)'; rr(ctx, px(j % C) - 38, py(Math.floor(j / C)) - 38, 76, 76, 12); ctx.fill(); } box(L.num, '#1a2147', 8, -5); box(L.num, '#fff', 4, -5); }
+    for (const i of L.ring || []) { box(i, '#1a2147', 10, u * 4); box(i, '#ffd35c', 6, u * 4); }
+  }
   if (ride) { for (const k of ride.sticks) if (k.t) list.push([py(k.y) + 20, () => stick(ctx, px(k.x), py(k.y) + 24, .8 * k.t, .05)]);
     const f = ride.f || 0, L = ride.len[ride.len.length - 1], a = along(f), z = along(Math.max(0, f - 1.02 / L)); list.push([a.y + 6, () => { sled(ctx, f * L < 1.02 ? a.x : z.x, f * L < 1.02 ? a.y + 80 - f * L * .001 : z.y, z.a, ride.cargo); scooter(ctx, a.x, a.y, a.a); ctx.globalCompositeOperation = 'lighter'; glow(a.x + Math.sin(a.a) * 70, a.y - Math.cos(a.a) * 70, 80, '255,226,150', .4); ctx.globalCompositeOperation = 'source-over'; }]); }
   else { sled(ctx, homeX, sy + 80, 0, CARGO[(s.l - 1) % CARGO.length][1]); scooter(ctx, homeX, sy, 0); }
@@ -724,9 +813,9 @@ function draw() {
 function label(t, x, y, size, col) { ctx.font = F(size, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = size * .24; ctx.strokeStyle = '#0d1e4a'; ctx.strokeText(t, x, y); ctx.fillStyle = col; ctx.fillText(t, x, y); }
 function hud(dusk) {
   ctx.fillStyle = 'rgba(11,22,56,.86)'; rr(ctx, 10, 10, W - 20, HUD - 14, 18); ctx.fill(); ctx.strokeStyle = 'rgba(190,215,255,.28)'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = '#ffd76a'; ctx.font = F(31, 900); ctx.fillText(fmt(s.score), 28, 34); ctx.fillStyle = '#dce7ff'; ctx.font = F(24, 800); ctx.textAlign = 'center'; ctx.fillText('Tur ' + s.l, 250, 34);
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = '#ffd76a'; ctx.font = F(31, 900); ctx.fillText(fmt(s.score), 28, 34); ctx.fillStyle = '#dce7ff'; ctx.font = F(24, 800); ctx.textAlign = 'center'; ctx.fillText(tut ? 'Øvelse' : 'Tur ' + s.l, 250, 34);
   for (let i = 0; i < 3; i++) { ctx.globalAlpha = i < s.lives ? 1 : .28; sock(ctx, 362 + i * 34, 34, 1, i < s.lives ? '#e5524a' : '#5a6690'); } ctx.globalAlpha = 1;
-  const x = 58, w = 400, f = clamp(s.left / s.time, 0, 1), q = ctx.createLinearGradient(x, 0, x + w, 0); q.addColorStop(0, '#6a5cc8'); q.addColorStop(.4, '#f0705a'); q.addColorStop(1, '#ffd76a');
+  const x = 58, w = 374, f = clamp(s.left / s.time, 0, 1), q = ctx.createLinearGradient(x, 0, x + w, 0); q.addColorStop(0, '#6a5cc8'); q.addColorStop(.4, '#f0705a'); q.addColorStop(1, '#ffd76a');
   ctx.fillStyle = 'rgba(255,255,255,.14)'; rr(ctx, x, 59, w, 13, 7); ctx.fill(); if (f > .01) { ctx.save(); rr(ctx, x, 59, w * f, 13, 7); ctx.clip(); ctx.fillStyle = q; ctx.fillRect(x, 59, w, 13); ctx.restore(); }
   blob(ctx, 36, 65, 9, '#dfe6ff'); blob(ctx, 40.500, 62, 8, '#152350'); const sx = x + w * f, hot = s.left < 10 ? Math.sin(s.t * 12) * 2 : 0; blob(ctx, sx, 65, 13 + hot, 'rgba(255,215,106,.35)'); blob(ctx, sx, 65, 9 + hot, '#ffe08a');
 }
@@ -765,7 +854,11 @@ const DIR = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowLeft: [0, -1], ArrowRigh
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if (k === 'm') { toggleMute(); return; }
+  if (k === 'h' && !tut) { setHelp(!paused); return; }
+  if (paused) { if (k === 'Escape') setHelp(false); return; }
   if (!s.running) return;
+  if (tut && k === 'Enter' && LESSON[tut.i].next) { if (e.target.tagName !== 'BUTTON') { e.preventDefault(); $('cardNext').click(); } return; }
+  if (k === ' ' && e.target.tagName === 'BUTTON') return;
   if (k === 'b' || k === ' ') { e.preventDefault(); if (!e.repeat) setMode(s.mode === 'drill' ? 'walk' : 'drill'); return; }
   if (k === 'f') { if (!e.repeat) setMode(s.mode === 'flag' ? 'walk' : 'flag'); return; }
   const d = DIR[k]; if (!d) return; e.preventDefault(); if (ch.path.length > 0) return;
@@ -773,7 +866,10 @@ addEventListener('keydown', e => {
   if (e.repeat && (b.known[i] !== 1 || s.mode !== 'walk')) return; const m = s.mode; command(i); if (m === 'flag') setMode('walk');
 });
 for (const [id, m] of [['tWalk', 'walk'], ['tDrill', 'drill'], ['tFlag', 'flag']]) $(id).addEventListener('click', () => { audio(); setMode(s.mode === m ? 'walk' : m); cv.focus({ preventScroll: true }); });
-$('startBtn').addEventListener('click', start); $('againBtn').addEventListener('click', start);
+$('startBtn').addEventListener('click', () => taught ? start() : startPractice());
+$('tutBtn').classList.toggle('hidden', !taught); $('tutBtn').addEventListener('click', () => { window.GameFullscreen?.enter(); startPractice(); });
+$('cardNext').addEventListener('click', () => { if (!tut) return; if (tut.i === LESSON.length - 1) endPractice(); else { lesson(tut.i + 1); cv.focus({ preventScroll: true }); } });
+$('cardSkip').addEventListener('click', endPractice); $('helpBtn').addEventListener('click', () => setHelp(true)); $('helpClose').addEventListener('click', () => setHelp(false)); $('againBtn').addEventListener('click', start);
 const muteBtn = $('muteBtn');
 function setMute() { muteBtn.setAttribute('aria-pressed', String(muted)); muteBtn.setAttribute('aria-label', muted ? 'Slå lyd på' : 'Slå lyd av'); $('waves').style.display = muted ? 'none' : ''; if (master) master.gain.value = muted ? 0 : .55; }
 function toggleMute() { muted = !muted; try { localStorage.setItem('tryggis-mute', muted ? '1' : '0'); } catch (e) {} audio(); setMute(); }
