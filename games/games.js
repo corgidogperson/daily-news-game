@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-25",
+    slug: "2026-12-25-trygg-is",
+    title: "Trygg is",
+    topic: "Øyliv",
+    style: "Logikk",
+    dek: "En familie på en øy i Vinje måler isen for å komme hjem til jul. Les tallene, bor der du er usikker, og finn trygg vei over vannet før mørket kommer.",
+    headline: "Ønsker seg trygg is til jul",
+    story: "Familien Hovden bor alene på en øy i Møsvatn i Vinje. Før jul måler de isen med isstav, bor og målestokk for å se om den tåler snøscooteren. Jula før måtte de feire på fastlandet. I år viste målestokken mer enn 20 centimeter, og 17. desember kunne de flytte hjem.",
+    source: { name: "VG", url: "https://www.vg.no/nyheter/i/j3zmAz/oensker-seg-trygg-is-til-jul" },
+    controls: "Trykk på ruta du vil til, eller bruk piltaster, B og F",
+    minutes: 3
+  },
+  {
     date: "2026-12-24",
     slug: "2026-12-24-blindsjakk",
     title: "Blindsjakk",
