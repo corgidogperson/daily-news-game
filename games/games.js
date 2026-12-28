@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-28",
+    slug: "2026-12-28-juleramp",
+    title: "Juleramp",
+    topic: "Tradisjoner",
+    style: "Snikespill",
+    dek: "I Søgne har folk drevet med rampestreker i jula i 200 år. Snik en elefant gjennom bygda om natta, og stå helt stille når lyset treffer dere.",
+    headline: "Vil ha mer ramp blant ungdom: – Både sunt og fornuftig",
+    story: "I Søgne i Kristiansand har folk drevet med juleramp i 200 år. En elefant og ei kjempereke har dukket opp i rundkjøringer, og i 2011 bar tre kompiser opp bokstavene til et digert bygdeskilt. Nå vil en av dem ha flere unge ut på uskyldige påfunn.",
+    source: { name: "NRK", url: "https://www.nrk.no/artikkel/vil-ha-mer-ramp-blant-ungdom-bade-sunt-og-fornuftig-1535587" },
+    controls: "Dra for å gå, slipp for å stå stille. Eller bruk piltastene",
+    minutes: 3
+  },
+  {
     date: "2026-12-25",
     slug: "2026-12-25-trygg-is",
     title: "Trygg is",
