@@ -36,7 +36,7 @@ Each game is reviewed by a person before it's merged. Merging publishes it on Gi
 ```
 index.html                     the front page: a newspaper-style portal of all games
 games/games.js                 the list of games the front page shows (newest first)
-games/YYYY-MM-DD-<slug>/       one folder per game: index.html and a thumb.jpg screenshot
+games/YYYY-MM-DD-<slug>/       one folder per game: index.html, a thumb.jpg screenshot and wide link previews
 tools/thumb.js                 makes a game's thumbnail with a headless browser
 HISTORY.md                     log of every game: date, story, topic, source and style
 CLAUDE.md                      instructions and quality bar for the daily AI run

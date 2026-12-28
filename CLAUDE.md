@@ -27,9 +27,10 @@ The front page (`index.html`) is a newspaper-style portal that renders `games/ga
    style, dek, headline, story, source {name, url}, controls, minutes) and append a row to `HISTORY.md`
    (date, story and topic, link to the source article, game, style).
    Then run `node tools/seo.js`: it adds search and sharing tags (meta description from `dek`, canonical, Open Graph
-   with `thumb.jpg`, GoatCounter stats) to the new game's `<head>` and regenerates `sitemap.xml`. Don't hand-edit the `<!-- seo -->` block.
-   Before that, run `node tools/share.js games/<slug>`: it makes `share.jpg`, the wide preview for challenge links, from `thumb.jpg`.
-   `seo.js` then also writes `utfordring/index.html`, the page those links open. Commit both.
+   with `preview.jpg`, GoatCounter stats) to the new game's `<head>` and regenerates `sitemap.xml`. Don't hand-edit the `<!-- seo -->` block.
+   Before that, run `node tools/share.js games/<slug>`: it makes two wide link previews (1200×627) from `thumb.jpg`:
+   `preview.jpg` for links to the game (title and first sentence of `dek`) and `share.jpg` for challenge links. Look at both.
+   `seo.js` then also writes `utfordring/index.html`, the page the challenge links open. Commit all of it.
 9. Commit, push the branch (`git push -u origin <branch>`), and open a pull request into `main` with the REST API:
    `gh api repos/corgidogperson/daily-news-game/pulls -f title="Dagens spill YYYY-MM-DD: <title>" -f head=<branch> -f base=main -F body=@<body file>`.
    The body is for the owner's review and should contain:
@@ -84,7 +85,7 @@ Each game should look like a small indie game made by a good studio, not a progr
   "Lukk" bar on top, and a "Fullskjerm" button in the header goes back in mid-round; desktop is untouched. It needs the usual `<div class="stage" id="stage">` with a CSS `aspect-ratio`,
   and the canvas must follow window `resize` events. If a round starts another way, call `window.GameFullscreen?.enter()`
   from that tap. Test it at phone size with touch emulation (`isMobile`/`hasTouch`) or with `?fs=1` on the URL.
-- **Self-contained.** One HTML file plus `thumb.jpg`, `share.jpg`, the generated `utfordring/` page, and the shared `../fullscreen.js` and `../challenge.js`. No other external assets or
+- **Self-contained.** One HTML file plus `thumb.jpg`, `preview.jpg`, `share.jpg`, the generated `utfordring/` page, and the shared `../fullscreen.js` and `../challenge.js`. No other external assets or
   network requests besides Google Fonts and the GoatCounter visitor-stats script,
   which `tools/seo.js` adds to the `<!-- seo -->` block.
   Add a `<meta name="claude:search">` description after `<title>`.

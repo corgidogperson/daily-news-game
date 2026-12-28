@@ -16,6 +16,8 @@ for (const g of games) {
   const file = path.join(root, 'games', g.slug, 'index.html');
   if (!fs.existsSync(file)) { console.warn('Missing ' + file); continue; }
   const url = BASE + 'games/' + g.slug + '/';
+  for (const f of ['preview.jpg', 'share.jpg'])
+    if (!fs.existsSync(path.join(root, 'games', g.slug, f))) console.warn('Missing ' + f + ', run: node tools/share.js games/' + g.slug);
   const title = g.title + ' – Dagens nyhetsspill';
   const desc = g.dek;
   const tags = [
@@ -28,7 +30,9 @@ for (const g of games) {
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${url}thumb.jpg">`,
+    `<meta property="og:image" content="${url}preview.jpg">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="627">',
     `<meta property="og:image:alt" content="${esc(g.title)}: skjermbilde fra spillet">`,
     '<meta name="twitter:card" content="summary_large_image">',
     '<link rel="icon" href="/favicon.ico" sizes="48x48">',
@@ -47,7 +51,6 @@ for (const g of games) {
   fs.writeFileSync(file, html);
 
   // No canonical or og:url here: either could make LinkedIn swap the shared address for one without the score.
-  if (!fs.existsSync(path.join(root, 'games', g.slug, 'share.jpg'))) console.warn('Missing share.jpg, run: node tools/share.js games/' + g.slug);
   const ask = `Klarer du å slå meg i «${g.title}»?`;
   fs.mkdirSync(path.join(root, 'games', g.slug, 'utfordring'), { recursive: true });
   fs.writeFileSync(path.join(root, 'games', g.slug, 'utfordring/index.html'), `<!DOCTYPE html>
