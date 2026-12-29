@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-29",
+    slug: "2026-12-29-pavens-valp",
+    title: "Pavens valp",
+    topic: "Dyr",
+    style: "Løpespill",
+    dek: "Pave Leo har fått en vill liten valp, og nonnene må passe på ham. Gå tur med Max i Vatikanet, og hold ham unna is, katter og kardinalhatter.",
+    headline: "Pave Leo har fått hund: – Nonnene tar seg av den",
+    story: "Pave Leo har fått chow chow-valpen Max i gave. Ifølge VG er han glad i tørrfôr og alt annet enn disiplinert. Vatikanets pressekontor opplyser at det er nonnene som tar seg av ham. Det er ikke kjent om paven har tenkt å beholde valpen.",
+    source: { name: "VG", url: "https://www.vg.no/nyheter/i/wd8oRA/pave-leo-har-faatt-seg-hund-nonnene-tar-seg-av-den" },
+    controls: "Dra eller flytt musa for å styre, og kast tørrfôr til Max",
+    minutes: 3
+  },
+  {
     date: "2026-12-28",
     slug: "2026-12-28-juleramp",
     title: "Juleramp",
