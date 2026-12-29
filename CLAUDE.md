@@ -73,8 +73,7 @@ Each game should look like a small indie game made by a good studio, not a progr
     the game on desktop, and below it on phones, where a one-line source pill also sits above the game;
   - an "I virkeligheten" box on the game-over screen that ties the player's result to the real story ("Du berget 18 av
     25 tonn. Det ekte vogntoget …"), with a "Les saken hos <outlet>" button next to the retry button.
-- **No shared leaderboard (for now).** The online toppliste is switched off: don't load `../leaderboard.js`, don't call
-  `window.Leaderboard`, and don't add rows to `supabase/leaderboard.sql`. The personal best score in localStorage stays.
+- **No online leaderboard.** Don't add one, or any other score database. Keep the personal best in localStorage.
 - **Utfordre en venn.** Load `<script src="../challenge.js"></script>` right after `fullscreen.js`. At the end of the game script call
   `window.Challenge?.init({ title: '<title>', format: n => fmt(n) + ' poeng' })`, and in the game over function
   `window.Challenge?.finish(score)` with the final score, before the end screen shows. It adds the button, the score to beat and
