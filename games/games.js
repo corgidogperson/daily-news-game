@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-30",
+    slug: "2026-12-30-is-i-magen",
+    title: "Is i magen",
+    topic: "Sport",
+    style: "Presisjon",
+    dek: "Cor Dekker bruker ørepropper for å stenge ute publikum i dart-VM. Hold pusten, sikt og slipp pila når hånda er stø, mens hele salen brøler.",
+    headline: "Dekkers uvanlige grep før stjernemøtet: – Det hjelper mye",
+    story: "Lagerarbeider Cor Dekker fra Askim ble årets norske VM-sensasjon i dart. Han bruker ørepropper for å stenge ute publikum, og har pusteteknikker, faste rutiner og en mentaltrener. Tre seire ble det, før verdenseneren ble for sterk i fjerde runde tirsdag kveld.",
+    source: { name: "NRK", url: "https://www.nrk.no/artikkel/dekkers-uvanlige-grep-for-stjernemotet-det-hjelper-mye-1537077" },
+    controls: "Hold inne og dra for å sikte, slipp for å kaste",
+    minutes: 4
+  },
+  {
     date: "2026-12-29",
     slug: "2026-12-29-pavens-valp",
     title: "Pavens valp",
