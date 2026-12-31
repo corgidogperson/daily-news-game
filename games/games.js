@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2026-12-31",
+    slug: "2026-12-31-stjerneklart",
+    title: "Stjerneklart",
+    topic: "Vær",
+    style: "Kjedereaksjon",
+    dek: "Lave skyer og snø kan dekke for rakettene på nyttårsaften. Tenn lange kjeder av fyrverkeri i by etter by, før skyene tar over himmelen.",
+    headline: "Her kan snøværet ødelegge sikten",
+    story: "Store deler av landet ligger an til å få en stjerneklar nyttårsnatt. På Østlandet er det derimot sendt ut gult farevarsel om snø, og lave skyer kan dekke for rakettene, sier meteorologen. Det kan komme opp mot 20 centimeter snø.",
+    source: { name: "Dagbladet", url: "https://www.dagbladet.no/nyheter/her-kan-snovaeret-odelegge-sikten/85602802" },
+    controls: "Klikk eller trykk på himmelen for å tenne en fyrstikk",
+    minutes: 3
+  },
+  {
     date: "2026-12-30",
     slug: "2026-12-30-is-i-magen",
     title: "Is i magen",
