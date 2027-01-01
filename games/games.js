@@ -1,6 +1,19 @@
 // The collection. Newest game FIRST. Each daily run adds one entry at the top.
 window.GAMES = [
   {
+    date: "2027-01-01",
+    slug: "2027-01-01-varm-asfalt",
+    title: "Varm asfalt",
+    topic: "Yrker",
+    style: "Valsespill",
+    dek: "Tea (19) fra Flisa legger asfalt og er kåret til årets lærling. Kjør veivalsen bak maskina, og gjør veien glatt før asfalten blir kald og humpete.",
+    headline: "Tea (19) elskar varm asfalt og bensinlukt",
+    story: "Asfaltleggeren Tea fra Flisa er kåret til årets lærling i firmaet sitt, i konkurranse med rundt 200 andre. Hun tok fagbrevet i juli og har fått fast jobb. Om sommeren legger hun asfalt over store deler av Innlandet og Møre, og hun vil ha med seg flere jenter.",
+    source: { name: "NRK", url: "https://www.nrk.no/artikkel/tea-19-elskar-varm-asfalt-og-bensinlukt-1536786" },
+    controls: "Flytt musa eller dra fingeren for å kjøre valsen",
+    minutes: 3
+  },
+  {
     date: "2026-12-31",
     slug: "2026-12-31-stjerneklart",
     title: "Stjerneklart",
